@@ -47,6 +47,10 @@ export const en: Dictionary = {
 	services: {
 		title: "Services",
 		priceFrom: "from",
+		launchOffer: {
+			title: "Launch offer",
+			text: "My first three clients get 15% off the agreed price. In return, I’ll ask you for a short testimonial and permission to show your project among my work.",
+		},
 		priceNote: "I will give you an exact price after a free consultation.",
 		somethingElse: "Need something else?",
 		somethingElseLink: "Let’s talk",
@@ -161,6 +165,10 @@ export const en: Dictionary = {
 	contact: {
 		title: "Contact",
 		intro: "Write to me using the form below, or send me an email or give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
+		launchOffer: {
+			text: "My first three clients get 15% off in exchange for a testimonial.",
+			link: "Details under Services",
+		},
 		emailLabel: "Email",
 		phoneLabel: "Phone",
 		form: {

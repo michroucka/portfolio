@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { actions } from "astro:actions";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
+import { getSectionHref } from "../../lib/sections";
 import { contactFormMessages, toInlineJson } from "../../lib/contact/messages";
 import { findServiceMismatch } from "../../lib/contact/schema";
 import { siteDetails, telHref } from "../../lib/site";
@@ -31,6 +32,15 @@ const messagesJson = toInlineJson(
 <Section id="contact" title={dictionary.contact.title}>
 	<p data-reveal class="max-w-[60ch] text-lg">
 		{dictionary.contact.intro}
+	</p>
+	<p data-reveal class="mt-4 max-w-[60ch]">
+		{dictionary.contact.launchOffer.text}{" "}
+		<a
+			href={getSectionHref("services", locale)}
+			class="font-semibold text-accent link-underline"
+		>
+			{dictionary.contact.launchOffer.link}
+		</a>
 	</p>
 	<dl data-reveal class="mt-8 grid gap-6 sm:grid-cols-2 md:max-w-2xl">
 		<div>
