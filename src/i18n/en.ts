@@ -16,9 +16,9 @@ export const en: Dictionary = {
 	},
 	footer: {
 		tagline:
-			"Websites and applications for sole traders and small businesses in the Pilsen Region.",
+			"Websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia.",
 		contactHeading: "Contact",
-		region: "Pilsen Region",
+		region: "Pilsen Region · all of Czechia",
 		writeMessage: "Send a message",
 		profilesHeading: "Profiles",
 		lightThemeToggle: "Light theme",
@@ -29,18 +29,23 @@ export const en: Dictionary = {
 		notVatPayer: "Not a VAT payer",
 		vatPayer: "VAT payer",
 	},
+	serviceArea: {
+		region: "Pilsen Region",
+		prague: "Prague",
+		country: "Czechia",
+	},
 	layout: {
 		skipToMain: "Skip to content",
 	},
 	home: {
 		title: "Michal Roučka – websites and applications for small businesses",
 		description:
-			"I design and build websites, booking systems and custom applications for small businesses in Pilsen and across the Pilsen Region. Clear prices up front, first consultation free.",
+			"I design and build websites, booking systems and custom applications for small businesses in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
 	},
 	hero: {
 		title: "Websites and applications for small businesses",
 		subtitle:
-			"From showcase websites to tailor-made booking systems. Personal, straightforward, and agency markup-free. Pilsen Region.",
+			"From showcase websites to tailor-made booking systems. Personal, straightforward, and agency markup-free. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
 	},
@@ -94,7 +99,7 @@ export const en: Dictionary = {
 			{
 				title: "Consultation",
 				description:
-					"We talk about what your business needs and what the website should solve. We look at your customers and competitors, and I advise on the best solution for you. Free and with no obligation.",
+					"We meet in person or online and talk about what your business needs and what the website should solve. We look at your customers and competitors, and I advise on the best solution for you. Free and with no obligation.",
 			},
 			{
 				title: "Proposal",
@@ -127,9 +132,9 @@ export const en: Dictionary = {
 		title: "About me",
 		text: [
 			"My name is Michal Roučka and I’m from the Pilsen area. In 2026 I finished my bachelor’s degree in software engineering at the Faculty of Applied Sciences, University of West Bohemia, and I’m continuing there with a master’s.",
-			"I build websites and applications for sole traders and small businesses in the Pilsen Region. I find it fulfilling to leave behind something that genuinely helps people. That’s why I build every website as if it were my business card – because it is.",
+			"I build websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia. I find it fulfilling to leave behind something that genuinely helps people. That’s why I build every website as if it were my business card – because it is.",
 			"Besides programming, I take photos and do some graphic design. So I can not only build your website but also design it to look good and fit your brand, and if you like, I can prepare the photos or the logo too.",
-			"I work on my own, so you always talk directly to me – the person who designs and codes your website.",
+			"I work on my own, so you always talk directly to me – the person who designs and codes your website. And it doesn’t matter whether you’re in the Pilsen Region or on the other side of the country.",
 		],
 		cta: "Want to talk about your project?",
 		ctaLink: "Get in touch",

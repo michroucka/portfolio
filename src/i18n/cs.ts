@@ -15,9 +15,9 @@ export const cs = {
 	},
 	footer: {
 		tagline:
-			"Weby a aplikace pro živnostníky a malé firmy z Plzeňského kraje.",
+			"Weby a aplikace pro živnostníky a malé firmy z Plzeňska a celé ČR.",
 		contactHeading: "Kontakt",
-		region: "Plzeňský kraj",
+		region: "Plzeňsko · celá ČR",
 		writeMessage: "Napsat zprávu",
 		profilesHeading: "Profily",
 		lightThemeToggle: "Světlé téma",
@@ -28,18 +28,23 @@ export const cs = {
 		notVatPayer: "Neplátce DPH",
 		vatPayer: "Plátce DPH",
 	},
+	serviceArea: {
+		region: "Plzeňský kraj",
+		prague: "Praha",
+		country: "Česko",
+	},
 	layout: {
 		skipToMain: "Přeskočit na obsah",
 	},
 	home: {
 		title: "Michal Roučka – weby a aplikace pro malé firmy",
 		description:
-			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro malé firmy z Plzně a celého Plzeňského kraje. Orientační ceny předem, první konzultace zdarma.",
+			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro malé firmy z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
 	},
 	hero: {
 		title: "Weby a aplikace pro malé firmy",
 		subtitle:
-			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Plzeňský kraj.",
+			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
 	},
@@ -93,7 +98,7 @@ export const cs = {
 			{
 				title: "Konzultace",
 				description:
-					"Probereme, co vaše firma potřebuje a co má web vyřešit. Projdeme si vaše zákazníky i konkurenci a poradím, jaké řešení bude pro vás nejlepší. Nezávazně a zdarma.",
+					"Sejdeme se osobně nebo online a probereme, co vaše firma potřebuje a co má web vyřešit. Projdeme si vaše zákazníky i konkurenci a poradím, jaké řešení bude pro vás nejlepší. Nezávazně a zdarma.",
 			},
 			{
 				title: "Návrh",
@@ -126,9 +131,9 @@ export const cs = {
 		title: "O mně",
 		text: [
 			"Jmenuji se Michal Roučka a pocházím z okolí Plzně. Na Fakultě aplikovaných věd ZČU jsem v roce 2026 dokončil bakaláře v oboru softwarové inženýrství a pokračuji zde v navazujícím magisterském studiu.",
-			"Weby a aplikace stavím pro živnostníky a malé firmy z Plzeňského kraje. Naplňuje mě, když po mně zůstane něco, co lidem opravdu pomáhá. Každý web proto dělám tak, jako by byl mojí vizitkou – protože jí je.",
+			"Weby a aplikace stavím pro živnostníky a malé firmy z Plzeňska i celé ČR. Naplňuje mě, když po mně zůstane něco, co lidem opravdu pomáhá. Každý web proto dělám tak, jako by byl mojí vizitkou – protože jí je.",
 			"Kromě programování fotím a částečně se věnuji i grafice. Web proto umím nejen postavit, ale i navrhnout tak, aby dobře vypadal a seděl k vaší značce. Když budete chtít, mohu připravit i fotky nebo logo.",
-			"Pracuji sám, takže mluvíte vždy přímo se mnou – s tím, kdo váš web navrhuje i programuje.",
+			"Pracuji sám, takže mluvíte vždy přímo se mnou – s tím, kdo váš web navrhuje i programuje. A nezáleží na tom, jestli jste z Plzeňska, nebo z druhého konce republiky.",
 		],
 		cta: "Chcete probrat svůj projekt?",
 		ctaLink: "Napište mi",

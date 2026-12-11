@@ -17,7 +17,12 @@ export function buildProfessionalService(locale: Locale, site: URL) {
 		telephone: siteDetails.phone,
 		areaServed: [
 			{ "@type": "City", name: "Plzeň" },
-			{ "@type": "AdministrativeArea", name: dictionary.footer.region },
+			{
+				"@type": "AdministrativeArea",
+				name: dictionary.serviceArea.region,
+			},
+			{ "@type": "City", name: dictionary.serviceArea.prague },
+			{ "@type": "Country", name: dictionary.serviceArea.country },
 		],
 		sameAs: siteDetails.profiles.map((profile) => profile.url),
 	};
