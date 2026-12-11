@@ -44,7 +44,7 @@ export const cs = {
 	hero: {
 		title: "Weby a aplikace pro malé firmy",
 		subtitle:
-			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z Plzeňska pro celou ČR.",
+			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
 	},
