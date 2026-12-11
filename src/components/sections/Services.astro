@@ -20,6 +20,20 @@ const dictionary = getDictionary(locale);
 			<ServiceCard service={service} locale={locale} />
 		))}
 	</div>
+	<div
+		data-reveal
+		class="mt-8 flex flex-col gap-4 border border-accent bg-surface p-6 sm:flex-row sm:items-center sm:gap-8"
+	>
+		<p class="shrink-0 text-5xl font-semibold whitespace-nowrap text-accent font-stretch-expanded">
+			{dictionary.services.launchOffer.discount}
+		</p>
+		<div>
+			<p class="text-xl font-semibold font-stretch-expanded">
+				{dictionary.services.launchOffer.title}
+			</p>
+			<p class="mt-2">{dictionary.services.launchOffer.text}</p>
+		</div>
+	</div>
 	<p data-reveal class="mt-8 text-muted">
 		{dictionary.services.priceNote}
 	</p>
