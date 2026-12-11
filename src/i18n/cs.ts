@@ -49,7 +49,8 @@ export const cs = {
 		priceNote: "Přesnou cenu vám řeknu po nezávazné konzultaci.",
 		launchOffer: {
 			title: "Zaváděcí nabídka",
-			text: "Prvním třem klientům dám slevu 15\u00a0% ze sjednané ceny. Na oplátku vás poprosím o krátkou referenci a svolení ukázat váš projekt mezi ukázkami práce.",
+			discount: "\u221215\u00a0%",
+			text: "První tři klienti získají slevu 15\u00a0% ze sjednané ceny. Na oplátku mi stačí krátká reference a souhlas, že můžu váš projekt ukázat mezi svými pracemi.",
 		},
 		somethingElse: "Potřebujete něco jiného?",
 		somethingElseLink: "Pojďme se pobavit",
@@ -165,8 +166,8 @@ export const cs = {
 		title: "Kontakt",
 		intro: "Napište mi přes formulář níže, nebo mi rovnou pošlete e-mail či zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
 		launchOffer: {
-			text: "Prvním třem klientům dám slevu 15\u00a0% výměnou za referenci.",
-			link: "Podrobnosti u služeb",
+			text: "První tři klienti získají slevu 15\u00a0%.",
+			link: "Víc o nabídce",
 		},
 		emailLabel: "E-mail",
 		phoneLabel: "Telefon",
