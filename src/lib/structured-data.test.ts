@@ -5,21 +5,31 @@ const site = new URL("https://example.com");
 
 describe("buildProfessionalService", () => {
 	it.each([
-		{ locale: "cs", url: "https://example.com/", region: "Plzeňský kraj" },
+		{
+			locale: "cs",
+			url: "https://example.com/",
+			region: "Plzeňský kraj",
+			country: "Česko",
+		},
 		{
 			locale: "en",
 			url: "https://example.com/en/",
 			region: "Pilsen Region",
+			country: "Czechia",
 		},
 	] as const)(
 		"$locale: URL a oblast v jazyce stránky",
-		({ locale, url, region }) => {
+		({ locale, url, region, country }) => {
 			const data = buildProfessionalService(locale, site);
 
 			expect(data.url).toBe(url);
 			expect(data.areaServed).toContainEqual({
 				"@type": "AdministrativeArea",
 				name: region,
+			});
+			expect(data.areaServed).toContainEqual({
+				"@type": "Country",
+				name: country,
 			});
 		},
 	);

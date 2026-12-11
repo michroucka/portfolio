@@ -45,7 +45,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   zápis v živnostenském rejstříku a údaj o DPH (`siteDetails.legal`). Do založení živnosti je
   `legal` prázdné a blok se nezobrazuje – web už běží na produkční doméně, ukázkové hodnoty by tam
   vypadaly jako skutečné (issue #17).
-- Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, Plzeňský kraj, odkaz na formulář),
+- Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, „Plzeňsko · celá ČR“, odkaz na formulář),
   sloupec Profily (GitHub, LinkedIn jako ikony), pod čarou ©, ochrana osobních údajů, právní údaje
   a přepínač jazyka a tématu.
 
@@ -259,7 +259,7 @@ Pod formulářem: informace o zpracování osobních údajů s odkazem na GDPR s
 - Na každé stránce `<title>`, `meta description`, `canonical`, `hreflang` + `x-default`.
 - Open Graph: výchozí obrázek; case studies používají svůj `cover`.
 - `@astrojs/sitemap` s i18n konfigurací, `robots.txt`.
-- JSON-LD `ProfessionalService` (jméno, oblast působení Plzeň a okolí, kontakt).
+- JSON-LD `ProfessionalService` (jméno, oblast působení Plzeň, Plzeňský kraj, Praha a celá ČR, kontakt).
 - `site` v `astro.config` je `https://www.michalroucka.cz`.
 - Mimo kód: založit Google Business Profile.
 
