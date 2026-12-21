@@ -45,7 +45,7 @@ export const en: Dictionary = {
 	hero: {
 		title: "Websites and apps for businesses and sole traders",
 		subtitle:
-			"I have a degree in software engineering, custom-build everything without templates and stand behind the result. Customers find you on Google and book without calling. Paper and spreadsheets give way to an app that fits your business. Based in the Pilsen Region, working across Czechia.",
+			"Custom-built, no templates. Customers find you easily and book online, and your own app replaces paper and spreadsheets. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
 		careTrackerAlt:
