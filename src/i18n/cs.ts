@@ -102,7 +102,7 @@ export const cs = {
 	},
 	process: {
 		title: "Jak spolupráce probíhá",
-		intro: "Nemusíte webům rozumět, všechno vám srozumitelně vysvětlím. Od první schůzky až po podporu jednáte přímo se mnou a vždy víte, co se děje a co bude dál.",
+		intro: "Nemusíte webům rozumět. Všechno vám srozumitelně vysvětlím a naučím vás s hotovým webem nebo aplikací pracovat. A nebojte se, že na to nemáte čas: řeknete mi, jak vaše firma funguje, schválíte výsledek a o zbytek se postarám já.",
 		steps: [
 			{
 				title: "Konzultace",
