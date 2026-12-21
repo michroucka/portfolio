@@ -40,7 +40,10 @@
 	--theme-accent-foreground: #0e0f11;
 	--theme-line: #2a2d32;
 	--theme-input: #a09f99;
-	--theme-device: #3a3e45;
+	/* Laptop and phone mock-ups (components/devices). */
+	--theme-device: #050506;
+	--theme-device-edge: #4a4e56;
+	--theme-device-body: #7d828a;
 }
 
 [data-theme="light"] {
@@ -55,6 +58,8 @@
 	--theme-line: #d9dbdc;
 	--theme-input: #5c5f63;
 	--theme-device: #0e0f11;
+	--theme-device-edge: #8b9097;
+	--theme-device-body: #c3c7cc;
 }
 
 @custom-variant light (&:where([data-theme="light"] *));
@@ -71,7 +76,6 @@
 	--color-accent-foreground: var(--theme-accent-foreground);
 	--color-line: var(--theme-line);
 	--color-input: var(--theme-input);
-	--color-device: var(--theme-device);
 
 	--font-sans: "Archivo", system-ui, sans-serif;
 

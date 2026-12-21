@@ -1,0 +1,52 @@
+---
+interface Props {
+	// Colour of the strip behind the camera, taken from the top edge of the screenshot.
+	screenColor: string;
+}
+
+const { screenColor } = Astro.props;
+// Slot: a 390 × 844 screenshot. It starts below the camera, as a page does on a real phone,
+// and the overflow is cut off at the bottom. Sizes are percentages, so the device scales as a whole.
+---
+
+<div class="phone">
+	<div class="screen" style={{ backgroundColor: screenColor }}>
+		<span class="camera"></span>
+		<slot />
+	</div>
+</div>
+
+<style>
+	.phone {
+		padding: 3.6%;
+		background-color: var(--theme-device);
+		border: 1px solid var(--theme-device-edge);
+		border-radius: 17% / 8.2%;
+		box-shadow: 0 1rem 2.5rem -0.5rem rgb(0 0 0 / 0.45);
+	}
+
+	.screen {
+		position: relative;
+		aspect-ratio: 390 / 844;
+		overflow: hidden;
+		padding-top: 12%;
+		border-radius: 14.5% / 6.7%;
+	}
+
+	.screen :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.camera {
+		position: absolute;
+		top: 1.5%;
+		left: 50%;
+		width: 31%;
+		aspect-ratio: 126 / 37;
+		translate: -50% 0;
+		background-color: #000;
+		border-radius: 999px;
+	}
+</style>

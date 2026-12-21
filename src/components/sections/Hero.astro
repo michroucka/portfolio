@@ -1,12 +1,14 @@
 ---
 import { Image } from "astro:assets";
-import adminCalendar from "../../assets/projects/nohy-v-cajku/screens/admin-calendar-tablet.png";
-import bookingTime from "../../assets/projects/nohy-v-cajku/screens/booking-time.png";
+import careTrackerDashboard from "../../assets/projects/caretracker/screens/dashboard.png";
+import bookingDate from "../../assets/projects/nohy-v-cajku/screens/booking-date.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import { getSectionHref } from "../../lib/sections";
 import { splitLastWord } from "../../lib/text";
 import BrandDot from "../BrandDot.astro";
+import Laptop from "../devices/Laptop.astro";
+import Phone from "../devices/Phone.astro";
 
 interface Props {
 	locale: Locale;
@@ -36,26 +38,52 @@ const titleParts = splitLastWord(dictionary.hero.title);
 			</a>
 		</div>
 	</div>
-	<a
-		href={getPath("project", locale, { slug: "nohy-v-cajku" })}
-		class="relative block max-w-2xl pb-10 pl-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:pl-14"
-	>
-		<Image
-			src={adminCalendar}
-			alt={dictionary.hero.calendarAlt}
-			widths={[400, 800, 1200]}
-			sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, (min-width: 768px) 616px, calc(100vw - 80px)"
-			loading="eager"
-			class="w-full rounded-xl border-6 border-device sm:rounded-2xl sm:border-8"
-		/>
-		{/* The lower half of the screenshot is empty, so the phone runs only as far as the times. */}
-		<Image
-			src={bookingTime}
-			alt={dictionary.hero.bookingAlt}
-			widths={[200, 400]}
-			sizes="(min-width: 640px) 190px, 30vw"
-			loading="eager"
-			class="absolute bottom-0 left-0 aspect-[39/56] w-[34%] rounded-xl border-4 border-device object-cover object-top sm:rounded-2xl sm:border-6"
-		/>
-	</a>
+	<div class="relative max-w-2xl pb-[7%]">
+		<a
+			href={getPath("project", locale, { slug: "caretracker" })}
+			class="device-link mr-[6%] block"
+		>
+			<Laptop>
+				<Image
+					src={careTrackerDashboard}
+					alt={dictionary.hero.careTrackerAlt}
+					widths={[400, 800, 1200]}
+					sizes="(min-width: 1280px) 460px, (min-width: 1024px) 36vw, (min-width: 768px) 560px, 82vw"
+					loading="eager"
+				/>
+			</Laptop>
+		</a>
+		<a
+			href={getPath("project", locale, { slug: "nohy-v-cajku" })}
+			class="device-link absolute right-0 bottom-0 block w-[27%]"
+		>
+			<Phone screenColor="#38252a">
+				<Image
+					src={bookingDate}
+					alt={dictionary.hero.bookingAlt}
+					widths={[200, 400]}
+					sizes="(min-width: 640px) 180px, 25vw"
+					loading="eager"
+				/>
+			</Phone>
+		</a>
+	</div>
 </section>
+
+<style>
+	.device-link:focus-visible {
+		outline: 2px solid var(--theme-accent);
+		outline-offset: 4px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.device-link {
+			transition: translate var(--default-transition-duration)
+				var(--default-transition-timing-function);
+		}
+
+		.device-link:hover {
+			translate: 0 -0.375rem;
+		}
+	}
+</style>

@@ -57,7 +57,8 @@ na světlém vždy `positive`.
 Tlačítko CTA: na tmavém pozadí Signal, text Ink (6,7 : 1); na světlém pozadí Signal Deep, text White (5,2 : 1) – Ink na Signal Deep má jen 3,7 : 1, nepoužívat.
 Hover CTA jen posune odstín akcentu, text zůstává: na tmavém Signal Light (zesvětlí), na světlém Signal Dark (ztmaví).
 Signal na Paper (2,6 : 1) **nepoužívat** – na světlém vždy Signal Deep.
-Akcent mimo tečku nesou jen CTA, odkazy v textu a ceny.
+Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a tečky dosažených kroků.
+Portrét opakuje stavbu loga: oblouk jako v „m“ a vedle něj tečka na stejném účaří.
 Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 
 ## 3. Typografie

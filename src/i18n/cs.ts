@@ -47,8 +47,9 @@ export const cs = {
 			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
-		calendarAlt: "Týdenní kalendář rezervací na tabletu",
-		bookingAlt: "Výběr času rezervace na mobilu",
+		careTrackerAlt:
+			"CareTracker na notebooku: měsíční přehled pečovatelské služby",
+		bookingAlt: "Nohy v cajku na telefonu: výběr dne rezervace",
 	},
 	services: {
 		title: "Služby",

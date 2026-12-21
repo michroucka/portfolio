@@ -11,12 +11,168 @@ const dictionary = getDictionary(locale);
 ---
 
 <Section id="collaboration" title={dictionary.process.title}>
-	<ol class="space-y-8">
-		{dictionary.process.steps.map((step) => (
-			<li class="grid gap-x-12 gap-y-2 md:grid-cols-[1fr_2fr] md:items-baseline">
-				<h3 class="text-xl">{step.title}</h3>
-				<p class="max-w-prose">{step.description}</p>
-			</li>
-		))}
-	</ol>
+	<!-- The line fills with the accent up to the middle of the viewport as the page scrolls and
+	     each dot lights up as the fill passes it. Every step is rendered as reached, so without
+	     JavaScript or with reduced motion the timeline is simply fully coloured. -->
+	<div data-process-timeline class="relative">
+		<div aria-hidden="true" class="timeline-track bg-line">
+			<div class="timeline-fill bg-accent"></div>
+		</div>
+		<ol class="relative space-y-10 md:space-y-12">
+			{dictionary.process.steps.map((step) => (
+				<li
+					data-timeline-step
+					data-reached
+					class="group grid grid-cols-[1.25rem_1fr] gap-x-5 gap-y-2 md:grid-cols-[1.25rem_minmax(0,1fr)_minmax(0,2fr)] md:gap-x-8"
+				>
+					{/* The box is as tall as the heading's line, which centres the dot on it. */}
+					<div class="flex h-[1.4em] items-center text-xl">
+						<span
+							data-timeline-node
+							class="size-5 rounded-full bg-line ring-6 ring-background transition-[background-color,scale] duration-300 not-group-data-reached:scale-75 group-data-reached:bg-accent"
+						/>
+					</div>
+					<h3 class="text-xl">{step.title}</h3>
+					<p class="col-start-2 max-w-prose md:col-start-3 md:pt-1">
+						{step.description}
+					</p>
+				</li>
+			))}
+		</ol>
+	</div>
 </Section>
+
+<style>
+	/* The script measures the centres of the first and last dot and stores them here; the
+	   fallbacks run the line from the first dot to the bottom of the list. */
+	.timeline-track {
+		position: absolute;
+		left: 0.625rem;
+		top: var(--timeline-start, 1.1rem);
+		height: var(--timeline-length, calc(100% - 1.1rem));
+		/* Two pixels so the centred line lands on whole pixels instead of blurring across two. */
+		width: 2px;
+		translate: -50% 0;
+		overflow: hidden;
+	}
+
+	.timeline-fill {
+		height: 100%;
+		transform-origin: top;
+		scale: 1 var(--timeline-progress, 1);
+	}
+
+	/* Where supported, the fill follows a scroll-driven animation instead of the script's
+	   --timeline-progress: it runs with the scroll itself, so on touch scrolling it does not
+	   lag a frame behind the finger. The 50% insets shrink the viewport to its middle line,
+	   so the cover range runs from the track's top reaching the middle to its bottom passing it. */
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			.timeline-track {
+				view-timeline: --timeline-track block;
+				view-timeline-inset: 50% 50%;
+			}
+
+			.timeline-fill {
+				/* Longhands on purpose: the production CSS minifier folds animation + animation-timeline
+				   into one shorthand, which Chrome and Safari reject, leaving the line fully coloured. */
+				animation-name: timeline-fill;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --timeline-track;
+			}
+		}
+	}
+
+	@keyframes timeline-fill {
+		from {
+			scale: 1 0;
+		}
+		to {
+			scale: 1 1;
+		}
+	}
+</style>
+
+<script>
+	// Fills the timeline up to the middle of the viewport and marks the steps whose dot the
+	// fill has passed. Scrolling back up empties it again.
+	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+	// The fill itself is then driven by CSS (style below); the script only marks reached steps.
+	const scrollDrivenFill = CSS.supports("animation-timeline", "view()");
+
+	// A custom property set on the timeline restyles everything inside it, even when the
+	// value is the same, so the per-frame update writes only what actually changed.
+	function setPropertyIfChanged(
+		element: HTMLElement,
+		name: string,
+		value: string,
+	): void {
+		if (element.style.getPropertyValue(name) !== value) {
+			element.style.setProperty(name, value);
+		}
+	}
+
+	function verticalCenter(element: Element): number {
+		const { top, height } = element.getBoundingClientRect();
+		return top + height / 2;
+	}
+
+	function update(timeline: HTMLElement): void {
+		const steps = [
+			...timeline.querySelectorAll<HTMLElement>("[data-timeline-step]"),
+		];
+		const nodeCenters = steps.map((step) =>
+			verticalCenter(step.querySelector("[data-timeline-node]")!),
+		);
+		const start = nodeCenters[0];
+		const length = nodeCenters[nodeCenters.length - 1] - start;
+		const timelineTop = timeline.getBoundingClientRect().top;
+
+		setPropertyIfChanged(
+			timeline,
+			"--timeline-start",
+			`${start - timelineTop}px`,
+		);
+		setPropertyIfChanged(timeline, "--timeline-length", `${length}px`);
+
+		const fillEnd = reducedMotion.matches
+			? Infinity
+			: window.innerHeight / 2;
+
+		if (!scrollDrivenFill) {
+			const progress = Math.min(
+				Math.max((fillEnd - start) / length, 0),
+				1,
+			);
+			setPropertyIfChanged(
+				timeline,
+				"--timeline-progress",
+				String(progress),
+			);
+		}
+		steps.forEach((step, index) =>
+			step.toggleAttribute("data-reached", nodeCenters[index] <= fillEnd),
+		);
+	}
+
+	for (const timeline of document.querySelectorAll<HTMLElement>(
+		"[data-process-timeline]",
+	)) {
+		let frameRequested = false;
+
+		const scheduleUpdate = (): void => {
+			if (frameRequested) return;
+			frameRequested = true;
+			requestAnimationFrame(() => {
+				frameRequested = false;
+				update(timeline);
+			});
+		};
+
+		window.addEventListener("scroll", scheduleUpdate, { passive: true });
+		window.addEventListener("resize", scheduleUpdate);
+		reducedMotion.addEventListener("change", scheduleUpdate);
+		update(timeline);
+	}
+</script>

@@ -15,14 +15,25 @@ const dictionary = getDictionary(locale);
 
 <Section id="about" title={dictionary.about.title}>
 	<div class="grid items-start gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
-		<Image
+		<!-- Built like the logo: an arch as in the "m", then the dot on the same baseline. -->
+		<div
 			data-reveal
-			src={portrait}
-			alt={dictionary.about.photoAlt}
-			widths={[320, 640, 960]}
-			sizes="(min-width: 1280px) 395px, (min-width: 768px) 33vw, calc(100vw - 48px)"
-			class="aspect-square w-full object-cover"
-		/>
+			data-portrait
+			class="flex items-end gap-[4%] max-md:max-w-sm"
+		>
+			<Image
+				src={portrait}
+				alt={dictionary.about.photoAlt}
+				widths={[320, 640, 960]}
+				sizes="(min-width: 1280px) 320px, (min-width: 768px) 27vw, 312px"
+				class="aspect-[4/5] w-[80%] rounded-t-full object-cover"
+			/>
+			<span
+				aria-hidden="true"
+				data-portrait-dot
+				class="aspect-square flex-1 rounded-full bg-accent"
+			></span>
+		</div>
 		<div class="max-w-[60ch]">
 			<div class="space-y-4 text-lg">
 				{dictionary.about.text.map((paragraph) => (
@@ -40,13 +51,32 @@ const dictionary = getDictionary(locale);
 			</p>
 		</div>
 	</div>
-	<h3 class="mt-16 text-xl md:mt-20">{dictionary.about.valuesTitle}</h3>
-	<dl class="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-		{dictionary.about.values.map((value) => (
-			<div class="max-w-prose">
-				<dt class="font-semibold">{value.title}</dt>
-				<dd class="mt-2">{value.description}</dd>
-			</div>
-		))}
-	</dl>
+	<div class="mt-16 bg-foreground p-6 text-background md:mt-24 md:p-12">
+		<h3 class="text-2xl md:text-3xl">{dictionary.about.valuesTitle}</h3>
+		<dl class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+			{dictionary.about.values.map((value) => (
+				<div>
+					<dt class="text-xl font-extrabold font-stretch-expanded">
+						{value.title}
+					</dt>
+					<dd class="mt-3 max-w-prose">{value.description}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
 </Section>
+
+<style>
+	/* The dot lands once the photo has appeared, like the full stop at the end of the logo. */
+	@media screen and (prefers-reduced-motion: no-preference) {
+		:global(html[data-reveal-ready]) [data-portrait-dot] {
+			transition: scale 400ms cubic-bezier(0.16, 1, 0.3, 1) 450ms;
+		}
+
+		:global(html[data-reveal-ready])
+			[data-portrait]:not([data-revealed])
+			[data-portrait-dot] {
+			scale: 0;
+		}
+	}
+</style>

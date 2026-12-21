@@ -48,8 +48,9 @@ export const en: Dictionary = {
 			"From showcase websites to tailor-made booking systems. Personal, straightforward, and agency markup-free. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
-		calendarAlt: "Weekly booking calendar on a tablet",
-		bookingAlt: "Choosing a booking time on a phone",
+		careTrackerAlt:
+			"CareTracker on a laptop: monthly overview of a home care service",
+		bookingAlt: "Nohy v cajku on a phone: choosing a booking date",
 	},
 	services: {
 		title: "Services",
