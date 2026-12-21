@@ -44,7 +44,7 @@ export const cs = {
 	hero: {
 		title: "Weby a aplikace pro firmy a živnostníky",
 		subtitle:
-			"Všechno navrhuji na míru, bez šablon. Zákazníci vás najdou na Googlu a objednají se bez telefonování. Papíry a tabulky nahradí aplikace, která sedí vaší firmě. Z\u00a0Plzeňska pro celou ČR.",
+			"Mám vystudované softwarové inženýrství, všechno dělám na míru bez šablon a za výsledkem si stojím. Zákazníci vás najdou na Googlu a objednají se bez telefonování. Papíry a tabulky nahradí aplikace, která sedí vaší firmě. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
 		careTrackerAlt:
