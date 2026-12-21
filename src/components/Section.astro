@@ -5,7 +5,7 @@ interface Props {
 	id: Section;
 	title: string;
 	intro?: string;
-	/** From lg the title stands in its own column and stays in view while the content scrolls. */
+	/** From lg the title and intro stand in their own column beside the content. */
 	titleBeside?: boolean;
 }
 
@@ -22,12 +22,7 @@ const titleId = `${id}-title`;
 		titleBeside && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
 	]}
 >
-	<div
-		class:list={[
-			titleBeside &&
-				"lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start",
-		]}
-	>
+	<div>
 		<h2 id={titleId} class="text-2xl sm:text-3xl md:text-4xl">
 			{title}
 		</h2>
