@@ -63,7 +63,7 @@ async function findHtmlFiles(dir) {
 }
 
 // Must match themeColors in src/lib/theme.ts.
-const THEME_COLORS = { dark: "#0E0F11", light: "#F5F3EE" };
+const THEME_COLORS = { dark: "#0E0F11", light: "#F3F4F4" };
 
 function runScenario(code, { stored, light, throws }) {
 	const meta = {

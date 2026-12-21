@@ -19,20 +19,15 @@ const dictionary = getDictionary(locale);
 // Shared by the header and the mobile menu's top row – the menu and close buttons must line up exactly.
 const headerClasses = `${pageContainer} min-h-(--header-height) py-2 lg:py-4 flex items-center justify-between`;
 const logoClasses = "w-56 lg:w-60";
-const menuButtonClasses = "block lg:hidden p-4 -mr-[calc(1rem+0.16em)]";
+const menuButtonClasses =
+	"block lg:hidden noscript:hidden p-4 -mr-[calc(1rem+0.16em)]";
 const menuIconSize = "1.75em";
 ---
 
 <!-- Full-width sticky bar; the content row inside keeps to the page container. -->
-<header data-site-header class="sticky top-0 z-40">
-	<div data-header-backdrop aria-hidden="true">
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-	</div>
+<header data-site-header class="sticky top-0 z-40 bg-background">
 	<div class={headerClasses}>
-		<a href={homePath}>
+		<a href={homePath} class="py-2.5">
 			<Logo class={logoClasses} />
 		</a>
 
@@ -69,11 +64,28 @@ const menuIconSize = "1.75em";
 			type="button"
 			data-menu-open
 			aria-label={dictionary.header.menuOpen}
+			aria-haspopup="dialog"
+			aria-expanded="false"
 			class={menuButtonClasses}
 		>
 			<MenuIcon size={menuIconSize} />
 		</button>
 	</div>
+
+	<!-- Without JavaScript the menu dialog cannot open, so phones get the links in the header. -->
+	<nav
+		aria-label={dictionary.header.navigation}
+		class:list={[
+			"hidden flex-wrap gap-x-5 font-semibold font-stretch-expanded noscript:max-lg:flex",
+			pageContainer,
+		]}
+	>
+		{sections.map((section) => (
+			<a href={getSectionHref(section, locale)} class="py-2.5">
+				{dictionary.nav[section]}
+			</a>
+		))}
+	</nav>
 
 	<!-- On close the dialog loses [open] immediately but stays visible for the transition (allow-discrete),
 	     so its position and layout must not depend on [open] (fixed inset-0, flex-col always) – only display (open:flex). -->
@@ -84,7 +96,7 @@ const menuIconSize = "1.75em";
 		class="fixed inset-0 outline-none open:flex flex-col w-full h-dvh bg-background text-foreground border-0 p-0 m-0 max-w-none max-h-none"
 	>
 		<div class={headerClasses}>
-			<a href={homePath}>
+			<a href={homePath} class="py-2.5">
 				<Logo class={logoClasses} />
 			</a>
 			<button
@@ -128,62 +140,6 @@ const menuIconSize = "1.75em";
 </header>
 
 <style>
-	/* Progressive blur: the backdrop reaches 4rem below the header and every layer blurs less
-	   and fades out further down, so the blur and the tint taper off gradually instead of
-	   ending on one edge. It is a separate element because the fading masks would otherwise
-	   fade the logo and navigation too. */
-	[data-header-backdrop] {
-		position: absolute;
-		inset: 0 0 -4rem;
-		z-index: -1;
-		pointer-events: none;
-		/* Eased tint: stays dense under the header, then thins out slowly. */
-		background: linear-gradient(
-			to bottom,
-			color-mix(in srgb, var(--theme-background) 85%, transparent) 0%,
-			color-mix(in srgb, var(--theme-background) 75%, transparent) 40%,
-			color-mix(in srgb, var(--theme-background) 50%, transparent) 55%,
-			color-mix(in srgb, var(--theme-background) 26%, transparent) 70%,
-			color-mix(in srgb, var(--theme-background) 9%, transparent) 85%,
-			transparent 100%
-		);
-	}
-
-	[data-header-backdrop] span {
-		position: absolute;
-		inset: 0;
-		backdrop-filter: blur(var(--blur));
-		mask-image: linear-gradient(
-			to bottom,
-			black var(--solid),
-			transparent var(--end)
-		);
-	}
-
-	[data-header-backdrop] span:nth-child(1) {
-		--blur: 12px;
-		--solid: 30%;
-		--end: 55%;
-	}
-
-	[data-header-backdrop] span:nth-child(2) {
-		--blur: 6px;
-		--solid: 40%;
-		--end: 70%;
-	}
-
-	[data-header-backdrop] span:nth-child(3) {
-		--blur: 3px;
-		--solid: 50%;
-		--end: 85%;
-	}
-
-	[data-header-backdrop] span:nth-child(4) {
-		--blur: 1px;
-		--solid: 60%;
-		--end: 100%;
-	}
-
 	:global(html:has(dialog[open])) {
 		overflow: hidden;
 	}
@@ -265,11 +221,17 @@ const menuIconSize = "1.75em";
 	const openMenu = (): void => {
 		menu.showModal();
 		menu.focus();
+		openButton.setAttribute("aria-expanded", "true");
 	};
 
 	const closeMenu = (): void => {
 		menu.close();
 	};
+
+	// "close" also covers Esc, which never goes through closeMenu.
+	menu.addEventListener("close", () => {
+		openButton.setAttribute("aria-expanded", "false");
+	});
 
 	openButton.addEventListener("click", openMenu);
 	closeButton.addEventListener("click", closeMenu);

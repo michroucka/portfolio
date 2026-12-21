@@ -48,6 +48,8 @@ export const en: Dictionary = {
 			"From showcase websites to tailor-made booking systems. Personal, straightforward, and agency markup-free. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
+		calendarAlt: "Weekly booking calendar on a tablet",
+		bookingAlt: "Choosing a booking time on a phone",
 	},
 	services: {
 		title: "Services",
@@ -170,7 +172,7 @@ export const en: Dictionary = {
 	},
 	contact: {
 		title: "Contact",
-		intro: "Write to me using the form below, or send me an email or give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
+		intro: "Write to me using the form, or send me an email or give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
 		launchOffer: {
 			text: "The first three clients get 15% off.",
 			link: "About the offer",

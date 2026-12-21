@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
 	cropProtectiveZone,
-	dotToRect,
-	fitViewBoxToCenteredMark,
-	prepareLogoSvg,
 	removeTitleAndAttributes,
+	toLogoSymbol,
 } from "./logo-svg";
 
 const logo =
@@ -41,53 +39,15 @@ describe("cropProtectiveZone", () => {
 	});
 });
 
-describe("fitViewBoxToCenteredMark", () => {
-	const symbol =
-		'<svg viewBox="0 0 256 256"><g transform="translate(28.07 168.46)"><path d="M0 0Z"/></g></svg>';
+describe("toLogoSymbol", () => {
+	it("wraps the cropped artwork in a symbol with the same viewBox", () => {
+		const { width, height, symbol } = toLogoSymbol(logo, "logo-dark");
 
-	it("fits the viewBox to a mark centred in a square artboard", () => {
-		expect(fitViewBoxToCenteredMark(symbol)).toContain(
-			'viewBox="28.07 87.54 199.86 80.92"',
+		expect([width, height]).toEqual([184.6, 184.6]);
+		expect(symbol).toMatch(
+			/^<symbol id="logo-dark" viewBox="35\.7 35\.7 184\.6 184\.6"><path/,
 		);
-	});
-
-	it("throws when the artboard is not square", () => {
-		expect(() =>
-			fitViewBoxToCenteredMark(
-				symbol.replace("0 0 256 256", "0 0 300 256"),
-			),
-		).toThrow(/square artboard/);
-	});
-
-	it("throws when the mark has no translation", () => {
-		expect(() =>
-			fitViewBoxToCenteredMark(symbol.replace(/ transform="[^"]+"/, "")),
-		).toThrow(/translation/);
-	});
-});
-
-describe("dotToRect", () => {
-	it("replaces the circle with an identical rounded rect", () => {
-		const svg = dotToRect(logo);
-
-		expect(svg).not.toContain("<circle");
-		expect(svg).toContain(
-			'<rect fill="#FF6A3D" x="164.15" y="-35.7" width="35.7" height="35.7" rx="17.85"',
-		);
-	});
-
-	it("sets the dot diameter and baseline for the dot-cursor animation", () => {
-		expect(dotToRect(logo)).toContain(
-			'style="--dot: 35.7px; --baseline: 0px"',
-		);
-	});
-});
-
-describe("prepareLogoSvg", () => {
-	it("applies all steps", () => {
-		const svg = prepareLogoSvg(logo);
-
-		expect(svg).not.toMatch(/<title|<circle|width="256"/);
-		expect(svg).toContain('viewBox="35.7 35.7 184.6 184.6"');
+		expect(symbol).toMatch(/<\/symbol>$/);
+		expect(symbol).not.toMatch(/<title|<svg|<\/svg/);
 	});
 });

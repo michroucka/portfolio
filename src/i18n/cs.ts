@@ -47,6 +47,8 @@ export const cs = {
 			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
+		calendarAlt: "Týdenní kalendář rezervací na tabletu",
+		bookingAlt: "Výběr času rezervace na mobilu",
 	},
 	services: {
 		title: "Služby",
@@ -169,7 +171,7 @@ export const cs = {
 	},
 	contact: {
 		title: "Kontakt",
-		intro: "Napište mi přes formulář níže, nebo mi rovnou pošlete e-mail či zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
+		intro: "Napište mi přes formulář, nebo mi rovnou pošlete e-mail či zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
 		launchOffer: {
 			text: "První tři klienti získají slevu 15\u00a0%.",
 			link: "Víc o nabídce",

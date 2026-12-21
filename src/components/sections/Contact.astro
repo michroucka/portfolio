@@ -30,217 +30,221 @@ const messagesJson = toInlineJson(
 ---
 
 <Section id="contact" title={dictionary.contact.title}>
-	<p data-reveal class="max-w-[60ch] text-lg">
-		{dictionary.contact.intro}
-	</p>
-	<p data-reveal class="mt-4 max-w-[60ch]">
-		{dictionary.contact.launchOffer.text}{" "}
-		<a
-			href={getSectionHref("services", locale)}
-			class="font-semibold whitespace-nowrap text-accent link-underline"
-		>
-			{dictionary.contact.launchOffer.link}
-		</a>
-	</p>
-	<dl data-reveal class="mt-8 grid gap-6 sm:grid-cols-2 md:max-w-2xl">
+	<div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
 		<div>
-			<dt class="text-sm font-semibold text-muted uppercase">
-				{dictionary.contact.emailLabel}
-			</dt>
-			<dd class="mt-1 text-xl">
-				<a href={`mailto:${email}`} class="link-underline">
-					{email}
-				</a>
-			</dd>
-		</div>
-		{phone && (
-			<div>
-				<dt class="text-sm font-semibold text-muted uppercase">
-					{dictionary.contact.phoneLabel}
-				</dt>
-				<dd class="mt-1 text-xl">
-					<a
-						href={phoneHref}
-						class="whitespace-nowrap link-underline"
-					>
-						{phone}
-					</a>
-				</dd>
-			</div>
-		)}
-	</dl>
-
-	<script
-		type="application/json"
-		data-contact-messages
-		set:html={messagesJson}
-	/>
-	<form
-		data-reveal
-		method="POST"
-		action={actions.contact}
-		class="mt-12 md:max-w-2xl grid gap-6"
-		data-contact-form
-		novalidate
-	>
-		<div>
-			<label for="contact-name" class="contact-form-label">
-				{dictionary.contact.form.name}
-			</label>
-			<input
-				type="text"
-				name="name"
-				id="contact-name"
-				required
-				aria-describedby="contact-name-error"
-				autocomplete="name"
-				class="contact-form-field"
-			/>
-			<p
-				id="contact-name-error"
-				class="contact-form-error"
-				data-field-error="name"
-			></p>
-		</div>
-		<div>
-			<label for="contact-email" class="contact-form-label">
-				{dictionary.contact.form.email}
-			</label>
-			<input
-				type="email"
-				name="email"
-				id="contact-email"
-				required
-				aria-describedby="contact-email-error"
-				autocomplete="email"
-				class="contact-form-field"
-			/>
-			<p
-				id="contact-email-error"
-				class="contact-form-error"
-				data-field-error="email"
-			></p>
-		</div>
-		<div>
-			<label for="contact-phone" class="contact-form-label">
-				{dictionary.contact.form.phone}{" "}
-				<span class="text-sm text-muted font-normal">
-					{dictionary.contact.form.phoneOptional}
-				</span>
-			</label>
-			<input
-				type="tel"
-				name="phone"
-				id="contact-phone"
-				aria-describedby="contact-phone-error"
-				autocomplete="tel"
-				class="contact-form-field"
-			/>
-			<p
-				id="contact-phone-error"
-				class="contact-form-error"
-				data-field-error="phone"
-			></p>
-		</div>
-		<div>
-			<label for="contact-service" class="contact-form-label">
-				{dictionary.contact.form.service}
-			</label>
-			<select
-				name="service"
-				id="contact-service"
-				required
-				aria-describedby="contact-service-error"
-				class="contact-form-field contact-select"
-			>
-				<option value="">
-					{dictionary.contact.form.servicePlaceholder}
-				</option>
-				{services.map((service) => (
-					<option value={service.id}>
-						{service.data.title[locale]}
-					</option>
-				))}
-				<option value="other">
-					{dictionary.contact.form.serviceOther}
-				</option>
-			</select>
-			<p
-				id="contact-service-error"
-				class="contact-form-error"
-				data-field-error="service"
-			></p>
-		</div>
-		<div>
-			<label for="contact-message" class="contact-form-label">
-				{dictionary.contact.form.message}
-			</label>
-			<textarea
-				rows={6}
-				name="message"
-				id="contact-message"
-				required
-				aria-describedby="contact-message-error"
-				class="contact-form-field resize-y"
-			/>
-			<p
-				id="contact-message-error"
-				class="contact-form-error"
-				data-field-error="message"
-			></p>
-		</div>
-
-		<div class="absolute left-[-9999px]" aria-hidden="true">
-			<label for="contact-note">{dictionary.contact.form.honeypot}</label>
-			<input
-				type="text"
-				tabindex="-1"
-				autocomplete="off"
-				name="note"
-				id="contact-note"
-			/>
-		</div>
-
-		<input type="hidden" name="elapsedMs" value="" data-elapsed />
-		{/* One grid item, so empty Turnstile and status containers add no form gap. */}
-		<div class="flex flex-col items-start">
-			<div data-turnstile class="data-interactive:mb-4"></div>
-			{/* Status beside the button from sm up, where the row has room for it. */}
-			<div class="flex flex-col items-start sm:flex-row sm:items-center">
-				<button
-					type="submit"
-					class="button-primary shrink-0"
-					disabled
-					data-form-submit
+			<p class="max-w-[60ch] text-lg">{dictionary.contact.intro}</p>
+			<p class="mt-4 max-w-[60ch]">
+				{dictionary.contact.launchOffer.text}{" "}
+				<a
+					href={getSectionHref("services", locale)}
+					class="-my-3 inline-block py-3 font-semibold whitespace-nowrap text-accent link-underline"
 				>
-					{dictionary.contact.form.submit}
-				</button>
-				<p
-					role="status"
-					data-form-status
-					class="not-empty:mt-6 sm:not-empty:ms-6 sm:not-empty:mt-0"
-				></p>
-				<noscript>
-					<p class="mt-6 sm:ms-6 sm:mt-0">
-						{dictionary.contact.form.noScript}{" "}
-						<a href={`mailto:${email}`} class="link-underline">
+					{dictionary.contact.launchOffer.link}
+				</a>
+			</p>
+			<dl class="mt-8 grid gap-4">
+				<div>
+					<dt class="text-muted">{dictionary.contact.emailLabel}</dt>
+					<dd class="text-xl">
+						<a
+							href={`mailto:${email}`}
+							class="inline-block py-1.5 link-underline"
+						>
 							{email}
 						</a>
-					</p>
-				</noscript>
-			</div>
+					</dd>
+				</div>
+				{phone && (
+					<div>
+						<dt class="text-muted">
+							{dictionary.contact.phoneLabel}
+						</dt>
+						<dd class="text-xl">
+							<a
+								href={phoneHref}
+								class="inline-block py-1.5 whitespace-nowrap link-underline"
+							>
+								{phone}
+							</a>
+						</dd>
+					</div>
+				)}
+			</dl>
 		</div>
-		<p class="text-sm text-muted">
-			{dictionary.contact.form.privacyBefore}
-			<a
-				href={getPath("privacy", locale)}
-				class="link-underline font-medium"
-			>
-				{dictionary.contact.form.privacyLink}
-			</a>
-			{dictionary.contact.form.privacyAfter}
-		</p>
-	</form>
+
+		<script
+			type="application/json"
+			data-contact-messages
+			set:html={messagesJson}
+		/>
+		<form
+			method="POST"
+			action={actions.contact}
+			class="grid gap-6"
+			data-contact-form
+			novalidate
+		>
+			<div>
+				<label for="contact-name" class="contact-form-label">
+					{dictionary.contact.form.name}
+				</label>
+				<input
+					type="text"
+					name="name"
+					id="contact-name"
+					required
+					aria-describedby="contact-name-error"
+					autocomplete="name"
+					class="contact-form-field"
+				/>
+				<p
+					id="contact-name-error"
+					class="contact-form-error"
+					data-field-error="name"
+				></p>
+			</div>
+			<div>
+				<label for="contact-email" class="contact-form-label">
+					{dictionary.contact.form.email}
+				</label>
+				<input
+					type="email"
+					name="email"
+					id="contact-email"
+					required
+					aria-describedby="contact-email-error"
+					autocomplete="email"
+					class="contact-form-field"
+				/>
+				<p
+					id="contact-email-error"
+					class="contact-form-error"
+					data-field-error="email"
+				></p>
+			</div>
+			<div>
+				<label for="contact-phone" class="contact-form-label">
+					{dictionary.contact.form.phone}{" "}
+					<span class="text-muted font-normal font-stretch-normal">
+						{dictionary.contact.form.phoneOptional}
+					</span>
+				</label>
+				<input
+					type="tel"
+					name="phone"
+					id="contact-phone"
+					aria-describedby="contact-phone-error"
+					autocomplete="tel"
+					class="contact-form-field"
+				/>
+				<p
+					id="contact-phone-error"
+					class="contact-form-error"
+					data-field-error="phone"
+				></p>
+			</div>
+			<div>
+				<label for="contact-service" class="contact-form-label">
+					{dictionary.contact.form.service}
+				</label>
+				<select
+					name="service"
+					id="contact-service"
+					required
+					aria-describedby="contact-service-error"
+					class="contact-form-field contact-select"
+				>
+					<option value="">
+						{dictionary.contact.form.servicePlaceholder}
+					</option>
+					{services.map((service) => (
+						<option value={service.id}>
+							{service.data.title[locale]}
+						</option>
+					))}
+					<option value="other">
+						{dictionary.contact.form.serviceOther}
+					</option>
+				</select>
+				<p
+					id="contact-service-error"
+					class="contact-form-error"
+					data-field-error="service"
+				></p>
+			</div>
+			<div>
+				<label for="contact-message" class="contact-form-label">
+					{dictionary.contact.form.message}
+				</label>
+				<textarea
+					rows={6}
+					name="message"
+					id="contact-message"
+					required
+					aria-describedby="contact-message-error"
+					class="contact-form-field resize-y"
+				/>
+				<p
+					id="contact-message-error"
+					class="contact-form-error"
+					data-field-error="message"
+				></p>
+			</div>
+
+			<div class="absolute left-[-9999px]" aria-hidden="true">
+				<label for="contact-note">
+					{dictionary.contact.form.honeypot}
+				</label>
+				<input
+					type="text"
+					tabindex="-1"
+					autocomplete="off"
+					name="note"
+					id="contact-note"
+				/>
+			</div>
+
+			<input type="hidden" name="elapsedMs" value="" data-elapsed />
+			{/* One grid item, so empty Turnstile and status containers add no form gap. */}
+			<div class="flex flex-col items-start">
+				<div data-turnstile class="data-interactive:mb-4"></div>
+				{/* Status beside the button from sm up, where the row has room for it. */}
+				<div class="flex flex-col items-start sm:flex-row sm:items-center">
+					<button
+						type="submit"
+						class="button-primary shrink-0"
+						disabled
+						data-form-submit
+					>
+						{dictionary.contact.form.submit}
+					</button>
+					<p
+						role="status"
+						data-form-status
+						class="not-empty:mt-6 sm:not-empty:ms-6 sm:not-empty:mt-0"
+					></p>
+					<noscript>
+						<p class="mt-6 sm:ms-6 sm:mt-0">
+							{dictionary.contact.form.noScript}{" "}
+							<a href={`mailto:${email}`} class="link-underline">
+								{email}
+							</a>
+						</p>
+					</noscript>
+				</div>
+			</div>
+			<p class="text-muted">
+				{dictionary.contact.form.privacyBefore}
+				<a
+					href={getPath("privacy", locale)}
+					class="link-underline font-medium"
+				>
+					{dictionary.contact.form.privacyLink}
+				</a>
+				{dictionary.contact.form.privacyAfter}
+			</p>
+		</form>
+	</div>
 </Section>
 
 <script>
@@ -315,6 +319,9 @@ const messagesJson = toInlineJson(
 	let loadedAt = performance.now();
 	let widgetId: string | undefined;
 	let isSubmitting = false;
+	// The button works from the start; a message sent before Turnstile is ready waits for its token.
+	let verification: "pending" | "ready" | "unavailable" = "pending";
+	let isWaitingForVerification = false;
 
 	type StatusKind = "success" | "error" | "verification";
 	let statusKind: StatusKind | undefined;
@@ -410,17 +417,32 @@ const messagesJson = toInlineJson(
 	}
 
 	// The token is single-use: every attempt, successful or not, needs a fresh one.
-	// The widget's callback re-enables the button once the new token is ready.
 	function resetTurnstile(): void {
-		submitButton.disabled = true;
+		verification = "pending";
 		delete turnstileContainer.dataset.interactive;
 		if (widgetId !== undefined) {
 			window.turnstile?.reset(widgetId);
 		}
 	}
 
-	async function handleSubmit(event: SubmitEvent): Promise<void> {
+	function handleSubmit(event: SubmitEvent): void {
 		event.preventDefault();
+		if (isSubmitting) return;
+
+		if (verification === "unavailable") {
+			showTurnstileUnavailable();
+			return;
+		}
+		if (verification === "pending") {
+			isWaitingForVerification = true;
+			clearStatus();
+			setSubmitting(true);
+			return;
+		}
+		void sendMessage();
+	}
+
+	async function sendMessage(): Promise<void> {
 		elapsedInput.value = String(Math.round(performance.now() - loadedAt));
 		clearStatus();
 		setSubmitting(true);
@@ -448,6 +470,11 @@ const messagesJson = toInlineJson(
 	}
 
 	function showTurnstileUnavailable(): void {
+		verification = "unavailable";
+		if (isWaitingForVerification) {
+			isWaitingForVerification = false;
+			setSubmitting(false);
+		}
 		showStatus("verification", messages.verificationUnavailable, true);
 	}
 
@@ -466,19 +493,21 @@ const messagesJson = toInlineJson(
 			language: root.lang,
 			"refresh-expired": "auto",
 			callback: () => {
-				if (!isSubmitting) {
-					submitButton.disabled = false;
-				}
+				verification = "ready";
 				// Turnstile retries on its own: once it recovers, the "email me instead" hint is stale.
 				if (statusKind === "verification") {
 					clearStatus();
 				}
+				if (isWaitingForVerification) {
+					isWaitingForVerification = false;
+					void sendMessage();
+				}
 			},
 			"expired-callback": () => {
-				submitButton.disabled = true;
+				verification = "pending";
 			},
 			"error-callback": () => {
-				submitButton.disabled = true;
+				verification = "unavailable";
 				// A failing reset right after a send must not hide that the message went out.
 				if (statusKind !== "success") {
 					showTurnstileUnavailable();
@@ -515,7 +544,6 @@ const messagesJson = toInlineJson(
 
 	nearViewport.observe(form);
 	form.addEventListener("input", clearFieldError);
-	form.addEventListener("submit", (event) => {
-		void handleSubmit(event);
-	});
+	form.addEventListener("submit", handleSubmit);
+	submitButton.disabled = false;
 </script>

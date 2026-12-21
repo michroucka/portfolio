@@ -6,7 +6,7 @@ export const themeKey = "theme";
 // Must match --theme-background in global.css (the inline script runs before CSS, so it cannot read it).
 export const themeColors: Record<Theme, string> = {
 	dark: "#0E0F11",
-	light: "#F5F3EE",
+	light: "#F3F4F4",
 };
 
 export const themeColorSelector = 'meta[name="theme-color"]';
