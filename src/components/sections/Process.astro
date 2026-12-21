@@ -32,7 +32,7 @@ const stepIcons: ProcessStepIconName[] = [
 		<div aria-hidden="true" class="timeline-track bg-line">
 			<div class="timeline-fill bg-accent"></div>
 		</div>
-		{/* Left-hand steps align right, so every heading starts next to its own icon. */}
+		{/* The narrow measure keeps left-hand headings close to their icon while the text stays left-aligned. */}
 		<ol class="relative grid gap-y-12 md:gap-y-14">
 			{dictionary.process.steps.map((step, index) => (
 				<li
@@ -46,7 +46,7 @@ const stepIcons: ProcessStepIconName[] = [
 					>
 						<ProcessStepIcon name={stepIcons[index]} />
 					</div>
-					<div class="col-start-2 row-start-1 pt-0.5 md:col-start-1 md:w-full md:max-w-md md:justify-self-end md:pt-1.5 md:text-right md:group-even:col-start-3 md:group-even:justify-self-start md:group-even:text-left">
+					<div class="col-start-2 row-start-1 pt-0.5 md:col-start-1 md:w-full md:max-w-[22rem] md:justify-self-end md:pt-1.5 md:group-even:col-start-3 md:group-even:justify-self-start">
 						<h3 class="text-xl">{step.title}</h3>
 						<p class="mt-2">{step.description}</p>
 					</div>
