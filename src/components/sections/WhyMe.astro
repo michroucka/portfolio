@@ -1,0 +1,27 @@
+---
+import { getDictionary, type Locale } from "../../i18n";
+import Section from "../Section.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dictionary = getDictionary(locale);
+---
+
+<Section
+	id="why-me"
+	title={dictionary.whyMe.title}
+	intro={dictionary.whyMe.intro}
+	titleBeside
+>
+	<ul class="grid gap-y-10">
+		{dictionary.whyMe.reasons.map((reason) => (
+			<li>
+				<h3 class="text-xl">{reason.title}</h3>
+				<p class="mt-2 max-w-[60ch]">{reason.description}</p>
+			</li>
+		))}
+	</ul>
+</Section>

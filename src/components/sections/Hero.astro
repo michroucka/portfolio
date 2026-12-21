@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import careTrackerDashboard from "../../assets/projects/caretracker/screens/dashboard.png";
-import bookingDate from "../../assets/projects/nohy-v-cajku/screens/booking-date.png";
+import nohyVCajkuHome from "../../assets/projects/nohy-v-cajku/screens/web-home-phone.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import { getSectionHref } from "../../lib/sections";
@@ -59,8 +59,8 @@ const titleParts = splitLastWord(dictionary.hero.title);
 		>
 			<Phone screenColor="#38252a">
 				<Image
-					src={bookingDate}
-					alt={dictionary.hero.bookingAlt}
+					src={nohyVCajkuHome}
+					alt={dictionary.hero.nohyVCajkuAlt}
 					widths={[200, 400]}
 					sizes="(min-width: 640px) 180px, 25vw"
 					loading="eager"

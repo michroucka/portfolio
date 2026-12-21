@@ -49,7 +49,7 @@ export const cs = {
 		secondaryCta: "Ukázky práce",
 		careTrackerAlt:
 			"CareTracker na notebooku: měsíční přehled pečovatelské služby",
-		bookingAlt: "Nohy v cajku na telefonu: výběr dne rezervace",
+		nohyVCajkuAlt: "Nohy v cajku na telefonu: úvodní stránka webu",
 	},
 	services: {
 		title: "Služby",
@@ -99,6 +99,32 @@ export const cs = {
 		close: "Zavřít",
 		previous: "Předchozí obrázek",
 		next: "Další obrázek",
+	},
+	whyMe: {
+		title: "Proč se mnou",
+		intro: "Web dnes s pomocí AI vygeneruje za pár minut kdokoli. Rozdíl poznáte ve chvíli, kdy má něco opravdu umět, něco se pokazí nebo je potřeba ho změnit.",
+		reasons: [
+			{
+				title: "AI používám, ale rozhoduji já",
+				description:
+					"AI mi zrychluje práci, jako dnes skoro každému vývojáři. Nikdy ale neberu první výsledek tak, jak je. Všechno projdu, otestuji a upravím a nepředám vám nic, čemu sám nerozumím.",
+			},
+			{
+				title: "Mám to vystudované",
+				description:
+					"Softwarové inženýrství jsem vystudoval na Západočeské univerzitě a pokračuji v magisterském studiu. Díky tomu poznám, kdy je řešení dobré a kdy jen vypadá hotově.",
+			},
+			{
+				title: "Umím i větší systémy",
+				description:
+					"Online rezervace, platby přes QR kód, přihlášení s různými právy nebo měsíční vyúčtování. Oba projekty výše si můžete sami proklikat.",
+			},
+			{
+				title: "Všechno od jednoho člověka",
+				description:
+					"Web i aplikaci navrhnu, naprogramuji a spustím sám, a když potřebujete, přidám logo a fotky. Nemusíte shánět zvlášť grafika, fotografa a programátora.",
+			},
+		],
 	},
 	process: {
 		title: "Jak spolupráce probíhá",

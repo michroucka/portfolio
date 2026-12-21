@@ -8,6 +8,7 @@ import { getProjectsForLocale } from "../../lib/projects";
 import Hero from "../sections/Hero.astro";
 import Services from "../sections/Services.astro";
 import FeaturedProjects from "../sections/FeaturedProjects.astro";
+import WhyMe from "../sections/WhyMe.astro";
 import Process from "../sections/Process.astro";
 import About from "../sections/About.astro";
 import Contact from "../sections/Contact.astro";
@@ -40,6 +41,7 @@ const projects = getProjectsForLocale(await getCollection("projects"), locale, {
 	<Hero locale={locale} />
 	<Services services={services} locale={locale} />
 	<FeaturedProjects projects={projects} locale={locale} />
+	<WhyMe locale={locale} />
 	<About locale={locale} />
 	<Process locale={locale} />
 	<Contact services={services} locale={locale} />

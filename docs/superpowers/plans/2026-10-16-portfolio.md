@@ -346,7 +346,7 @@ funkci sestavení a odeslání e-mailu; action `contact`; mapování chyb na kl�
 
 - *Rozhodnutí:*
   - Samostatná `HeroMark.astro` se symbolem `mr.` vpravo od textu, jen od `md`. Na telefonu je skrytá, aby CTA zůstalo nahoře, takže tam animace není.
-  - `HeroMark.astro` jsem později odstranil, logo se v hero opakovalo. Vpravo (na telefonu pod CTA) jsou CareTracker na notebooku a Nohy v cajku na telefonu (`components/devices/`) a animace běží na tečce nadpisu (`BrandDot animated`).
+  - `HeroMark.astro` jsem později odstranil, logo se v hero opakovalo. Vpravo (na telefonu pod CTA) jsou CareTracker na notebooku a úvodní stránka Nohou v cajku na telefonu (`components/devices/`) a animace běží na tečce nadpisu (`BrandDot animated`).
   - Jedno SVG pro obě témata: barvy přepisuje CSS (písmena `--color-foreground`, tečka `--color-accent`), nevykreslují se dvě kopie jako v `Logo.astro`. Značka je `aria-hidden`: obsah nese `<h1>`, logo s popiskem je v hlavičce.
   - Animaci spouští skript atributem `data-dot-cursor` (po načtení se zpožděním 600 ms, jen když je značka vidět a není zapnutý reduced motion), CSS ji pustí jen s tímto atributem uvnitř `@media (prefers-reduced-motion: no-preference)`. Bez JS i bez animace drží tečku atributy `<rect>`, takže klidový stav je vždy „mr.“.
   - Po načtení proběhne jednou, pak znovu při najetí myší (volitelný hover z manuálu značky). Interval zamítnutý: manuál chce jedno přehrání a opakované blikání delší než 5 s by podle WCAG 2.2.2 potřebovalo ovládání pauzy.
