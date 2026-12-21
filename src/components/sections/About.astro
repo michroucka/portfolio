@@ -14,13 +14,13 @@ const dictionary = getDictionary(locale);
 ---
 
 <Section id="about" title={dictionary.about.title}>
-	<div class="grid items-start gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
+	<div class="grid items-start gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
 		<Image
 			data-reveal
 			src={portrait}
 			alt={dictionary.about.photoAlt}
 			widths={[400, 800, 1200]}
-			sizes="(min-width: 1280px) 474px, (min-width: 768px) 37vw, calc(100vw - 48px)"
+			sizes="(min-width: 1280px) 395px, (min-width: 768px) 31vw, calc(100vw - 48px)"
 			class="aspect-[4/5] w-full object-cover"
 		/>
 		<div class="max-w-[60ch]">
