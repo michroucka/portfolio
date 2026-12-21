@@ -1,7 +1,7 @@
 # Michal Roučka – portfolio website
 
 A bilingual (Czech/English) website through which I offer websites, booking systems and custom
-web applications to small businesses in the Pilsen region.
+web applications to businesses and sole traders in the Pilsen region.
 
 ![Homepage in the dark theme](docs/screenshots/home-dark.png)
 

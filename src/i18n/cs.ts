@@ -15,7 +15,7 @@ export const cs = {
 	},
 	footer: {
 		tagline:
-			"Weby a aplikace pro živnostníky a malé firmy z Plzeňska a celé ČR.",
+			"Weby a aplikace pro firmy a živnostníky z Plzeňska a celé ČR.",
 		contactHeading: "Kontakt",
 		region: "Plzeňsko · celá ČR",
 		writeMessage: "Napište mi",
@@ -37,14 +37,14 @@ export const cs = {
 		skipToMain: "Přeskočit na obsah",
 	},
 	home: {
-		title: "Michal Roučka – weby a aplikace pro malé firmy",
+		title: "Michal Roučka – weby a aplikace pro firmy a živnostníky",
 		description:
-			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro malé firmy z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
+			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro firmy a živnostníky z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
 	},
 	hero: {
-		title: "Weby a aplikace, které vám ušetří čas",
+		title: "Weby a aplikace pro firmy a živnostníky",
 		subtitle:
-			"Od jednoduchého webu po online rezervace místo papírového diáře. Cenu znáte předem a hotový web patří vám. Z\u00a0Plzeňska pro celou ČR.",
+			"Všechno navrhuji na míru, bez šablon. Zákazníci vás najdou na Googlu a objednají se bez telefonování. Papíry a tabulky nahradí aplikace, která sedí vaší firmě. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
 		careTrackerAlt:
@@ -139,7 +139,7 @@ export const cs = {
 	about: {
 		title: "O mně",
 		text: [
-			"Jmenuji se Michal Roučka, pocházím z okolí Plzně a stavím weby a aplikace pro živnostníky a malé firmy. Pedikúře v Kralovicích jsem například nahradil papírový diář online rezervacemi a navrhl jí web, logo i vizitky.",
+			"Jmenuji se Michal Roučka, pocházím z okolí Plzně a stavím weby a aplikace pro firmy a živnostníky. Pedikúře v Kralovicích jsem například nahradil papírový diář online rezervacemi a navrhl jí web, logo i vizitky.",
 			"V roce 2026 jsem na Fakultě aplikovaných věd ZČU dokončil bakaláře v oboru softwarové inženýrství a pokračuji v navazujícím magisterském studiu.",
 			"Kromě programování fotím a dělám i grafiku. Web vám proto sám navrhnu tak, aby seděl k vaší značce, a když budete chtít, připravím k němu fotky nebo logo.",
 			"Pracuji sám, takže mluvíte vždy přímo s tím, kdo váš web navrhuje i programuje. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",

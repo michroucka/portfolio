@@ -16,7 +16,7 @@ export const en: Dictionary = {
 	},
 	footer: {
 		tagline:
-			"Websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia.",
+			"Websites and applications for businesses and sole traders in the Pilsen Region and across Czechia.",
 		contactHeading: "Contact",
 		region: "Pilsen Region · all of Czechia",
 		writeMessage: "Get in touch",
@@ -38,14 +38,14 @@ export const en: Dictionary = {
 		skipToMain: "Skip to content",
 	},
 	home: {
-		title: "Michal Roučka – websites and applications for small businesses",
+		title: "Michal Roučka – websites and apps for businesses and sole traders",
 		description:
-			"I design and build websites, booking systems and custom applications for small businesses in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
+			"I design and build websites, booking systems and custom applications for businesses and sole traders in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
 	},
 	hero: {
-		title: "Websites and apps that save you time",
+		title: "Websites and apps for businesses and sole traders",
 		subtitle:
-			"From a simple website to online bookings instead of a paper diary. You know the price up front and the finished website is yours. Based in the Pilsen Region, working across Czechia.",
+			"Everything is designed around you, no templates. Customers find you on Google and book without calling. Paper and spreadsheets give way to an app that fits your business. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
 		careTrackerAlt:
@@ -140,7 +140,7 @@ export const en: Dictionary = {
 	about: {
 		title: "About me",
 		text: [
-			"My name is Michal Roučka, I’m from the Pilsen area and I build websites and apps for sole traders and small businesses. For a pedicure salon in Kralovice, for example, I replaced the paper diary with online bookings and designed the website, logo and business cards.",
+			"My name is Michal Roučka, I’m from the Pilsen area and I build websites and apps for businesses and sole traders. For a pedicure salon in Kralovice, for example, I replaced the paper diary with online bookings and designed the website, logo and business cards.",
 			"In 2026 I finished my bachelor’s degree in software engineering at the Faculty of Applied Sciences, University of West Bohemia, and I’m continuing there with a master’s.",
 			"Besides programming, I take photos and do graphic design. That means I design your website myself so that it fits your brand, and if you like, I prepare the photos or the logo too.",
 			"I work on my own, so you always talk directly to the person who designs and codes your website. We can meet in person or online, so it doesn’t matter where in the country you are.",

@@ -2,7 +2,7 @@
 
 Vizuální přehled: [`brand-board.html`](brand-board.html)
 
-**Poziční věta:** Pro malé firmy z Plzně a okolí je Michal Roučka vývojář, který jim postaví web i aplikaci
+**Poziční věta:** Pro firmy a živnostníky z Plzně a okolí je Michal Roučka vývojář, který jim postaví web i aplikaci
 na míru – srozumitelně, osobně a se spolehlivostí, jakou čekají od profesionála.
 
 **Přívlastky:** spolehlivý · moderní · přátelský · profesionální, ale osobní
@@ -70,7 +70,7 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 
 ## 4. Prvek značky: tečka
 
-Kulatá tečka v barvě Signal (Signal Deep ve světlém tématu) na konci hlavních nadpisů („Weby a aplikace pro malé firmy.“).
+Kulatá tečka v barvě Signal (Signal Deep ve světlém tématu) na konci hlavních nadpisů („Weby a aplikace pro firmy a živnostníky.“).
 Ne znak `.` z písma (ten je v Archivu hranatý), ale samostatný kulatý prvek o průměru ~0,23 em sedící na účaří. Jen u nadpisů,
 které jsou celou větou, a nejvýš jednou na obrazovku.
 
