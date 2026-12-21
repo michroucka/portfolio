@@ -22,7 +22,7 @@ const { title, description, features, priceFrom } = service.data;
 	</div>
 	<div>
 		<p class="max-w-prose text-lg">{description[locale]}</p>
-		<ul class="mt-6 list-disc gap-x-12 space-y-2 ps-5 marker:text-muted sm:columns-2">
+		<ul class="mt-6 list-disc gap-x-12 space-y-2 ps-5 marker:text-accent sm:columns-2">
 			{features[locale].map((feature) => (
 				<li class="break-inside-avoid">{feature}</li>
 			))}
