@@ -32,23 +32,21 @@ const stepIcons: ProcessStepIconName[] = [
 		<div aria-hidden="true" class="timeline-track bg-line">
 			<div class="timeline-fill bg-accent"></div>
 		</div>
-		{/* From md every step spans two rows and starts one row after the previous one, so a step
-		     begins beside the previous one instead of below it. */}
-		<ol class="relative grid gap-y-10 md:auto-rows-[minmax(6rem,auto)] md:gap-y-0">
+		{/* Left-hand steps align right, so every heading starts next to its own icon. */}
+		<ol class="relative grid gap-y-12 md:gap-y-14">
 			{dictionary.process.steps.map((step, index) => (
 				<li
 					data-timeline-step
 					data-reached
-					style={{ "--row": index + 1 }}
-					class="group grid grid-cols-[2.5rem_1fr] gap-x-5 md:col-start-1 md:row-[var(--row)/span_2] md:grid-cols-[1fr_3rem_1fr] md:gap-x-10"
+					class="group grid grid-cols-[2.25rem_1fr] gap-x-5 md:grid-cols-[1fr_2.5rem_1fr] md:gap-x-8"
 				>
 					<div
 						data-timeline-node
-						class="col-start-1 row-start-1 grid size-10 place-items-center rounded-full border border-line bg-background text-xl text-muted ring-4 ring-background transition-colors duration-300 group-data-reached:border-accent group-data-reached:text-accent md:col-start-2 md:size-12 md:text-2xl"
+						class="col-start-1 row-start-1 grid size-9 place-items-center rounded-full border border-line bg-background text-lg text-muted ring-4 ring-background transition-colors duration-300 group-data-reached:border-accent group-data-reached:text-accent md:col-start-2 md:size-10"
 					>
 						<ProcessStepIcon name={stepIcons[index]} />
 					</div>
-					<div class="col-start-2 row-start-1 pt-0.5 md:col-start-1 md:w-full md:max-w-md md:justify-self-end md:pt-1.5 md:pb-8 md:group-even:col-start-3 md:group-even:justify-self-start">
+					<div class="col-start-2 row-start-1 md:col-start-1 md:w-full md:max-w-md md:justify-self-end md:pt-0.5 md:text-right md:group-even:col-start-3 md:group-even:justify-self-start md:group-even:text-left">
 						<h3 class="text-xl">{step.title}</h3>
 						<p class="mt-2">{step.description}</p>
 					</div>
@@ -63,9 +61,9 @@ const stepIcons: ProcessStepIconName[] = [
 	   fallbacks run the line from the first icon to the bottom of the list. */
 	.timeline-track {
 		position: absolute;
-		left: 1.25rem;
-		top: var(--timeline-start, 1.25rem);
-		height: var(--timeline-length, calc(100% - 1.25rem));
+		left: 1.125rem;
+		top: var(--timeline-start, 1.125rem);
+		height: var(--timeline-length, calc(100% - 1.125rem));
 		/* Two pixels so the centred line lands on whole pixels instead of blurring across two. */
 		width: 2px;
 		translate: -50% 0;
