@@ -23,32 +23,30 @@ const stepIcons: ProcessStepIconName[] = [
 ];
 ---
 
-<Section id="collaboration" title={dictionary.process.title}>
-	<!-- A vertical timeline: down the left edge on phones, through the middle from md with the
-	     steps alternating sides. The line fills with the accent up to the middle of the viewport
+<Section id="collaboration" title={dictionary.process.title} titleBeside>
+	<!-- A vertical timeline with the line down its left edge. The line fills with the accent up to the middle of the viewport
 	     as the page scrolls (script below). Every step is rendered as reached, so without
 	     JavaScript or with reduced motion the timeline is simply fully coloured. -->
 	<div data-process-timeline class="relative">
 		<div aria-hidden="true" class="timeline-track bg-line">
 			<div class="timeline-fill bg-accent"></div>
 		</div>
-		{/* The narrow measure keeps left-hand headings close to their icon while the text stays left-aligned. */}
 		<ol class="relative grid gap-y-12 md:gap-y-14">
 			{dictionary.process.steps.map((step, index) => (
 				<li
 					data-timeline-step
 					data-reached
-					class="group grid grid-cols-[2.5rem_1fr] gap-x-5 md:grid-cols-[1fr_3rem_1fr] md:gap-x-8"
+					class="group grid grid-cols-[2.5rem_1fr] gap-x-5 md:grid-cols-[3rem_1fr] md:gap-x-8"
 				>
 					<div
 						data-timeline-node
-						class="col-start-1 row-start-1 grid size-10 place-items-center rounded-full border border-line bg-background text-xl text-muted ring-4 ring-background transition-colors duration-300 group-data-reached:border-accent group-data-reached:text-accent md:col-start-2 md:size-12 md:text-2xl"
+						class="col-start-1 row-start-1 grid size-10 place-items-center rounded-full border border-line bg-background text-xl text-muted ring-4 ring-background transition-colors duration-300 group-data-reached:border-accent group-data-reached:text-accent md:size-12 md:text-2xl"
 					>
 						<ProcessStepIcon name={stepIcons[index]} />
 					</div>
-					<div class="col-start-2 row-start-1 pt-0.5 md:col-start-1 md:w-full md:max-w-[22rem] md:justify-self-end md:pt-1.5 md:group-even:col-start-3 md:group-even:justify-self-start">
+					<div class="col-start-2 row-start-1 pt-0.5 md:pt-1.5">
 						<h3 class="text-xl">{step.title}</h3>
-						<p class="mt-2">{step.description}</p>
+						<p class="mt-2 max-w-[60ch]">{step.description}</p>
 					</div>
 				</li>
 			))}
@@ -70,7 +68,7 @@ const stepIcons: ProcessStepIconName[] = [
 		overflow: hidden;
 
 		@media (width >= 48rem) {
-			left: 50%;
+			left: 1.5rem;
 		}
 	}
 
