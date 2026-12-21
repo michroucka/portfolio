@@ -44,7 +44,7 @@ export const cs = {
 	hero: {
 		title: "Weby a aplikace pro firmy a živnostníky",
 		subtitle:
-			"Na míru a bez šablon. Zákazníci vás snadno najdou a objednají se online, papíry a tabulky nahradí vlastní aplikace. Z\u00a0Plzeňska pro celou ČR.",
+			"Weby, které přinášejí poptávky, a aplikace, které šetří čas. Vše na míru a bez šablon. Zákazníci vás snadno najdou a objednají se online, papíry a tabulky nahradí vlastní aplikace. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
 		careTrackerAlt:
