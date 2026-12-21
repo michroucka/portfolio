@@ -19,7 +19,7 @@ export const en: Dictionary = {
 			"Websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia.",
 		contactHeading: "Contact",
 		region: "Pilsen Region · all of Czechia",
-		writeMessage: "Send a message",
+		writeMessage: "Get in touch",
 		profilesHeading: "Profiles",
 		lightThemeToggle: "Light theme",
 		privacy: "Privacy policy",
@@ -43,9 +43,9 @@ export const en: Dictionary = {
 			"I design and build websites, booking systems and custom applications for small businesses in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
 	},
 	hero: {
-		title: "Websites and applications for small businesses",
+		title: "Websites and apps that save you time",
 		subtitle:
-			"From showcase websites to tailor-made booking systems. Personal, straightforward, and agency markup-free. Based in the Pilsen Region, working across Czechia.",
+			"From a simple website to online bookings instead of a paper diary. You know the price up front and the finished website is yours. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
 		careTrackerAlt:
@@ -62,7 +62,7 @@ export const en: Dictionary = {
 		},
 		priceNote: "I will give you an exact price after a free consultation.",
 		somethingElse: "Need something else?",
-		somethingElseLink: "Let’s talk",
+		somethingElseLink: "Get in touch",
 	},
 	projects: {
 		title: "Selected projects",
@@ -118,12 +118,12 @@ export const en: Dictionary = {
 			{
 				title: "Materials",
 				description:
-					"Texts, photos and a logo. Don’t have them? No problem. I write the texts after a short chat, take the photos and design the logo. Everything fits together and you just approve the result.",
+					"If you don’t have texts, photos or a logo yet, I prepare them. I write the texts after a short chat, take the photos and design the logo. Everything fits together and you just approve the result.",
 			},
 			{
 				title: "Development",
 				description:
-					"You get a link to the work-in-progress website right at the start, so you can follow the progress and click through it on your phone too. I take your feedback on board right away, not at the end.",
+					"You get a link to the work-in-progress website right at the start. You can check the progress any time and click through it on your phone too. I work your feedback in as we go.",
 			},
 			{
 				title: "Launch",
@@ -133,41 +133,41 @@ export const en: Dictionary = {
 			{
 				title: "Support",
 				description:
-					"I don’t disappear after launch. We handle fixes, changes and further development together, whenever you need. Just write or call and we agree on what to do and when.",
+					"I take care of fixes, changes and further development after launch too. Just write or call and we agree on what to do and when.",
 			},
 		],
 	},
 	about: {
 		title: "About me",
 		text: [
-			"My name is Michal Roučka and I’m from the Pilsen area. In 2026 I finished my bachelor’s degree in software engineering at the Faculty of Applied Sciences, University of West Bohemia, and I’m continuing there with a master’s.",
-			"I build websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia. I find it fulfilling to leave behind something that genuinely helps people. That’s why I build every website as if it were my business card – because it is.",
-			"Besides programming, I take photos and do some graphic design. So I can not only build your website but also design it to look good and fit your brand, and if you like, I can prepare the photos or the logo too.",
-			"I work on my own, so you always talk directly to me – the person who designs and codes your website. And it doesn’t matter whether you’re in the Pilsen Region or on the other side of the country.",
+			"My name is Michal Roučka, I’m from the Pilsen area and I build websites and apps for sole traders and small businesses. For a pedicure salon in Kralovice, for example, I replaced the paper diary with online bookings and designed the website, logo and business cards.",
+			"In 2026 I finished my bachelor’s degree in software engineering at the Faculty of Applied Sciences, University of West Bohemia, and I’m continuing there with a master’s.",
+			"Besides programming, I take photos and do graphic design. That means I design your website myself so that it fits your brand, and if you like, I prepare the photos or the logo too.",
+			"I work on my own, so you always talk directly to the person who designs and codes your website. We can meet in person or online, so it doesn’t matter where in the country you are.",
 		],
 		cta: "Want to talk about your project?",
 		ctaLink: "Get in touch",
 		valuesTitle: "What I stand for",
 		values: [
 			{
-				title: "Fast communication",
+				title: "A reply within two working days",
 				description:
-					"I reply quickly and clearly. I explain what I do and why, so the decisions stay yours.",
+					"I get back to you within two working days at the latest. I explain everything so that the decisions stay yours.",
 			},
 			{
-				title: "Reliability",
+				title: "A fixed price up front",
 				description:
-					"Agreed deadlines hold, and you always know where things stand. If anything changes, you hear it from me straight away, not on the day of delivery.",
+					"You know the scope, the deadline and the price before I start working. If anything changes, you hear it from me straight away.",
 			},
 			{
-				title: "A fast, well-built website",
+				title: "The website is yours",
 				description:
-					"It loads instantly, works on phones and computers, and is built to be easy to maintain and extend.",
+					"The domain and hosting are in your name and you pay the providers directly. I also show you how to edit the content.",
 			},
 			{
-				title: "Your satisfaction",
+				title: "Done when you’re happy",
 				description:
-					"The job is done when you’re happy with it. Not the moment I tick it off my list.",
+					"You see the work in progress from the start and can comment on anything. The website is finished once you are happy with it.",
 			},
 		],
 		photoAlt: "Portrait of Michal Roučka",

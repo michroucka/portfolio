@@ -18,7 +18,7 @@ export const cs = {
 			"Weby a aplikace pro živnostníky a malé firmy z Plzeňska a celé ČR.",
 		contactHeading: "Kontakt",
 		region: "Plzeňsko · celá ČR",
-		writeMessage: "Napsat zprávu",
+		writeMessage: "Napište mi",
 		profilesHeading: "Profily",
 		lightThemeToggle: "Světlé téma",
 		privacy: "Ochrana osobních údajů",
@@ -42,9 +42,9 @@ export const cs = {
 			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro malé firmy z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
 	},
 	hero: {
-		title: "Weby a aplikace pro malé firmy",
+		title: "Weby a aplikace, které vám ušetří čas",
 		subtitle:
-			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z\u00a0Plzeňska pro celou ČR.",
+			"Od jednoduchého webu po online rezervace místo papírového diáře. Cenu znáte předem a hotový web patří vám. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
 		careTrackerAlt:
@@ -61,7 +61,7 @@ export const cs = {
 			text: "První tři klienti získají slevu 15\u00a0% ze sjednané ceny. Na oplátku mi stačí krátká reference a souhlas, že můžu váš projekt ukázat mezi svými pracemi.",
 		},
 		somethingElse: "Potřebujete něco jiného?",
-		somethingElseLink: "Pojďme se pobavit",
+		somethingElseLink: "Napište mi",
 	},
 	projects: {
 		title: "Vybrané projekty",
@@ -117,12 +117,12 @@ export const cs = {
 			{
 				title: "Podklady",
 				description:
-					"Texty, fotky a logo. Nemáte je? Nevadí. Texty napíšu podle krátkého rozhovoru, fotky nafotím a logo navrhnu. Všechno spolu bude ladit a vy jen schválíte výsledek.",
+					"Pokud ještě nemáte texty, fotky nebo logo, připravím je. Texty napíšu podle krátkého rozhovoru, fotky nafotím a logo navrhnu. Všechno spolu bude ladit a vy jen schválíte výsledek.",
 			},
 			{
 				title: "Vývoj",
 				description:
-					"Odkaz na rozpracovanou verzi webu dostanete hned na začátku, takže průběžně vidíte, jak práce postupuje, a můžete si ji proklikat i na mobilu. Připomínky zapracuji hned, ne až na konci.",
+					"Odkaz na rozpracovanou verzi webu dostanete hned na začátku. Kdykoli se můžete podívat, jak práce postupuje, a proklikat si ji i na mobilu. Připomínky zapracovávám průběžně.",
 			},
 			{
 				title: "Spuštění",
@@ -132,41 +132,41 @@ export const cs = {
 			{
 				title: "Podpora",
 				description:
-					"Po spuštění se nikam neztratím. Opravy, úpravy i další rozvoj webu řešíme spolu, kdykoli bude potřeba. Stačí napsat nebo zavolat a domluvíme se, co a kdy uděláme.",
+					"Opravy, úpravy i další rozvoj webu pro vás řeším i po spuštění. Stačí napsat nebo zavolat a domluvíme se, co a kdy uděláme.",
 			},
 		],
 	},
 	about: {
 		title: "O mně",
 		text: [
-			"Jmenuji se Michal Roučka a pocházím z okolí Plzně. Na Fakultě aplikovaných věd ZČU jsem v roce 2026 dokončil bakaláře v oboru softwarové inženýrství a pokračuji zde v navazujícím magisterském studiu.",
-			"Weby a aplikace stavím pro živnostníky a malé firmy z Plzeňska i celé ČR. Naplňuje mě, když po mně zůstane něco, co lidem opravdu pomáhá. Každý web proto dělám tak, jako by byl mojí vizitkou – protože jí je.",
-			"Kromě programování fotím a částečně se věnuji i grafice. Web proto umím nejen postavit, ale i navrhnout tak, aby dobře vypadal a seděl k vaší značce. Když budete chtít, mohu připravit i fotky nebo logo.",
-			"Pracuji sám, takže mluvíte vždy přímo se mnou – s tím, kdo váš web navrhuje i programuje. A nezáleží na tom, jestli jste z Plzeňska, nebo z druhého konce republiky.",
+			"Jmenuji se Michal Roučka, pocházím z okolí Plzně a stavím weby a aplikace pro živnostníky a malé firmy. Pedikúře v Kralovicích jsem například nahradil papírový diář online rezervacemi a navrhl jí web, logo i vizitky.",
+			"V roce 2026 jsem na Fakultě aplikovaných věd ZČU dokončil bakaláře v oboru softwarové inženýrství a pokračuji v navazujícím magisterském studiu.",
+			"Kromě programování fotím a dělám i grafiku. Web vám proto sám navrhnu tak, aby seděl k vaší značce, a když budete chtít, připravím k němu fotky nebo logo.",
+			"Pracuji sám, takže mluvíte vždy přímo s tím, kdo váš web navrhuje i programuje. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
 		],
 		cta: "Chcete probrat svůj projekt?",
 		ctaLink: "Napište mi",
 		valuesTitle: "Na čem si zakládám",
 		values: [
 			{
-				title: "Rychlá komunikace",
+				title: "Odpověď do dvou pracovních dnů",
 				description:
-					"Odpovídám rychle a srozumitelně. Řeknu vám, co a proč dělám, abyste se mohli rozhodovat sami.",
+					"Ozvu se vám nejpozději do dvou pracovních dnů. Všechno vysvětlím tak, abyste se mohli rozhodovat sami.",
 			},
 			{
-				title: "Spolehlivost",
+				title: "Pevná cena předem",
 				description:
-					"Domluvené termíny dodržuji a o průběhu máte vždy přehled. Když se cokoli změní, dozvíte se to ode mě hned, ne až v den odevzdání.",
+					"Rozsah, termín i cenu znáte dřív, než začnu pracovat. Když se cokoli změní, dozvíte se to ode mě hned.",
 			},
 			{
-				title: "Rychlý a kvalitní web",
+				title: "Web patří vám",
 				description:
-					"Načte se hned, funguje na telefonu i na počítači a je postavený tak, aby se dal snadno udržovat a rozšiřovat.",
+					"Doména i hosting jsou na vaše jméno a platíte je přímo poskytovateli. Ukážu vám také, jak si obsah upravit.",
 			},
 			{
-				title: "Vaše spokojenost",
+				title: "Hotovo, až budete spokojení",
 				description:
-					"Hotovo je, až když jste spokojení vy. Ne ve chvíli, kdy si úkol odškrtnu já.",
+					"Rozpracovaný web vidíte od začátku a můžete mi k němu cokoli připomenout. Dokončený je, až když s ním budete spokojení.",
 			},
 		],
 		photoAlt: "Portrét Michala Roučky",
