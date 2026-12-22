@@ -223,7 +223,7 @@ export const cs = {
 			},
 			{
 				question: "Můžu si obsah měnit sám?",
-				answer: "Ano, když se na tom předem domluvíme. Připravím vám jednoduchou správu a ukážu, jak funguje. Nebo mi změny pošlete a udělám je za vás.",
+				answer: "Ano, když se na tom předem domluvíme. Připravím vám jednoduchou správu a ukážu, jak funguje. Nebo mi změny prostě pošlete a zapracuji je za vás.",
 			},
 			{
 				question: "Už web mám. Dá se předělat?",

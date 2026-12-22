@@ -224,7 +224,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "Can I change the content myself?",
-				answer: "Yes, if we agree on it in advance. I’ll set up a simple way to edit it and show you how it works. Or send me the changes and I’ll make them for you.",
+				answer: "Yes, if we agree on it in advance. I’ll set up a simple way to edit it and show you how it works. Or just send me the changes and I’ll work them in for you.",
 			},
 			{
 				question: "I already have a website. Can you redo it?",
