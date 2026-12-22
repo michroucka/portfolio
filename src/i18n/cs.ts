@@ -107,32 +107,32 @@ export const cs = {
 			{
 				title: "Konzultace",
 				description:
-					"Sejdeme se osobně nebo online a probereme, co vaše firma potřebuje a co má web vyřešit. Projdeme si vaše zákazníky i konkurenci a poradím, jaké řešení bude pro vás nejlepší. Nezávazně a zdarma.",
+					"Sejdeme se osobně nebo online a projdeme, jak vaše firma funguje, co vás zdržuje a co vám chybí. Poradím, jestli se vám víc vyplatí web, aplikace, nebo obojí. Nezávazně a zdarma.",
 			},
 			{
 				title: "Návrh",
 				description:
-					"Připravím návrh řešení s přesným rozsahem, termínem a pevnou cenou, takže dopředu víte, co dostanete a kolik zaplatíte. Do práce se pustím, až když se vším budete spokojení.",
+					"Sepíšu, co přesně postavím, kolik to bude stát a kdy to bude hotové. Nabídku si v klidu projdete, a co vám nebude sedět, upravíme. Začínám, až ji schválíte.",
 			},
 			{
 				title: "Podklady",
 				description:
-					"Pokud ještě nemáte texty, fotky nebo logo, připravím je. Texty napíšu podle krátkého rozhovoru, fotky nafotím a navrhnu jednoduché logo. Všechno spolu bude ladit a vy jen schválíte výsledek.",
+					"Pošlete mi texty, fotky a logo, pokud je máte. Co chybí, připravím: texty sepíšu podle krátkého rozhovoru, fotky nafotím a navrhnu jednoduché logo. Vy jen řeknete, jestli to sedí.",
 			},
 			{
 				title: "Vývoj",
 				description:
-					"Odkaz na rozpracovanou verzi webu dostanete hned na začátku. Kdykoli se můžete podívat, jak práce postupuje, a proklikat si ji i na mobilu. Připomínky zapracovávám průběžně.",
+					"Hned na začátku dostanete odkaz, na kterém uvidíte, jak web nebo aplikace roste. Otevřete si ho na počítači i na mobilu a napíšete mi, co byste chtěli jinak.",
 			},
 			{
 				title: "Spuštění",
 				description:
-					"Poradím s výběrem hostingu a koupí domény. Obojí bude na vaše jméno a platíte je přímo poskytovateli, takže web patří vám. Pak ho spustím, nastavím pro Google a ukážu vám, jak si obsah upravit.",
+					"Pomůžu vám vybrat hosting a koupit doménu, obojí platíte přímo poskytovateli. Pak všechno spustím, web nastavím pro Google a ukážu vám, jak s ním nebo s aplikací pracovat.",
 			},
 			{
 				title: "Podpora",
 				description:
-					"Opravy, úpravy i další rozvoj webu pro vás řeším i po spuštění. Stačí napsat nebo zavolat a domluvíme se, co a kdy uděláme.",
+					"Po spuštění nezmizím. Když bude potřeba něco opravit, upravit nebo přidat, stačí napsat nebo zavolat a domluvíme se, co a kdy udělám.",
 			},
 		],
 	},

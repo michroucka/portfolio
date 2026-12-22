@@ -108,32 +108,32 @@ export const en: Dictionary = {
 			{
 				title: "Consultation",
 				description:
-					"We meet in person or online and talk about what your business needs and what the website should solve. We look at your customers and competitors, and I advise on the best solution for you. Free and with no obligation.",
+					"We meet in person or online and go through how your business works, what slows you down and what you’re missing. I advise whether a website, an app or both would pay off more for you. Free and with no obligation.",
 			},
 			{
 				title: "Proposal",
 				description:
-					"I prepare a proposal with a precise scope, a deadline and a fixed price, so you know up front what you get and what you pay. I only start work once you are happy with everything.",
+					"I write down exactly what I’ll build, how much it will cost and when it will be done. You go through the proposal at your own pace and we change whatever doesn’t suit you. I start once you approve it.",
 			},
 			{
 				title: "Materials",
 				description:
-					"If you don’t have texts, photos or a logo yet, I prepare them. I write the texts after a short chat, take the photos and design a simple logo. Everything fits together and you just approve the result.",
+					"Send me your texts, photos and logo if you have them. I prepare whatever is missing: I write the texts after a short chat, take the photos and design a simple logo. You just tell me whether it feels right.",
 			},
 			{
 				title: "Development",
 				description:
-					"You get a link to the work-in-progress website right at the start. You can check the progress any time and click through it on your phone too. I work your feedback in as we go.",
+					"Right at the start you get a link where you can watch the website or app grow. Open it on your computer or phone and write to me about anything you’d like to be different.",
 			},
 			{
 				title: "Launch",
 				description:
-					"I help you choose hosting and buy a domain. Both are in your name and you pay the providers directly, so the website is yours. Then I launch it, set it up for Google and show you how to edit the content.",
+					"I help you choose hosting and buy a domain, and you pay the providers directly for both. Then I launch everything, set the website up for Google and show you how to work with it or with the app.",
 			},
 			{
 				title: "Support",
 				description:
-					"I take care of fixes, changes and further development after launch too. Just write or call and we agree on what to do and when.",
+					"I don’t disappear after launch. When something needs fixing, changing or adding, just write or call and we agree on what I’ll do and when.",
 			},
 		],
 	},
