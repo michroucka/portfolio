@@ -140,10 +140,10 @@ export const en: Dictionary = {
 	about: {
 		title: "About me",
 		text: [
-			"My name is Michal Roučka, I’m from the Pilsen area and I build websites and apps for businesses and sole traders. For a pedicure salon in Kralovice, for example, I replaced the paper diary with online bookings and designed the website, logo and business cards.",
-			"In 2026 I finished my bachelor’s degree in software engineering at the Faculty of Applied Sciences, University of West Bohemia, and I’m continuing there with a master’s.",
-			"Besides programming, I take photos and do graphic design. That means I design your website myself so that it fits your brand, and if you like, I prepare the photos or the logo too.",
-			"I work on my own, so you always talk directly to the person who designs and codes your website. We can meet in person or online, so it doesn’t matter where in the country you are.",
+			"My name is Michal Roučka, I come from the Pilsen Region and I build websites and apps for businesses and sole traders. What I enjoy most is leaving behind something that makes people’s work easier every day.",
+			"A pedicure salon in Kralovice, for example, kept all its appointments in a paper diary. I built it a website with online bookings and designed the whole visual identity. Customers now book themselves, even in the evening, and the diary went into a drawer.",
+			"CareTracker, my own app for home care services, came from a similar need. Carers there often write their records by hand and someone then spends hours retyping them into timesheets. In the app they record care straight on their phone and the timesheets create themselves. It started as my bachelor’s thesis and I keep developing it.",
+			"On every project I first want to understand how your business works, and only then do I design a solution. We can meet in person or online, so it doesn’t matter where in the country you are.",
 		],
 		cta: "Want to talk about your project?",
 		ctaLink: "Get in touch",

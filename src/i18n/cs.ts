@@ -139,10 +139,10 @@ export const cs = {
 	about: {
 		title: "O mně",
 		text: [
-			"Jmenuji se Michal Roučka, pocházím z okolí Plzně a stavím weby a aplikace pro firmy a živnostníky. Pedikúře v Kralovicích jsem například nahradil papírový diář online rezervacemi a navrhl jí web, logo i vizitky.",
-			"V roce 2026 jsem na Fakultě aplikovaných věd ZČU dokončil bakaláře v oboru softwarové inženýrství a pokračuji v navazujícím magisterském studiu.",
-			"Kromě programování fotím a dělám i grafiku. Web vám proto sám navrhnu tak, aby seděl k vaší značce, a když budete chtít, připravím k němu fotky nebo logo.",
-			"Pracuji sám, takže mluvíte vždy přímo s tím, kdo váš web navrhuje i programuje. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
+			"Jmenuji se Michal Roučka, pocházím z Plzeňska a stavím weby a aplikace pro firmy a živnostníky. Nejvíc mě baví, když po mně zůstane něco, co lidem každý den ulehčuje práci.",
+			"Třeba pedikúra v Kralovicích zapisovala všechny termíny do papírového diáře. Postavil jsem jí web s online rezervacemi a navrhl celou vizuální identitu. Zákazníci se teď objednají sami, klidně i večer, a diář skončil v šuplíku.",
+			"Z podobného důvodu vznikl i CareTracker, moje vlastní aplikace pro pečovatelské služby. Pečovatelé v nich často píšou záznamy ručně a někdo je pak hodiny přepisuje do výkazů. V aplikaci péči zapíšou rovnou na mobilu a výkazy vzniknou samy. Začal jsem ji jako bakalářskou práci a vyvíjím ji dál.",
+			"U každé zakázky chci nejdřív pochopit, jak vaše firma funguje, a teprve potom navrhuji řešení. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
 		],
 		cta: "Chcete probrat svůj projekt?",
 		ctaLink: "Napište mi",
