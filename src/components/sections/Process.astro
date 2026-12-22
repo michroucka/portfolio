@@ -48,7 +48,10 @@ const stepIcons: ProcessStepIconName[] = [
 					>
 						<ProcessStepIcon name={stepIcons[index]} />
 					</div>
-					<div class="col-start-2 row-start-1 pt-0.5 md:pt-1.5">
+					<div
+						data-reveal
+						class="col-start-2 row-start-1 pt-0.5 md:pt-1.5"
+					>
 						<h3 class="text-xl">{step.title}</h3>
 						<p class="mt-2 max-w-[60ch]">{step.description}</p>
 					</div>

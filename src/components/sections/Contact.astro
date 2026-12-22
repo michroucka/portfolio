@@ -31,7 +31,7 @@ const messagesJson = toInlineJson(
 
 <Section id="contact" title={dictionary.contact.title}>
 	<div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-		<div>
+		<div data-reveal>
 			<p class="max-w-[60ch] text-lg">{dictionary.contact.intro}</p>
 			<p class="mt-4 max-w-[60ch]">
 				{dictionary.contact.launchOffer.text}{" "}
@@ -82,6 +82,7 @@ const messagesJson = toInlineJson(
 			action={actions.contact}
 			class="grid gap-6"
 			data-contact-form
+			data-reveal
 			novalidate
 		>
 			<div>

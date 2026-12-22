@@ -25,7 +25,7 @@ const careTracker = await getEntry("projects", `${locale}/caretracker`);
 			sizes="(min-width: 1280px) 395px, (min-width: 768px) 31vw, calc(100vw - 48px)"
 			class="aspect-[4/5] w-full object-cover"
 		/>
-		<div class="max-w-[60ch]">
+		<div data-reveal class="max-w-[60ch]">
 			<div class="space-y-4 text-lg">
 				{dictionary.about.text.map((paragraph) => (
 					<p>{paragraph}</p>
@@ -43,12 +43,16 @@ const careTracker = await getEntry("projects", `${locale}/caretracker`);
 		</div>
 	</div>
 	<div class="mt-16 md:mt-24">
-		<h3 class="text-2xl md:text-3xl">{dictionary.about.whyMe.title}</h3>
+		<h3 data-reveal class="text-2xl md:text-3xl">
+			{dictionary.about.whyMe.title}
+		</h3>
 		<div class="mt-6 lg:mt-10 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12">
-			<p class="max-w-[60ch] text-lg">{dictionary.about.whyMe.intro}</p>
+			<p data-reveal class="max-w-[60ch] text-lg">
+				{dictionary.about.whyMe.intro}
+			</p>
 			<dl class="mt-10 grid gap-y-10 lg:mt-0">
 				{dictionary.about.whyMe.reasons.map((reason) => (
-					<div>
+					<div data-reveal>
 						<dt class="text-xl font-extrabold font-stretch-expanded">
 							{reason.title}
 						</dt>
@@ -76,10 +80,12 @@ const careTracker = await getEntry("projects", `${locale}/caretracker`);
 		</div>
 	</div>
 	<div class="mt-16 md:mt-24">
-		<h3 class="text-2xl md:text-3xl">{dictionary.about.valuesTitle}</h3>
+		<h3 data-reveal class="text-2xl md:text-3xl">
+			{dictionary.about.valuesTitle}
+		</h3>
 		<dl class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
 			{dictionary.about.values.map((value) => (
-				<div>
+				<div data-reveal>
 					<dt class="text-xl font-extrabold font-stretch-expanded">
 						{value.title}
 					</dt>
