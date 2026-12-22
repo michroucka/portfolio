@@ -188,7 +188,7 @@ export const en: Dictionary = {
 			{
 				title: "No surprises on the invoice",
 				description:
-					"You pay exactly what we agree on up front. If you want something extra, I first tell you the price and the deadline.",
+					"You pay exactly what we agree on up front. If you want something extra, we first agree on the price and the deadline.",
 			},
 			{
 				title: "Everything is yours",

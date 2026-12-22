@@ -187,7 +187,7 @@ export const cs = {
 			{
 				title: "Žádné překvapení na faktuře",
 				description:
-					"Zaplatíte přesně tolik, na kolika se předem domluvíme. Pokud budete chtít něco navíc, nejdřív vám řeknu cenu a termín.",
+					"Zaplatíte přesně tolik, na kolika se předem domluvíme. Pokud budete chtít něco navíc, nejdřív se domluvíme na ceně a termínu.",
 			},
 			{
 				title: "Všechno patří vám",
