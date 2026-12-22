@@ -13,20 +13,21 @@ const { id, title, intro } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
-<section id={id} aria-labelledby={titleId} class="py-16 md:py-24">
+<section
+	id={id}
+	aria-labelledby={titleId}
+	class:list={[
+		"py-16 md:py-24",
+		intro && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
+	]}
+>
 	<h2 id={titleId} class="text-2xl sm:text-3xl md:text-4xl">
 		{title}
 	</h2>
-	<div
-		class={
-			intro
-				? "mt-6 lg:mt-10 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12"
-				: "mt-10"
-		}
-	>
-		{intro && <p class="max-w-[60ch] text-lg">{intro}</p>}
-		<div class:list={[intro && "mt-10 lg:mt-0"]}>
-			<slot />
-		</div>
+	{intro && (
+		<p class="mt-6 max-w-[60ch] text-lg lg:col-start-1 lg:mt-10">{intro}</p>
+	)}
+	<div class:list={["mt-10", intro && "lg:col-start-2"]}>
+		<slot />
 	</div>
 </section>
