@@ -153,7 +153,7 @@ export const cs = {
 				{
 					title: "AI používám jako nástroj",
 					description:
-						"Jako skoro každému vývojáři dnes mi AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždy prochází mýma rukama. Díky tomu vím, kam sáhnout, když se něco pokazí nebo je potřeba něco změnit. Výsledku vždy rozumím a ručím za něj.",
+						"Jako skoro každému vývojáři dnes mi AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždy prochází mýma rukama. Když se pak něco pokazí nebo je potřeba změna, vím přesně, kam sáhnout. Výsledku vždy rozumím a ručím za něj.",
 				},
 				{
 					title: "Vzdělání v oboru",
