@@ -183,22 +183,22 @@ export const en: Dictionary = {
 			{
 				title: "A reply within two working days",
 				description:
-					"I get back to you within two working days at the latest. And I answer in plain language, without technical terms.",
+					"I get back to every message within two working days at the latest – in a human, straightforward way and without needless jargon.",
 			},
 			{
 				title: "No surprises on the invoice",
 				description:
-					"You pay what we agree on up front. If you want something extra, I first tell you how much it will cost.",
+					"You pay exactly what we agree on up front. If you want something extra, I first tell you the price and the deadline.",
 			},
 			{
-				title: "The website is yours",
+				title: "Everything is yours",
 				description:
-					"The domain and hosting are in your name. If you ever want to continue with someone else, nothing holds you back.",
+					"The domain, the hosting and the result are in your name. If you ever want to continue with someone else, nothing ties you to me.",
 			},
 			{
-				title: "Done when you’re happy",
+				title: "You see what I’m working on",
 				description:
-					"You see the website long before it’s finished and have your say in it. I launch it when you tell me it’s right.",
+					"You can look at the result long before it’s finished and give feedback right away. We only launch once we both know it’s right.",
 			},
 		],
 		photoAlt: "Portrait of Michal Roučka",

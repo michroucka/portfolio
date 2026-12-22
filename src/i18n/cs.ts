@@ -182,22 +182,22 @@ export const cs = {
 			{
 				title: "Odpověď do dvou pracovních dnů",
 				description:
-					"Na zprávu se ozvu nejpozději do dvou pracovních dnů. A odpovím lidsky, bez odborných výrazů.",
+					"Na každou zprávu se ozvu nejpozději do dvou pracovních dnů – lidsky, na rovinu a bez zbytečného žargonu.",
 			},
 			{
 				title: "Žádné překvapení na faktuře",
 				description:
-					"Zaplatíte tolik, na kolika se předem domluvíme. Když budete chtít něco navíc, nejdřív vám řeknu, kolik to bude stát.",
+					"Zaplatíte přesně tolik, na kolika se předem domluvíme. Pokud budete chtít něco navíc, nejdřív vám řeknu cenu a termín.",
 			},
 			{
-				title: "Web patří vám",
+				title: "Všechno patří vám",
 				description:
-					"Doména i hosting jsou na vaše jméno. Kdybyste jednou chtěli pokračovat s někým jiným, nic vás nedrží.",
+					"Doména, hosting i výsledek jsou na vaše jméno. Kdybyste někdy chtěli pokračovat s někým jiným, nic vás u mě nedrží.",
 			},
 			{
-				title: "Hotovo, až budete spokojení",
+				title: "Průběžně vidíte, na čem pracuji",
 				description:
-					"Web uvidíte dávno předtím, než bude hotový, a můžete do něj mluvit. Spustím ho, až řeknete, že je to ono.",
+					"Na výsledek se můžete podívat dávno před dokončením a rovnou ho připomínkovat. Spouštíme až ve chvíli, kdy oba víme, že je to ono.",
 			},
 		],
 		photoAlt: "Portrét Michala Roučky",
