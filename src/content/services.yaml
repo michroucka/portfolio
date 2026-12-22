@@ -59,13 +59,13 @@
   features:
       cs:
           - Společný rozbor toho, co má aplikace řešit
-          - V prohlížeči i jako ikona na telefonu
+          - Funguje v prohlížeči na počítači i jako aplikace v telefonu
           - Různá oprávnění pro vás a vaše zaměstnance
           - Přehledy a výkazy, které se vytvoří samy
           - Napojení na nástroje, které už používáte
       en:
           - We work out together what the app should solve
-          - In the browser and as an icon on your phone
+          - Works in the browser on your computer and as an app on your phone
           - Different permissions for you and your employees
           - Overviews and reports that create themselves
           - Connections to tools you already use
