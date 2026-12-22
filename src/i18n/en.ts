@@ -204,7 +204,7 @@ export const en: Dictionary = {
 		photoAlt: "Portrait of Michal Roučka",
 	},
 	faq: {
-		title: "Common questions",
+		title: "FAQ",
 		items: [
 			{
 				question: "How much will it cost?",
