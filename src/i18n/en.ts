@@ -101,32 +101,6 @@ export const en: Dictionary = {
 		previous: "Previous image",
 		next: "Next image",
 	},
-	whyMe: {
-		title: "Why work with me",
-		intro: "With AI, anyone can generate a website in a few minutes today. You notice the difference when it really has to do something, when something breaks or when it needs to change.",
-		reasons: [
-			{
-				title: "I use AI, but I make the decisions",
-				description:
-					"AI speeds up my work, as it does for almost every developer today. But I never take the first result as it is. I go through it, test it and rework it, and I don’t hand over anything I don’t understand myself.",
-			},
-			{
-				title: "I studied this",
-				description:
-					"I have a degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. It helps me tell a good solution from one that only looks finished.",
-			},
-			{
-				title: "I can build larger systems too",
-				description:
-					"Online bookings, QR code payments, sign-in with different permissions or monthly billing. You can click through both projects above yourself.",
-			},
-			{
-				title: "Everything from one person",
-				description:
-					"I design, code and launch the website or app myself, and add a logo and photos if you need them. You don’t have to find a designer, a photographer and a programmer separately.",
-			},
-		],
-	},
 	process: {
 		title: "How we work together",
 		intro: "You don’t need to know anything about websites. I explain everything in plain words and teach you how to use the finished website or app. During development you keep running your business while I handle most things myself and only get in touch when I need your opinion.",
@@ -173,6 +147,32 @@ export const en: Dictionary = {
 		],
 		cta: "Want to talk about your project?",
 		ctaLink: "Get in touch",
+		whyMe: {
+			title: "Why me",
+			intro: "With AI, anyone can generate a website in a few minutes today. You notice the difference when it really has to do something, when something breaks or when it needs to change.",
+			reasons: [
+				{
+					title: "I use AI, but I make the decisions",
+					description:
+						"AI speeds up my work, as it does for almost every developer today. But I never take the first result as it is. I go through it, test it and rework it, and I don’t hand over anything I don’t understand myself.",
+				},
+				{
+					title: "I studied this",
+					description:
+						"I have a degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. It helps me tell a good solution from one that only looks finished.",
+				},
+				{
+					title: "I can build larger systems too",
+					description:
+						"Online bookings, QR code payments, sign-in with different permissions or monthly billing. You can click through both projects above yourself.",
+				},
+				{
+					title: "Everything from one person",
+					description:
+						"I design, code and launch the website or app myself, and add a logo and photos if you need them. You don’t have to find a designer, a photographer and a programmer separately.",
+				},
+			],
+		},
 		valuesTitle: "What I stand for",
 		values: [
 			{
