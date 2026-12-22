@@ -127,7 +127,7 @@ export const cs = {
 			{
 				title: "Spuštění",
 				description:
-					"Pomůžu vám vybrat hosting a koupit doménu, obojí platíte přímo poskytovateli. Pak všechno spustím, web nastavím pro vyhledávače a ukážu vám, jak se vším pracovat.",
+					"Pomůžu vám vybrat hosting a koupit doménu, obojí platíte přímo poskytovateli. Pak všechno spustím, nastavím pro vyhledávače a ukážu vám, jak se vším pracovat.",
 			},
 			{
 				title: "Podpora",
