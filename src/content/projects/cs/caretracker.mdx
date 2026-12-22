@@ -2,7 +2,7 @@
 title: CareTracker
 summary: Vlastní aplikace, která v terénních pečovatelských službách nahrazuje papírové výkazy. Zatím ve vývoji, vyzkoušet si ji můžete v živém demu.
 cover: ../../../assets/projects/caretracker/screens/dashboard.png
-type: web-app
+type: app
 year: 2026
 scope:
     - branding
@@ -37,31 +37,59 @@ import colors from "../../../assets/projects/caretracker/branding/colors.png";
 import typography from "../../../assets/projects/caretracker/branding/typography.png";
 import businessCard from "../../../assets/projects/caretracker/branding/business-card.png";
 
-## Problém
+## Jak to často chodí
 
-Terénní pečovatelské služby často evidují péči na papíře a v tabulkách. Pečovatel u klienta zapíše úkony do sešitu nebo formuláře, koordinátor je pak na konci měsíce přepisuje, počítá z nich výkazy a vystavuje vyúčtování.
+Terénní pečovatelské služby často evidují péči na papíře a v tabulkách. Pečovatel zapíše úkony u klienta do sešitu nebo formuláře a koordinátor je na konci měsíce přepisuje, počítá z nich výkazy a vystavuje vyúčtování.
 
-Přepisování zabere hodiny a chyby se v něm snadno ztratí: úkon chybí, má špatný čas, nebo se započítá dvakrát. Přehled o tom, kolik péče který klient dostává a jak jsou vytížení pečovatelé, je k dispozici až zpětně.
+Při přepisování se snadno stane chyba: úkon chybí, má špatný čas, nebo se započítá dvakrát. A kolik péče který klient dostává, je vidět až zpětně.
 
-## Řešení
+## Kde je projekt teď
 
-CareTracker je můj vlastní produkt. Aplikace vznikla jako bakalářská práce a dál ji rozvíjím.
+CareTracker je můj vlastní produkt. Vznikl jako bakalářská práce a dál ho rozvíjím. Zatím ho nepoužívá žádná pečovatelská služba, ale všechno, co tu popisuji, si můžete vyzkoušet v [živém demu](https://demo.caretracker.cz) na vzorových datech a v různých rolích.
 
-- **Záznam péče přímo z mobilu.** Pečovatel zapíše úkon u klienta, s časem, množstvím a cenou. Nic se nepřepisuje.
-- **Klienti na jednom místě.** Osobní údaje, kontakty, přiřazení pečovatelé, stupeň příspěvku a poloha na mapě.
-- **Individuální plány péče.** Plány mají historii verzí, takže je vidět, co platilo kdy.
-- **Nástěnka podle role.** Koordinátor vidí tržby, vytížení pečovatelů, klienty bez nedávného záznamu a plány, které je potřeba aktualizovat.
-- **Výkazy a vyúčtování.** Měsíční výkazy a stvrzenky v PDF vznikají samy. Klient si svůj výkaz prohlédne a zaplatí přes QR kód.
-- **Víc organizací a středisek.** Každý vidí jen to, k čemu má přístup – od pečovatele po správce organizace.
-- **Logo a prezentační web.** K aplikaci jsem navrhl vizuální identitu a jednostránkový web [caretracker.cz](https://caretracker.cz).
+## Od zápisu po výkaz
 
-## Stav
+Pečovatel zapíše úkon do mobilu rovnou u klienta, s časem, množstvím a cenou. Nic se nepřepisuje. Měsíční výkazy a stvrzenky v PDF pak vznikají samy a klient si svůj výkaz prohlédne a zaplatí přes QR kód.
 
-Aplikace je ve vývoji a zatím ji nepoužívá žádná pečovatelská služba. Všechno popsané výše funguje v [živém demu](https://demo.caretracker.cz) na vzorových datech, kde si ji můžete sami vyzkoušet v různých rolích.
+<Gallery
+	images={[
+		{ src: performedTasks, alt: "Provedené úkony seskupené po dnech" },
+		{ src: mobile, alt: "Záznam péče na mobilu" },
+	]}
+/>
 
-## Branding
+## Klienti a přehled
 
-Logo je mřížka evidence, ve které je jedna buňka člověk. Tři zaoblené čtverce nesou administrativu – úkony, plány a výkazy – a meruňkový kruh je klient, kvůli kterému to celé existuje. Švestková a meruňková barva, písma Bricolage Grotesque a Figtree a stejné logo jsou v aplikaci, na webu i na vizitce.
+Osobní údaje, kontakty, přiřazení pečovatelé i poloha na mapě jsou na jednom místě. Individuální plány péče mají historii verzí, takže je vidět, co kdy platilo.
+
+Koordinátor na nástěnce vidí tržby, vytížení pečovatelů, klienty bez nedávného záznamu a plány, které je potřeba aktualizovat. Aplikace zvládne víc organizací i středisek a každý vidí jen to, k čemu má přístup.
+
+<Gallery
+	images={[
+		{
+			src: dashboard,
+			alt: "Nástěnka s měsíčním přehledem tržeb a vytížení pečovatelů",
+		},
+		{ src: clientDetail, alt: "Detail klienta s údaji, kontakty a péčí" },
+		{ src: individualPlan, alt: "Individuální plán péče" },
+	]}
+	note="Snímky jsou z dema na vzorových datech."
+/>
+
+## Web
+
+K aplikaci jsem postavil jednostránkový web [caretracker.cz](https://caretracker.cz), který ji představí a odkáže na demo.
+
+<Gallery
+	images={[
+		{ src: webHome, alt: "Úvodní stránka caretracker.cz" },
+		{ src: webHomePhone, alt: "Úvodní stránka na mobilu" },
+	]}
+/>
+
+## Logo a barvy
+
+Logo je mřížka evidence, ve které je jedna buňka člověk. Tři zaoblené čtverce jsou úkony, plány a výkazy, meruňkový kruh je klient. Stejné logo, barvy a písma má aplikace, web i vizitka.
 
 <Gallery
 	images={[
@@ -75,31 +103,6 @@ Logo je mřížka evidence, ve které je jedna buňka člověk. Tři zaoblené �
 		{ src: typography, alt: "Písmo nadpisů Bricolage Grotesque" },
 		{ src: businessCard, alt: "Vizitka, líc a rub" },
 	]}
-/>
-
-## Web
-
-<Gallery
-	images={[
-		{ src: webHome, alt: "Úvodní stránka caretracker.cz" },
-		{ src: webHomePhone, alt: "Úvodní stránka na mobilu" },
-	]}
-/>
-
-## Aplikace
-
-<Gallery
-	images={[
-		{
-			src: dashboard,
-			alt: "Nástěnka s měsíčním přehledem tržeb a vytížení pečovatelů",
-		},
-		{ src: performedTasks, alt: "Provedené úkony seskupené po dnech" },
-		{ src: clientDetail, alt: "Detail klienta s údaji, kontakty a péčí" },
-		{ src: individualPlan, alt: "Individuální plán péče" },
-		{ src: mobile, alt: "Záznam péče na mobilu" },
-	]}
-	note="Snímky jsou z dema na vzorových datech."
 />
 
 ## Technologie

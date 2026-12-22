@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
 import { getDictionary, type Locale } from "../../i18n";
 import portrait from "../../assets/about/portrait.jpg";
 import { getSectionHref } from "../../lib/sections";
@@ -11,27 +12,19 @@ interface Props {
 
 const { locale } = Astro.props;
 const dictionary = getDictionary(locale);
+const careTracker = await getEntry("projects", `${locale}/caretracker`);
 ---
 
 <Section id="about" title={dictionary.about.title}>
-	<div class="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-12">
-		<div data-portrait data-reveal class="relative w-full max-w-80">
-			<Image
-				src={portrait}
-				alt={dictionary.about.photoAlt}
-				widths={[320, 640]}
-				sizes="(min-width: 768px) 20rem, 100vw"
-				class="relative aspect-square w-full object-cover"
-			/>
-			<span data-corner-mark class="-top-[11px] -left-[11px]"></span>
-			<span data-corner-mark class="-top-[11px] -right-[11px]"></span>
-			<span data-corner-mark class="-bottom-[11px] -left-[11px]"></span>
-			<span data-corner-mark class="-right-[11px] -bottom-[11px]"></span>
-			<span
-				data-corner-mark
-				class="-right-[29px] -bottom-[29px] hidden opacity-50 sm:block"
-			></span>
-		</div>
+	<div class="grid items-start gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
+		<Image
+			data-reveal
+			src={portrait}
+			alt={dictionary.about.photoAlt}
+			widths={[400, 800, 1200]}
+			sizes="(min-width: 1280px) 395px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+			class="aspect-[4/5] w-full object-cover"
+		/>
 		<div data-reveal class="max-w-[60ch]">
 			<div class="space-y-4 text-lg">
 				{dictionary.about.text.map((paragraph) => (
@@ -42,43 +35,63 @@ const dictionary = getDictionary(locale);
 				{dictionary.about.cta}{" "}
 				<a
 					href={getSectionHref("contact", locale)}
-					class="font-semibold text-accent link-underline"
+					class="-my-3 inline-block py-3 font-semibold text-accent link-underline"
 				>
 					{dictionary.about.ctaLink}
 				</a>
 			</p>
 		</div>
 	</div>
-	<h3 data-reveal class="mt-16 text-lg md:mt-20">
-		{dictionary.about.valuesTitle}
-	</h3>
-	<dl class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-		{dictionary.about.values.map((value) => (
-			<div data-reveal class="border-t border-line pt-4">
-				<dt class="font-semibold">{value.title}</dt>
-				<dd class="mt-2 text-muted">{value.description}</dd>
-			</div>
-		))}
-	</dl>
+	<div class="mt-16 md:mt-24">
+		<h3 data-reveal class="text-2xl md:text-3xl">
+			{dictionary.about.whyMe.title}
+		</h3>
+		<div class="mt-6 lg:mt-10 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12">
+			<p data-reveal class="max-w-[60ch] text-lg">
+				{dictionary.about.whyMe.intro}
+			</p>
+			<dl class="mt-10 grid gap-y-10 lg:mt-0">
+				{dictionary.about.whyMe.reasons.map((reason) => (
+					<div data-reveal>
+						<dt class="text-xl font-extrabold font-stretch-expanded">
+							{reason.title}
+						</dt>
+						<dd class="mt-3 max-w-[60ch]">
+							{reason.description}
+							{reason.demo && (
+								<>
+									{" "}
+									{reason.demo.before}
+									<a
+										href={careTracker?.data.demoUrl}
+										target="_blank"
+										rel="noopener"
+										class="-my-3 inline-block py-3 font-semibold text-accent link-underline"
+									>
+										{reason.demo.link}
+									</a>
+									{reason.demo.after}
+								</>
+							)}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	</div>
+	<div class="mt-16 md:mt-24">
+		<h3 data-reveal class="text-2xl md:text-3xl">
+			{dictionary.about.valuesTitle}
+		</h3>
+		<dl class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+			{dictionary.about.values.map((value) => (
+				<div data-reveal>
+					<dt class="text-xl font-extrabold font-stretch-expanded">
+						{value.title}
+					</dt>
+					<dd class="mt-3 max-w-prose">{value.description}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
 </Section>
-
-<style>
-	/* The photo looks "selected" like an object on a canvas: an offset Line frame behind it
-	   and the hero's four-pointed stars on its corners; the fainter one marks the frame's corner. */
-	[data-portrait]::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		translate: 1.125rem 1.125rem;
-		border: 1px solid var(--theme-line);
-	}
-
-	[data-corner-mark] {
-		position: absolute;
-		width: 22px;
-		height: 22px;
-		background-color: var(--theme-muted);
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath d='M0-10 1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6Z'/%3E%3C/svg%3E")
-			center / contain no-repeat;
-	}
-</style>

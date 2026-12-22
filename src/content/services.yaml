@@ -3,25 +3,25 @@
       cs: Prezentační web
       en: Business website
   description:
-      cs: Web, který vás představí, ukáže, co nabízíte, a usnadní zákazníkům ozvat se. Pro řemeslníky, salony, kavárny a malé firmy, které chtějí být k nalezení.
-      en: A website that introduces you, shows what you offer and makes it easy for customers to get in touch. For tradespeople, salons, cafés and small businesses that want to be found.
+      cs: Web, na kterém zákazník hned zjistí, co děláte, kde vás najde a jak se vám ozvat. Hodí se pro řemeslníky, salony, kavárny i další firmy, které si lidé hledají na internetu.
+      en: A website where customers see right away what you do, where to find you and how to get in touch. It suits tradespeople, salons, cafés and other businesses people look for online.
   priceFrom: 7900
   features:
       cs:
-          - Design na míru vaší značce, žádná šablona
-          - Logo a vizuální styl, pokud je ještě nemáte
-          - Funguje na mobilu i počítači
-          - Rychlé načítání a dobrá pozice ve vyhledávání
-          - Firemní profil na Googlu, aby vás zákazníci našli na mapách
+          - Design na míru vaší firmě, žádná šablona
+          - Pohodlné ovládání na mobilu i počítači
+          - Rychlé načítání a nastavení pro vyhledávače
+          - Firemní profil na Googlu, aby vás lidé našli na mapě
           - Kontaktní formulář, mapa a otevírací doba
+          - Pomoc s texty a po domluvě i jednoduché logo
           - Česky i anglicky, pokud to potřebujete
       en:
-          - Custom design that fits your brand, no template
-          - A logo and visual style if you don’t have them yet
-          - Works on phones and computers
-          - Fast loading and good search visibility
-          - A Google Business Profile so customers find you on the map
+          - Custom design for your business, no template
+          - Easy to use on phones and computers
+          - Fast loading and set up for search engines
+          - A Google Business Profile so people find you on the map
           - Contact form, map and opening hours
+          - Help with texts and, by arrangement, a simple logo
           - Czech and English, if you need it
   order: 1
 
@@ -30,22 +30,22 @@
       cs: Web s rezervacemi
       en: Website with bookings
   description:
-      cs: Prezentační web doplněný o systém, který za vás udělá rutinní práci. Zákazníci si sami zarezervují termín a vy ho hned vidíte v kalendáři.
-      en: A business website with a system that takes routine work off your hands. Customers book an appointment themselves and you see it in your calendar right away.
+      cs: Zákazníci si termín vyberou sami, třeba večer z gauče, a vám kvůli každé objednávce nemusí zvonit telefon uprostřed práce. Novou rezervaci hned vidíte v kalendáři.
+      en: Customers pick an appointment themselves, even in the evening from the sofa, and your phone doesn’t have to ring in the middle of work for every booking. You see each new one in your calendar right away.
   priceFrom: 19900
   features:
       cs:
-          - Online rezervace bez telefonování
-          - Přehledný kalendář pro vás i na mobilu
-          - Upozornění na nové rezervace
-          - Nastavení otevírací doby, dovolené a výjimek
           - Všechno z prezentačního webu
+          - Online rezervace ve dne i v noci
+          - Přehledný kalendář, i na mobilu
+          - Upozornění pro vás a připomínky pro zákazníky
+          - Otevírací doba, dovolená a výjimky, které si sami nastavíte
       en:
-          - Online bookings without phone calls
-          - A clear calendar for you, on your phone too
-          - Notifications about new bookings
-          - Opening hours, holidays and exceptions in one place
           - Everything from the business website
+          - Online bookings day and night
+          - A clear calendar, on your phone too
+          - Notifications for you and reminders for customers
+          - Opening hours, holidays and exceptions you set yourself
   order: 2
 
 - id: custom-application
@@ -53,20 +53,20 @@
       cs: Aplikace na míru
       en: Custom application
   description:
-      cs: Když vám tabulky a papírky přestávají stačit. Navrhnu a postavím aplikaci přesně pro to, jak vaše firma funguje.
-      en: For when spreadsheets and paper notes are no longer enough. I design and build an application around the way your business actually works.
+      cs: Když vám tabulky a papíry přestávají stačit. Aplikaci postavím podle toho, jak vaše firma funguje, takže se nemusíte přizpůsobovat hotovému programu.
+      en: For when spreadsheets and paper are no longer enough. I build the application around the way your business works, so you don’t have to adapt to off-the-shelf software.
   priceFrom: 39900
   features:
       cs:
-          - Společný rozbor toho, co potřebujete
-          - Aplikace v prohlížeči i jako ikona na telefonu
-          - Přihlášení a role pro vás i vaše kolegy
+          - Společný rozbor toho, co má aplikace řešit
+          - Funguje v prohlížeči na počítači i jako aplikace v telefonu
+          - Různá oprávnění pro vás a vaše zaměstnance
+          - Automatické přehledy, reporty nebo výkazy
           - Napojení na nástroje, které už používáte
-          - Podpora a úpravy i po spuštění
       en:
-          - We work out together what you need
-          - Runs in the browser and as an icon on your phone
-          - Sign-in and roles for you and your team
+          - We work out together what the app should solve
+          - Works in the browser on your computer and as an app on your phone
+          - Different permissions for you and your employees
+          - Automatic overviews, reports or timesheets
           - Connections to tools you already use
-          - Support and changes after launch
   order: 3

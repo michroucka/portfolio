@@ -17,7 +17,6 @@ tags:
     - Tailwind CSS
     - PWA
 liveUrl: https://www.pedikurakralovice.cz
-repoUrl: https://github.com/michroucka/pedicure-web
 featured: true
 order: 1
 ---
@@ -25,6 +24,7 @@ order: 1
 import webHome from "../../../assets/projects/nohy-v-cajku/screens/web-home.png";
 import webHomePhone from "../../../assets/projects/nohy-v-cajku/screens/web-home-phone.png";
 import webPrices from "../../../assets/projects/nohy-v-cajku/screens/web-prices.png";
+import webVoucher from "../../../assets/projects/nohy-v-cajku/screens/web-voucher.png";
 import bookingDate from "../../../assets/projects/nohy-v-cajku/screens/booking-date.png";
 import bookingTime from "../../../assets/projects/nohy-v-cajku/screens/booking-time.png";
 import bookingDetails from "../../../assets/projects/nohy-v-cajku/screens/booking-details.png";
@@ -38,54 +38,34 @@ import iconWeb from "../../../assets/projects/nohy-v-cajku/branding/icon-web.png
 import businessCard from "../../../assets/projects/nohy-v-cajku/branding/business-card.png";
 import giftCard from "../../../assets/projects/nohy-v-cajku/branding/gift-card.png";
 
-## Problem
+## How it was before
 
 Nohy v cajku is a small pedicure business that had no website. Customers booked by phone, or arranged their next visit in person. Everything went into a paper diary.
 
 The diary had to be at hand all the time and mistakes were easy to make: an appointment never got written down, ended up on the wrong day, or stayed in the diary after it was cancelled. Names were often missing a phone number, so when an appointment had to move, there was no one to call. And now and then, someone simply didn't show up.
 
-## Solution
+## The result
 
-I built a website with a booking system that fully replaced the diary.
-
-- **Logo and visual identity.** I designed the logo, colours and typefaces, and based on them business cards, gift vouchers, a price list and a billboard. The same identity runs through the website and the app.
-- **The business's first website.** Customers find prices, contact details and directions.
-- **Visible on Google and Seznam.** I set up a Google Business Profile and a Firmy.cz listing, both linking to the website. Searching for “pedikúra Kralovice” shows the profile right at the top and the website as the first result.
-- **Online booking, no sign-up.** Customers pick a free slot themselves, any time, even for several people at once. Two people can never book the same time.
-- **Cancel or reschedule with one link.** The link comes in the confirmation email, nothing else needed.
-- **SMS reminder on the day.** Far fewer forgotten appointments.
-- **A calendar instead of the diary.** On the tablet in the salon and on her phone, with contact details on every booking. Appointments made in person go straight in here too.
-- **QR code payments.** For every booking the app shows a QR code with the price of the service, and the customer pays straight to the salon's account in their banking app. A QR code for any other amount takes a moment to create.
-- **Morning overview.** A notification with the day's schedule every morning, and another one for every new booking.
-
-## Result
-
-The paper diary went into a drawer. All appointments are in one place, nothing gets lost and every one has contact details. Bookings come in outside opening hours too, with no phone calls in the middle of work.
-
-## Branding
-
-The logo, a footprint inside a circle, pairs a warm dark colour with a gold-to-rose gradient. The footprint became the icons of the website and the admin app, and the same colours and typefaces carry over to the printed materials the salon uses.
-
-<Gallery
-	images={[
-		{ src: logo, alt: "Nohy v cajku logo" },
-		{ src: iconWeb, alt: "Website icon" },
-		{ src: businessCard, alt: "Business card, front and back" },
-		{ src: giftCard, alt: "Gift voucher" },
-	]}
-/>
+The paper diary went into a drawer. All appointments are in one place and every one has contact details. Customers book outside opening hours too, and the phone doesn’t ring for it in the middle of work.
 
 ## Website
+
+The salon’s first website. Customers find prices, contact details and directions there, and they can buy a gift voucher that arrives by email as a PDF.
+
+I also set up profiles on Google and Firmy.cz. When you search for “pedikúra Kralovice”, the website comes first.
 
 <Gallery
 	images={[
 		{ src: webHome, alt: "Home page" },
 		{ src: webHomePhone, alt: "Home page on a phone" },
 		{ src: webPrices, alt: "Price list" },
+		{ src: webVoucher, alt: "Ordering a gift voucher" },
 	]}
 />
 
 ## Booking
+
+Customers pick a free slot themselves, with no sign-up, even for several people at once. They can cancel or reschedule with a link from the email. On the day, they get an SMS reminder.
 
 <Gallery
 	images={[
@@ -99,7 +79,9 @@ The logo, a footprint inside a circle, pairs a warm dark colour with a gold-to-r
 	]}
 />
 
-## Admin app
+## A calendar instead of the diary
+
+The salon has all its appointments at hand on a computer, tablet or phone. An overview of the whole day arrives every morning, and a notification with every new booking. Each booking also shows a QR code with the amount, so the customer pays straight to the salon’s account.
 
 <Gallery
 	images={[
@@ -115,6 +97,19 @@ The logo, a footprint inside a circle, pairs a warm dark colour with a gold-to-r
 		},
 	]}
 	note="The booking and admin screenshots show sample data. The admin app runs on its own login-protected subdomain."
+/>
+
+## Logo and print
+
+I designed the logo, colours and typefaces, and based on them business cards, vouchers, a price list and a billboard. The website and the app share the same look.
+
+<Gallery
+	images={[
+		{ src: logo, alt: "Nohy v cajku logo" },
+		{ src: iconWeb, alt: "Website icon" },
+		{ src: businessCard, alt: "Business card, front and back" },
+		{ src: giftCard, alt: "Gift voucher" },
+	]}
 />
 
 ## Technology

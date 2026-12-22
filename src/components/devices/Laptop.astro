@@ -1,0 +1,46 @@
+---
+// Slot: a 16:10 screenshot. Every size is a percentage of the width, so the device scales as a whole.
+---
+
+<div class="px-[5%]">
+	<div class="lid">
+		<slot />
+	</div>
+</div>
+<div class="base"></div>
+
+<style>
+	.lid {
+		padding: 1.6% 1.6% 2%;
+		background-color: var(--theme-device);
+		border: 1px solid var(--theme-device-edge);
+		border-bottom: 0;
+		border-radius: 3% / 4.6%;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.lid :global(img) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.base {
+		position: relative;
+		aspect-ratio: 100 / 2.6;
+		background-color: var(--theme-device-body);
+		border-radius: 0.6% 0.6% 3% 3% / 20% 20% 100% 100%;
+	}
+
+	/* The recess for opening the lid. */
+	.base::before {
+		content: "";
+		position: absolute;
+		inset: 0 43% 55%;
+		background-color: var(--theme-device-edge);
+		border-radius: 0 0 8% 8% / 0 0 100% 100%;
+	}
+</style>

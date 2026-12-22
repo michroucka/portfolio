@@ -2,20 +2,38 @@
 import type { Section } from "../lib/sections";
 
 interface Props {
-	id: Section;
+	/** The FAQ is not in the navigation, so it is not one of the navigable sections. */
+	id: Section | "faq";
 	title: string;
+	/** From lg the intro stands in its own column beside the content. */
+	intro?: string;
 }
 
-const { id, title } = Astro.props;
+const { id, title, intro } = Astro.props;
 // aria-labelledby turns the section into a named region landmark for screen readers.
 const titleId = `${id}-title`;
 ---
 
-<section id={id} aria-labelledby={titleId} class="py-16 md:py-24">
-	<h2 id={titleId} data-reveal class="text-3xl md:text-4xl">
+<section
+	id={id}
+	aria-labelledby={titleId}
+	class:list={[
+		"py-16 md:py-24",
+		intro && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
+	]}
+>
+	<h2 id={titleId} data-reveal class="text-2xl sm:text-3xl md:text-4xl">
 		{title}
 	</h2>
-	<div class="mt-10">
+	{intro && (
+		<p
+			data-reveal
+			class="mt-6 max-w-[60ch] text-lg lg:col-start-1 lg:mt-10"
+		>
+			{intro}
+		</p>
+	)}
+	<div class:list={["mt-10", intro && "lg:col-start-2"]}>
 		<slot />
 	</div>
 </section>

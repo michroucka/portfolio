@@ -40,7 +40,7 @@ function setViewBox(svg: string, { x, y, width, height }: ViewBox): string {
 // at any width. The layout padding has to provide the protective zone instead.
 export function cropProtectiveZone(svg: string): string {
 	const { x, y, width, height } = parseViewBox(svg);
-	const padding = 2 * findDot(svg).r;
+	const padding = 2 * findDotRadius(svg);
 
 	return setViewBox(svg, {
 		x: x + padding,
@@ -50,74 +50,32 @@ export function cropProtectiveZone(svg: string): string {
 	});
 }
 
-// The symbol centres the mark in a square artboard: translate((size - w) / 2, size / 2 + h / 2),
-// see brand/source/build_final.py. Its padding is not one dot diameter, so cropProtectiveZone would
-// cut the "m"; the artwork bounds follow from the translation instead.
-export function fitViewBoxToCenteredMark(svg: string): string {
-	const { x, y, width: size, height } = parseViewBox(svg);
-	const translation = svg.match(
-		/<g transform="translate\(([\d.]+) ([\d.]+)\)">/,
-	);
-	const [left, baseline] = [translation?.[1], translation?.[2]].map(Number);
+function findDotRadius(svg: string): number {
+	const r = Number(svg.match(/<circle\s[^>]*\sr="([^"]+)"/)?.[1]);
 
-	if (x !== 0 || y !== 0 || size !== height) {
-		throw new Error("Logo SVG is not a square artboard");
-	}
-
-	if (
-		left === undefined ||
-		baseline === undefined ||
-		[left, baseline].some(Number.isNaN)
-	) {
-		throw new Error(
-			"Logo SVG is missing the translation of its centred mark",
-		);
-	}
-
-	return setViewBox(svg, {
-		x: left,
-		y: size - baseline,
-		width: size - 2 * left,
-		height: 2 * baseline - size,
-	});
-}
-
-type Dot = { tag: string; fill: string; cx: number; cy: number; r: number };
-
-function findDot(svg: string): Dot {
-	const circle = svg.match(/<circle\s[^>]*\/>/);
-	const attr = (name: string): string | undefined =>
-		circle?.[0].match(new RegExp(`\\s${name}="([^"]+)"`))?.[1];
-
-	const fill = attr("fill");
-	const [cx, cy, r] = [attr("cx"), attr("cy"), attr("r")].map(Number);
-
-	if (
-		!circle ||
-		!fill ||
-		cx === undefined ||
-		cy === undefined ||
-		r === undefined ||
-		[cx, cy, r].some(Number.isNaN)
-	) {
+	if (Number.isNaN(r)) {
 		throw new Error("Logo SVG is missing the dot circle");
 	}
 
-	return { tag: circle[0], fill, cx, cy, r };
+	return r;
 }
 
-// Replaces the circle with a <rect> whose corner radius equals the radius (looks identical).
-// Unlike a circle, a <rect> can animate width/height/rx/y, so the dot can morph into the "_" cursor.
-// --dot (diameter) and --baseline (bottom edge) are used by @keyframes dot-cursor.
-export function dotToRect(svg: string): string {
-	const { tag, fill, cx, cy, r } = findDot(svg);
-	const d = 2 * r;
-	const rect =
-		`<rect fill="${fill}" x="${cx - r}" y="${cy - r}" width="${d}" height="${d}" rx="${r}"` +
-		` style="--dot: ${d}px; --baseline: ${cy + r}px" />`;
+type LogoSymbol = { width: number; height: number; symbol: string };
 
-	return svg.replace(tag, rect);
+// The logo appears three times on every page (header, mobile menu, footer), so its paths are
+// written once as a <symbol> and each place only references it with <use>.
+export function toLogoSymbol(svg: string, id: string): LogoSymbol {
+	const cropped = cropProtectiveZone(removeTitleAndAttributes(svg));
+	const { width, height } = parseViewBox(cropped);
+
+	return {
+		width,
+		height,
+		symbol: cropped
+			.replace(
+				/<svg[^>]*?(viewBox="[^"]+")[^>]*>/,
+				`<symbol id="${id}" $1>`,
+			)
+			.replace("</svg>", "</symbol>"),
+	};
 }
-
-export const prepareLogoSvg = (svg: string): string =>
-	dotToRect(cropProtectiveZone(removeTitleAndAttributes(svg)));

@@ -1,19 +1,17 @@
 ---
-import logoDarkTheme from "../../brand/logo/mr-horizontal-negative.svg?raw";
-import logoLightTheme from "../../brand/logo/mr-horizontal-positive.svg?raw";
-import { prepareLogoSvg } from "../lib/logo-svg";
+import { logoSymbols } from "../lib/logo-symbols";
 
 interface Props {
 	class?: string;
 }
 
 const { class: className } = Astro.props;
-
-const logoLight = prepareLogoSvg(logoLightTheme);
-const logoDark = prepareLogoSvg(logoDarkTheme);
 ---
 
 <div class={className} role="img" aria-label="Michal Roučka">
-	<span set:html={logoLight} class="hidden light:block" />
-	<span set:html={logoDark} class="block light:hidden" />
+	{logoSymbols.map(({ id, width, height, class: themeClass }) => (
+		<svg viewBox={`0 0 ${width} ${height}`} class={themeClass}>
+			<use href={`#${id}`} />
+		</svg>
+	))}
 </div>

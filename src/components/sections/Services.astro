@@ -15,14 +15,14 @@ const dictionary = getDictionary(locale);
 ---
 
 <Section id="services" title={dictionary.services.title}>
-	<div class="grid gap-6 md:grid-cols-3">
+	<div class="grid gap-4">
 		{services.map((service) => (
 			<ServiceCard service={service} locale={locale} />
 		))}
 	</div>
 	<div
 		data-reveal
-		class="mt-8 flex flex-col gap-4 border border-accent bg-surface p-6 sm:flex-row sm:items-center sm:gap-8"
+		class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
 	>
 		<p class="shrink-0 text-5xl font-semibold whitespace-nowrap text-accent font-stretch-expanded">
 			{dictionary.services.launchOffer.discount}
@@ -31,17 +31,19 @@ const dictionary = getDictionary(locale);
 			<p class="text-xl font-semibold font-stretch-expanded">
 				{dictionary.services.launchOffer.title}
 			</p>
-			<p class="mt-2">{dictionary.services.launchOffer.text}</p>
+			<p class="mt-2 max-w-prose">
+				{dictionary.services.launchOffer.text}
+			</p>
 		</div>
 	</div>
-	<p data-reveal class="mt-8 text-muted">
+	<p data-reveal class="mt-8">
 		{dictionary.services.priceNote}
 	</p>
 	<p data-reveal class="mt-4">
 		{dictionary.services.somethingElse}{" "}
 		<a
 			href={getSectionHref("contact", locale)}
-			class="font-semibold text-accent link-underline"
+			class="-my-3 inline-block py-3 font-semibold text-accent link-underline"
 		>
 			{dictionary.services.somethingElseLink}
 		</a>

@@ -1,0 +1,9 @@
+---
+import { logoSymbols } from "../lib/logo-symbols";
+---
+
+<svg
+	class="hidden"
+	aria-hidden="true"
+	set:html={logoSymbols.map(({ symbol }) => symbol).join("")}
+/>

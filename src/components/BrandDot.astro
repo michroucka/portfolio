@@ -1,12 +1,26 @@
 ---
+interface Props {
+	// Plays the dot-to-cursor animation once after load (brand/README.md § 5) – hero only.
+	animated?: boolean;
+}
+
+const { animated = false } = Astro.props;
 // nowrap keeps the last word and the dot together; the sr-only "." ends the sentence for screen readers.
+// The outer box keeps the size of the dot, so the wider cursor never moves or rewraps the heading.
 ---
 
 <span class="whitespace-nowrap">
 	<slot />
 	<span
 		aria-hidden="true"
-		class="ms-[0.065em] inline-block h-[0.23em] w-[0.23em] rounded-full bg-accent align-baseline"
-	></span>
+		class="relative ms-[0.065em] inline-block h-[0.23em] w-[0.23em] align-baseline"
+	>
+		<span
+			class:list={[
+				"absolute bottom-0 left-0 size-full rounded-[0.115em] bg-accent",
+				animated && "motion-safe:animate-dot-cursor",
+			]}
+		></span>
+	</span>
 	<span class="sr-only">.</span>
 </span>

@@ -20,11 +20,12 @@ const dictionary = getDictionary(locale);
 const { email, phone, legal, name, launchYear } = siteDetails;
 
 // ≥ 44 px touch target without affecting layout: padding cancelled by an equal negative margin.
-const linkClasses = "py-3 -my-3 hover:text-foreground link-underline";
+const linkClasses =
+	"inline-block py-3 -my-3 hover:text-foreground link-underline";
 const columnHeadingClasses = "project-fact-label";
 ---
 
-<footer class="border-t border-line bg-surface">
+<footer class="bg-surface">
 	<div class={`${pageContainer} pt-12 pb-8 md:pt-16`}>
 		<!-- Below lg: brand on top, contact and profiles side by side from the left; profiles wrap
 		     below when the row is too narrow. lg: the wrapper dissolves (contents), so brand,
@@ -39,9 +40,9 @@ const columnHeadingClasses = "project-fact-label";
 
 			<div class="flex flex-wrap gap-x-16 gap-y-10 lg:contents">
 				<section aria-labelledby="footer-contact">
-					<h2 id="footer-contact" class={columnHeadingClasses}>
+					<p id="footer-contact" class={columnHeadingClasses}>
 						{dictionary.footer.contactHeading}
-					</h2>
+					</p>
 					<ul class="mt-4 flex flex-col items-start gap-2">
 						<li>
 							<a href={`mailto:${email}`} class={linkClasses}>
@@ -65,7 +66,7 @@ const columnHeadingClasses = "project-fact-label";
 					</ul>
 					<a
 						href={getSectionHref("contact", locale)}
-						class="group mt-6 inline-flex items-center gap-2 pt-3 -my-3 font-semibold font-stretch-expanded"
+						class="group mt-6 inline-flex items-center gap-2 py-3 -mb-3 font-semibold font-stretch-expanded"
 					>
 						<span class="link-underline">
 							{dictionary.footer.writeMessage}
@@ -78,9 +79,9 @@ const columnHeadingClasses = "project-fact-label";
 				</section>
 
 				<section aria-labelledby="footer-profiles">
-					<h2 id="footer-profiles" class={columnHeadingClasses}>
+					<p id="footer-profiles" class={columnHeadingClasses}>
 						{dictionary.footer.profilesHeading}
-					</h2>
+					</p>
 					<ProfileLinks class="mt-4" />
 				</section>
 			</div>
@@ -89,7 +90,7 @@ const columnHeadingClasses = "project-fact-label";
 		<!-- Mobile: settings first (controls), then ©, privacy and the legal details.
 		     md: identification on the left – © and privacy on one row, legal details below –
 		     and the settings on the right. -->
-		<div class="mt-12 flex flex-col gap-6 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-start md:justify-between">
+		<div class="mt-12 flex flex-col gap-6 text-muted md:flex-row md:items-start md:justify-between">
 			<div class="flex items-center gap-6 md:order-last">
 				<!-- Negative margins cancel the switcher links' padding, so "CS" starts at the content edge. -->
 				{page && (
@@ -104,7 +105,7 @@ const columnHeadingClasses = "project-fact-label";
 				<!-- p-3 -m-3: ≥ 44 px touch target, the icon stays put (at the content edge on desktop) -->
 				<ThemeToggle
 					label={dictionary.footer.lightThemeToggle}
-					class="p-3 -m-3 hover:text-foreground motion-safe:transition-colors"
+					class="p-3 -m-3 noscript:hidden hover:text-foreground motion-safe:transition-colors"
 					size="2em"
 				/>
 			</div>

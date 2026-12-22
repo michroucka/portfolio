@@ -4,6 +4,7 @@ import { getDictionary, type Locale } from "../i18n";
 import type { Page, RouteParams } from "../i18n/routes";
 import ThemeScript from "../components/ThemeScript.astro";
 import Seo from "../components/Seo.astro";
+import LogoSprite from "../components/LogoSprite.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { getDefaultOgImage, pageContainer } from "../lib/site.ts";
@@ -44,6 +45,16 @@ const dictionary = getDictionary(locale);
 		<!-- Before ThemeScript, which updates it to the active theme (dark = no-JS default). -->
 		<meta name="theme-color" content="#0E0F11" />
 		<ThemeScript />
+		<!-- Both subsets: Czech headings above the fold need letters from latin-ext too. -->
+		{["latin", "latin-ext"].map((subset) => (
+			<link
+				rel="preload"
+				href={`/fonts/archivo-${subset}.woff2`}
+				as="font"
+				type="font/woff2"
+				crossorigin
+			/>
+		))}
 		<Seo
 			locale={locale}
 			title={title}
@@ -61,6 +72,7 @@ const dictionary = getDictionary(locale);
 		<slot name="head" />
 	</head>
 	<body class="min-h-dvh flex flex-col">
+		<LogoSprite />
 		<a
 			href="#main"
 			class="sr-only focus:not-sr-only focus:absolute focus:bg-accent focus:text-accent-foreground focus:z-50 focus:text-center focus:p-4"

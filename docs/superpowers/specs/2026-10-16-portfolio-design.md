@@ -60,6 +60,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   ├─ Vybrané projekty     – 2–3 karty → case studies
   ├─ O mně                – fotka, studium, okolí Plzně, na čem si zakládám
   ├─ Jak spolupráce probíhá – 6 kroků (konzultace → návrh → podklady → vývoj → spuštění → podpora)
+  ├─ Časté otázky         – 7 rozklikávacích otázek, není v navigaci
   └─ Kontakt              – formulář + e-mail/telefon
 
 /projekty/[slug]          Case study
@@ -67,7 +68,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 404
 ```
 
-Mimo rozsah (YAGNI): blog, FAQ, samostatné stránky služeb, stránka pro vývojáře.
+Mimo rozsah (YAGNI): blog, samostatné stránky služeb, stránka pro vývojáře.
 
 ---
 
@@ -151,8 +152,8 @@ a vykreslí sdílenou komponentu stránky. Žádná duplikace obsahu ani markupu
 - `featured: boolean` (výchozí `false`), `order` – celé číslo
 - `testimonial?: { quote, author }`
 
-Tělo MDX má pevnou kostru: **problém → řešení → výsledek → (branding) → screenshoty → technologie**.
-Projekt ve vývoji (CareTracker) má místo výsledku sekci **stav** – žádné vymyšlené dopady, odkaz na demo.
+Tělo MDX má kostru: **jak to bylo předtím → co se změnilo → jednotlivé části s krátkým textem a snímky → technologie**.
+Projekt ve vývoji (CareTracker) má místo „co se změnilo“ část **kde je projekt teď** – žádné vymyšlené dopady, odkaz na demo.
 Screenshoty jsou rozdělené do sekcí podle části projektu (u Nohou v cajku Web, Rezervace, Administrace).
 Text je psaný jazykem klienta; technologie jsou sekundární vrstva.
 Screenshoty admin rozhraní a rezervace pouze s dummy daty; web může být z produkce.

@@ -2,7 +2,7 @@
 title: CareTracker
 summary: My own application that replaces paper timesheets in home care services. Still in development – you can try it in the live demo.
 cover: ../../../assets/projects/caretracker/screens/dashboard.png
-type: web-app
+type: app
 year: 2026
 scope:
     - branding
@@ -37,31 +37,62 @@ import colors from "../../../assets/projects/caretracker/branding/colors.png";
 import typography from "../../../assets/projects/caretracker/branding/typography.png";
 import businessCard from "../../../assets/projects/caretracker/branding/business-card.png";
 
-## The problem
+## How it often works
 
-Home care services often keep track of care on paper and in spreadsheets. A carer writes down the tasks done at a client's home in a notebook or on a form, and at the end of the month a coordinator retypes them, calculates the timesheets and issues the bills.
+Home care services often keep track of care on paper and in spreadsheets. A carer writes down the tasks done at a client’s home in a notebook or on a form, and at the end of the month a coordinator retypes them, calculates the timesheets and issues the bills.
 
-The retyping takes hours and mistakes slip through easily: a task is missing, has the wrong time, or is counted twice. An overview of how much care each client receives and how busy the carers are only comes after the fact.
+Retyping makes mistakes easy: a task is missing, has the wrong time, or is counted twice. And how much care each client receives only becomes clear after the fact.
 
-## The solution
+## Where it is now
 
-CareTracker is my own product. The application started as my bachelor's thesis and I keep developing it.
+CareTracker is my own product. It started as my bachelor’s thesis and I keep developing it. No care service uses it yet, but you can try everything I describe here in the [live demo](https://demo.caretracker.cz), with sample data and in different roles.
 
-- **Care recorded straight from a phone.** The carer logs a task at the client's home, with time, quantity and price. Nothing gets retyped.
-- **Clients in one place.** Personal details, contacts, assigned carers, care allowance level and a location on the map.
-- **Individual care plans.** Plans keep a version history, so it is clear what applied when.
-- **A dashboard for each role.** Coordinators see revenue, carer workload, clients without a recent record and plans that need updating.
-- **Timesheets and billing.** Monthly timesheets and receipts are generated as PDFs. Clients can view their own timesheet and pay with a QR code.
-- **Multiple organisations and branches.** Everyone sees only what they have access to, from a carer to an organisation admin.
-- **Logo and website.** I designed the visual identity and the one-page website [caretracker.cz](https://caretracker.cz).
+## From record to timesheet
 
-## Status
+The carer logs a task on a phone right at the client’s home, with time, quantity and price. Nothing gets retyped. Monthly timesheets and receipts are then generated as PDFs, and clients can view their own timesheet and pay with a QR code.
 
-The application is in development and no care service uses it yet. Everything described above works in the [live demo](https://demo.caretracker.cz) with sample data, where you can try it yourself in different roles.
+<Gallery
+	images={[
+		{ src: performedTasks, alt: "Performed tasks grouped by day" },
+		{ src: mobile, alt: "Recording care on a phone" },
+	]}
+/>
 
-## Branding
+## Clients and overview
 
-The logo is a record grid in which one cell is a person. Three rounded squares carry the paperwork – tasks, plans and timesheets – and the apricot circle is the client it all exists for. The plum and apricot colours, the Bricolage Grotesque and Figtree typefaces and the same logo carry over to the app, the website and the business card.
+Personal details, contacts, assigned carers and a location on the map are all in one place. Individual care plans keep a version history, so it is clear what applied when.
+
+On the dashboard, coordinators see revenue, carer workload, clients without a recent record and plans that need updating. The app handles multiple organisations and branches, and everyone sees only what they have access to.
+
+<Gallery
+	images={[
+		{
+			src: dashboard,
+			alt: "Dashboard with a monthly overview of revenue and carer workload",
+		},
+		{
+			src: clientDetail,
+			alt: "Client detail with personal data, contacts and care",
+		},
+		{ src: individualPlan, alt: "Individual care plan" },
+	]}
+	note="Screenshots are from the demo with sample data."
+/>
+
+## Website
+
+For the app I built a one-page website, [caretracker.cz](https://caretracker.cz), which introduces it and links to the demo.
+
+<Gallery
+	images={[
+		{ src: webHome, alt: "caretracker.cz home page" },
+		{ src: webHomePhone, alt: "Home page on a phone" },
+	]}
+/>
+
+## Logo and colours
+
+The logo is a record grid in which one cell is a person. The three rounded squares are tasks, plans and timesheets, and the apricot circle is the client. The app, the website and the business card share the same logo, colours and typefaces.
 
 <Gallery
 	images={[
@@ -75,34 +106,6 @@ The logo is a record grid in which one cell is a person. Three rounded squares c
 		{ src: typography, alt: "Bricolage Grotesque heading typeface" },
 		{ src: businessCard, alt: "Business card, front and back" },
 	]}
-/>
-
-## Website
-
-<Gallery
-	images={[
-		{ src: webHome, alt: "caretracker.cz home page" },
-		{ src: webHomePhone, alt: "Home page on a phone" },
-	]}
-/>
-
-## The app
-
-<Gallery
-	images={[
-		{
-			src: dashboard,
-			alt: "Dashboard with a monthly overview of revenue and carer workload",
-		},
-		{ src: performedTasks, alt: "Performed tasks grouped by day" },
-		{
-			src: clientDetail,
-			alt: "Client detail with personal data, contacts and care",
-		},
-		{ src: individualPlan, alt: "Individual care plan" },
-		{ src: mobile, alt: "Recording care on a phone" },
-	]}
-	note="Screenshots are from the demo with sample data."
 />
 
 ## Technology

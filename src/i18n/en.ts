@@ -16,10 +16,10 @@ export const en: Dictionary = {
 	},
 	footer: {
 		tagline:
-			"Websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia.",
+			"Websites and applications for businesses and sole traders in the Pilsen Region and across Czechia.",
 		contactHeading: "Contact",
 		region: "Pilsen Region · all of Czechia",
-		writeMessage: "Send a message",
+		writeMessage: "Get in touch",
 		profilesHeading: "Profiles",
 		lightThemeToggle: "Light theme",
 		privacy: "Privacy policy",
@@ -38,16 +38,19 @@ export const en: Dictionary = {
 		skipToMain: "Skip to content",
 	},
 	home: {
-		title: "Michal Roučka – websites and applications for small businesses",
+		title: "Michal Roučka – websites and apps for businesses and sole traders",
 		description:
-			"I design and build websites, booking systems and custom applications for small businesses in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
+			"I design and build websites, booking systems and custom applications for businesses and sole traders in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
 	},
 	hero: {
-		title: "Websites and applications for small businesses",
+		title: "Websites and apps for businesses and sole traders",
 		subtitle:
-			"From showcase websites to tailor-made booking systems. Personal, straightforward, and agency markup-free. Based in the Pilsen Region, working across Czechia.",
+			"They bring you clients and save you time. All custom-built, no templates. Customers find you easily and book online, while your own app replaces paper and spreadsheets. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
+		careTrackerAlt:
+			"CareTracker on a laptop: monthly overview of a home care service",
+		nohyVCajkuAlt: "Nohy v cajku on a phone: the website’s home page",
 	},
 	services: {
 		title: "Services",
@@ -55,11 +58,11 @@ export const en: Dictionary = {
 		launchOffer: {
 			title: "Launch offer",
 			discount: "\u221215%",
-			text: "The first three clients get 15% off the agreed price. All I ask in return is a short testimonial and permission to show your project among my work.",
+			text: "The first three clients get 15% off the total price in exchange for a short testimonial and permission to show the project in my portfolio.",
 		},
 		priceNote: "I will give you an exact price after a free consultation.",
 		somethingElse: "Need something else?",
-		somethingElseLink: "Let’s talk",
+		somethingElseLink: "Get in touch",
 	},
 	projects: {
 		title: "Selected projects",
@@ -100,77 +103,142 @@ export const en: Dictionary = {
 	},
 	process: {
 		title: "How we work together",
+		intro: "You don’t need to know anything about websites. During development you keep running your business – I handle most things myself and only get in touch when I need your opinion. At the end I show you everything in plain words, so you can work with the finished website or app with ease.",
 		steps: [
 			{
 				title: "Consultation",
 				description:
-					"We meet in person or online and talk about what your business needs and what the website should solve. We look at your customers and competitors, and I advise on the best solution for you. Free and with no obligation.",
+					"We meet in person or online and go through how your business works, what slows you down and what you’re missing. I advise whether a website, an app or both would pay off more for you. Free and with no obligation.",
 			},
 			{
 				title: "Proposal",
 				description:
-					"I prepare a proposal with a precise scope, a deadline and a fixed price, so you know up front what you get and what you pay. I only start work once you are happy with everything.",
+					"I write down exactly what I’ll build, how much it will cost and when it will be done. You go through the proposal at your own pace and we change whatever doesn’t suit you. I start once you approve it.",
 			},
 			{
 				title: "Materials",
 				description:
-					"Texts, photos and a logo. Don’t have them? No problem. I write the texts after a short chat, take the photos and design the logo. Everything fits together and you just approve the result.",
+					"Send me your texts, photos and logo if you have them. I’m happy to help you with the texts based on a short chat. If you don’t have anything yet, we can also arrange a simple logo or a basic photo shoot within a reasonable distance.",
 			},
 			{
 				title: "Development",
 				description:
-					"You get a link to the work-in-progress website right at the start, so you can follow the progress and click through it on your phone too. I take your feedback on board right away, not at the end.",
+					"Right at the start you get a link where you can watch the website or app grow. Open it on your computer or phone and write to me about anything you’d like to be different.",
 			},
 			{
 				title: "Launch",
 				description:
-					"I help you choose hosting and buy a domain. Both are in your name and you pay the providers directly, so the website is yours. Then I launch it, set it up for Google and show you how to edit the content.",
+					"I help you choose hosting and buy a domain, and you pay the providers directly for both. Then I launch everything, set it up for search engines and show you how to work with it all.",
 			},
 			{
 				title: "Support",
 				description:
-					"I don’t disappear after launch. We handle fixes, changes and further development together, whenever you need. Just write or call and we agree on what to do and when.",
+					"I don’t disappear after launch. When something needs fixing, changing or adding, just write or call and we agree on what I’ll do and when.",
 			},
 		],
 	},
 	about: {
 		title: "About me",
 		text: [
-			"My name is Michal Roučka and I’m from the Pilsen area. In 2026 I finished my bachelor’s degree in software engineering at the Faculty of Applied Sciences, University of West Bohemia, and I’m continuing there with a master’s.",
-			"I build websites and applications for sole traders and small businesses in the Pilsen Region and across Czechia. I find it fulfilling to leave behind something that genuinely helps people. That’s why I build every website as if it were my business card – because it is.",
-			"Besides programming, I take photos and do some graphic design. So I can not only build your website but also design it to look good and fit your brand, and if you like, I can prepare the photos or the logo too.",
-			"I work on my own, so you always talk directly to me – the person who designs and codes your website. And it doesn’t matter whether you’re in the Pilsen Region or on the other side of the country.",
+			"My name is Michal Roučka, I come from the Pilsen Region and I build websites and apps for businesses and sole traders. What I enjoy most is leaving behind something that makes people’s work easier every day.",
+			"It usually starts with a paper diary, a spreadsheet nobody can find their way around any more, or a phone that rings in the middle of work. I look for what a website or an app can take over for you, and I build them to be easy to use even for people who aren’t good with computers.",
+			"Besides programming, I take photos and do a little graphic design, so I care not only about how a website works, but also about how it looks and whether it suits your business.",
+			"On every project I first want to understand how your business works, and only then do I design a solution. We can meet in person or online, so it doesn’t matter where in the country you are.",
 		],
 		cta: "Want to talk about your project?",
 		ctaLink: "Get in touch",
+		whyMe: {
+			title: "Why me",
+			intro: "With AI, anyone can generate a website in a few minutes today. You notice the difference when it really has to do something, when something breaks or when it needs to change.",
+			reasons: [
+				{
+					title: "I use AI as a tool",
+					description:
+						"Like almost every developer today, I use AI to work faster and try out more solutions in less time. But the decisions, the architecture and the final code always go through my hands. So when something breaks or needs to change, I know exactly where to look. I always understand the result and stand behind it.",
+				},
+				{
+					title: "A degree in the field",
+					description:
+						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m now continuing with a master’s. That’s why I don’t make things that just “seem to work at first glance” – I build them to be reliable and painless to extend in the future.",
+				},
+				{
+					title: "Websites and larger systems",
+					description:
+						"I build simple websites as well as apps for daily operations: bookings with reminders, online payments, different permissions for employees or automatic monthly reports.",
+					demo: {
+						before: "You can try working with permissions and reports right away in the ",
+						link: "live demo",
+						after: " of my own app, CareTracker.",
+					},
+				},
+				{
+					title: "You deal directly with me",
+					description:
+						"I personally design, code and launch the website or app. You talk straight to the person working on the project – no game of telephone through a salesperson or a project manager. And if you need something after launch, you know who to call.",
+				},
+			],
+		},
 		valuesTitle: "What I stand for",
 		values: [
 			{
-				title: "Fast communication",
+				title: "A reply within two working days",
 				description:
-					"I reply quickly and clearly. I explain what I do and why, so the decisions stay yours.",
+					"I get back to you within two working days at the latest. We go through everything clearly and in plain language.",
 			},
 			{
-				title: "Reliability",
+				title: "No surprises on the invoice",
 				description:
-					"Agreed deadlines hold, and you always know where things stand. If anything changes, you hear it from me straight away, not on the day of delivery.",
+					"You pay exactly what we agree on up front. If you want something extra, we first agree on the price and the deadline.",
 			},
 			{
-				title: "A fast, well-built website",
+				title: "Everything is yours",
 				description:
-					"It loads instantly, works on phones and computers, and is built to be easy to maintain and extend.",
+					"The domain and hosting are in your name, and the finished website or app belongs to you. If you ever want to continue with someone else, nothing ties you to me.",
 			},
 			{
-				title: "Your satisfaction",
+				title: "You see what I’m working on",
 				description:
-					"The job is done when you’re happy with it. Not the moment I tick it off my list.",
+					"You can look at the result long before it’s finished and give feedback right away. We only launch once we both know it’s right.",
 			},
 		],
 		photoAlt: "Portrait of Michal Roučka",
 	},
+	faq: {
+		title: "FAQ",
+		items: [
+			{
+				question: "How much will it cost?",
+				answer: "A business website starts at {presentation-website}, a website with bookings at {website-with-system} and an application at {custom-application}. It depends on the scope. You get the exact price in the proposal, before I start.",
+			},
+			{
+				question: "How long does it take?",
+				answer: "A business website usually takes 2 to 4 weeks, a website with bookings 1 to 2 months and an application 2 months or more. That counts from the moment I have the texts and photos. You’ll find the exact deadline in the proposal.",
+			},
+			{
+				question: "What will I pay after launch?",
+				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, more for applications depending on their complexity. You pay the providers directly for both. Regular maintenance is optional and we agree on it separately.",
+			},
+			{
+				question: "When do I pay?",
+				answer: "A third of the price up front, the rest before launch. For larger projects, the payment can be split into more parts.",
+			},
+			{
+				question: "Can I change the content myself?",
+				answer: "Yes, if we agree on it in advance. I’ll set up a simple way to edit it and show you how it works. Or just send me the changes and I’ll work them in for you. For larger changes, I’ll give you a price in advance.",
+			},
+			{
+				question: "I already have a website. Can you redo it?",
+				answer: "Usually, yes. It often pays off to build it again and keep the texts, photos and domain. Send me a link and I’ll tell you what makes sense.",
+			},
+			{
+				question: "What if something doesn’t work or I don’t like it?",
+				answer: "I fix functional errors for free for 6 months after handover. In the first month you also get up to 5 hours of changes included in the price, as long as they stay within the agreed scope.",
+			},
+		],
+	},
 	contact: {
 		title: "Contact",
-		intro: "Write to me using the form below, or send me an email or give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
+		intro: "Write to me using the form, send an email or just give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
 		launchOffer: {
 			text: "The first three clients get 15% off.",
 			link: "About the offer",

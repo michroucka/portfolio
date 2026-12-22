@@ -15,10 +15,10 @@ export const cs = {
 	},
 	footer: {
 		tagline:
-			"Weby a aplikace pro živnostníky a malé firmy z Plzeňska a celé ČR.",
+			"Weby a aplikace pro firmy a živnostníky z Plzeňska a celé ČR.",
 		contactHeading: "Kontakt",
 		region: "Plzeňsko · celá ČR",
-		writeMessage: "Napsat zprávu",
+		writeMessage: "Napište mi",
 		profilesHeading: "Profily",
 		lightThemeToggle: "Světlé téma",
 		privacy: "Ochrana osobních údajů",
@@ -37,16 +37,19 @@ export const cs = {
 		skipToMain: "Přeskočit na obsah",
 	},
 	home: {
-		title: "Michal Roučka – weby a aplikace pro malé firmy",
+		title: "Michal Roučka – weby a aplikace pro firmy a živnostníky",
 		description:
-			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro malé firmy z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
+			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro firmy a živnostníky z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
 	},
 	hero: {
-		title: "Weby a aplikace pro malé firmy",
+		title: "Weby a aplikace pro firmy a živnostníky",
 		subtitle:
-			"Od prezentačního webu po rezervační systém na míru. Osobně, srozumitelně a bez agenturních přirážek. Z\u00a0Plzeňska pro celou ČR.",
+			"Přivedou vám klienty a ušetří čas. Vše na míru a bez šablon. Zákazníci vás snadno najdou a objednají se online, zatímco papíry a tabulky nahradí vlastní aplikace. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
+		careTrackerAlt:
+			"CareTracker na notebooku: měsíční přehled pečovatelské služby",
+		nohyVCajkuAlt: "Nohy v cajku na telefonu: úvodní stránka webu",
 	},
 	services: {
 		title: "Služby",
@@ -55,10 +58,10 @@ export const cs = {
 		launchOffer: {
 			title: "Zaváděcí nabídka",
 			discount: "\u221215\u00a0%",
-			text: "První tři klienti získají slevu 15\u00a0% ze sjednané ceny. Na oplátku mi stačí krátká reference a souhlas, že můžu váš projekt ukázat mezi svými pracemi.",
+			text: "První tři klienti získají slevu 15\u00a0% z celkové ceny výměnou za krátkou referenci a souhlas s ukázkou projektu v mém portfoliu.",
 		},
 		somethingElse: "Potřebujete něco jiného?",
-		somethingElseLink: "Pojďme se pobavit",
+		somethingElseLink: "Napište mi",
 	},
 	projects: {
 		title: "Vybrané projekty",
@@ -99,77 +102,143 @@ export const cs = {
 	},
 	process: {
 		title: "Jak spolupráce probíhá",
+		intro: "Nemusíte webům rozumět. Během vývoje se dál věnujete své firmě – většinu věcí zařídím sám a ozvu se, jen když budu potřebovat váš názor. Nakonec vám všechno srozumitelně ukážu, abyste s hotovým webem nebo aplikací uměli v klidu pracovat.",
 		steps: [
 			{
 				title: "Konzultace",
 				description:
-					"Sejdeme se osobně nebo online a probereme, co vaše firma potřebuje a co má web vyřešit. Projdeme si vaše zákazníky i konkurenci a poradím, jaké řešení bude pro vás nejlepší. Nezávazně a zdarma.",
+					"Sejdeme se osobně nebo online a projdeme, jak vaše firma funguje, co vás zdržuje a co vám chybí. Poradím, jestli se vám víc vyplatí web, aplikace, nebo obojí. Nezávazně a zdarma.",
 			},
 			{
 				title: "Návrh",
 				description:
-					"Připravím návrh řešení s přesným rozsahem, termínem a pevnou cenou, takže dopředu víte, co dostanete a kolik zaplatíte. Do práce se pustím, až když se vším budete spokojení.",
+					"Sepíšu, co přesně postavím, kolik to bude stát a kdy to bude hotové. Nabídku si v klidu projdete, a co vám nebude sedět, upravíme. Začínám, až ji schválíte.",
 			},
 			{
 				title: "Podklady",
 				description:
-					"Texty, fotky a logo. Nemáte je? Nevadí. Texty napíšu podle krátkého rozhovoru, fotky nafotím a logo navrhnu. Všechno spolu bude ladit a vy jen schválíte výsledek.",
+					"Pošlete mi texty, fotky a logo, pokud je máte. S texty vám rád pomůžu na základě krátkého rozhovoru. Pokud zatím nemáte vůbec nic, dá se po domluvě vyřešit i jednoduché logo nebo základní focení v rozumné vzdálenosti.",
 			},
 			{
 				title: "Vývoj",
 				description:
-					"Odkaz na rozpracovanou verzi webu dostanete hned na začátku, takže průběžně vidíte, jak práce postupuje, a můžete si ji proklikat i na mobilu. Připomínky zapracuji hned, ne až na konci.",
+					"Hned na začátku dostanete odkaz, na kterém uvidíte, jak web nebo aplikace roste. Otevřete si ho na počítači i na mobilu a napíšete mi, co byste chtěli jinak.",
 			},
 			{
 				title: "Spuštění",
 				description:
-					"Poradím s výběrem hostingu a koupí domény. Obojí bude na vaše jméno a platíte je přímo poskytovateli, takže web patří vám. Pak ho spustím, nastavím pro Google a ukážu vám, jak si obsah upravit.",
+					"Pomůžu vám vybrat hosting a koupit doménu, obojí platíte přímo poskytovateli. Pak všechno spustím, nastavím pro vyhledávače a ukážu vám, jak se vším pracovat.",
 			},
 			{
 				title: "Podpora",
 				description:
-					"Po spuštění se nikam neztratím. Opravy, úpravy i další rozvoj webu řešíme spolu, kdykoli bude potřeba. Stačí napsat nebo zavolat a domluvíme se, co a kdy uděláme.",
+					"Po spuštění nezmizím. Když bude potřeba něco opravit, upravit nebo přidat, stačí napsat nebo zavolat a domluvíme se, co a kdy udělám.",
 			},
 		],
 	},
 	about: {
 		title: "O mně",
 		text: [
-			"Jmenuji se Michal Roučka a pocházím z okolí Plzně. Na Fakultě aplikovaných věd ZČU jsem v roce 2026 dokončil bakaláře v oboru softwarové inženýrství a pokračuji zde v navazujícím magisterském studiu.",
-			"Weby a aplikace stavím pro živnostníky a malé firmy z Plzeňska i celé ČR. Naplňuje mě, když po mně zůstane něco, co lidem opravdu pomáhá. Každý web proto dělám tak, jako by byl mojí vizitkou – protože jí je.",
-			"Kromě programování fotím a částečně se věnuji i grafice. Web proto umím nejen postavit, ale i navrhnout tak, aby dobře vypadal a seděl k vaší značce. Když budete chtít, mohu připravit i fotky nebo logo.",
-			"Pracuji sám, takže mluvíte vždy přímo se mnou – s tím, kdo váš web navrhuje i programuje. A nezáleží na tom, jestli jste z Plzeňska, nebo z druhého konce republiky.",
+			"Jmenuji se Michal Roučka, pocházím z Plzeňska a stavím weby a aplikace pro firmy a živnostníky. Nejvíc mě baví, když po mně zůstane něco, co lidem každý den ulehčuje práci.",
+			"Většinou to začíná papírovým diářem, tabulkou, ve které se už nikdo nevyzná, nebo telefonem, který zvoní uprostřed práce. Hledám, co z toho za vás může převzít web nebo aplikace, a stavím je tak, aby se s nimi dobře pracovalo i lidem, kteří na počítače moc nejsou.",
+			"Kromě programování fotím a okrajově se věnuji i grafice, takže mi záleží nejen na tom, jak web funguje, ale i na tom, jak vypadá a jestli sedí k vaší firmě.",
+			"U každé zakázky chci nejdřív pochopit, jak vaše firma funguje, a teprve potom navrhuji řešení. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
 		],
 		cta: "Chcete probrat svůj projekt?",
 		ctaLink: "Napište mi",
+		whyMe: {
+			title: "Proč já",
+			intro: "Web dnes s pomocí AI vygeneruje za pár minut kdokoli. Rozdíl poznáte ve chvíli, kdy má něco opravdu umět, něco se pokazí nebo je potřeba ho změnit.",
+			reasons: [
+				{
+					title: "AI používám jako nástroj",
+					description:
+						"Jako skoro každému vývojáři dnes mi AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždy prochází mýma rukama. Když se pak něco pokazí nebo je potřeba změna, vím přesně, kam sáhnout. Výsledku vždy rozumím a ručím za něj.",
+				},
+				{
+					title: "Vzdělání v oboru",
+					description:
+						"Vystudoval jsem softwarové inženýrství na Západočeské univerzitě a nyní pokračuji v magisterském studiu. Díky tomu nedělám věci jen „aby na první pohled fungovaly“ – stavím je tak, aby byly spolehlivé a daly se do budoucna bezbolestně rozšiřovat.",
+				},
+				{
+					title: "Weby i větší systémy",
+					description:
+						"Postavím jednoduchý web i aplikaci pro každodenní provoz: rezervace s připomínkami, online platby, různá oprávnění pro zaměstnance nebo automatické měsíční výkazy.",
+					demo: {
+						before: "Práci s oprávněními i výkazy si můžete rovnou vyzkoušet v ",
+						link: "živém demu",
+						after: " mojí aplikace CareTracker.",
+					},
+				},
+				{
+					title: "Jednáte přímo se mnou",
+					description:
+						"Web i aplikaci osobně navrhnu, naprogramuji a spustím. Mluvíte tak rovnou s tím, kdo na projektu pracuje – bez tiché pošty přes obchodníka nebo projekťáka. A když budete něco potřebovat i po spuštění, víte, komu zavolat.",
+				},
+			],
+		},
 		valuesTitle: "Na čem si zakládám",
 		values: [
 			{
-				title: "Rychlá komunikace",
+				title: "Odpověď do dvou pracovních dnů",
 				description:
-					"Odpovídám rychle a srozumitelně. Řeknu vám, co a proč dělám, abyste se mohli rozhodovat sami.",
+					"Na zprávu se ozvu nejpozději do dvou pracovních dnů. Všechno probereme jasně a srozumitelně.",
 			},
 			{
-				title: "Spolehlivost",
+				title: "Žádné překvapení na faktuře",
 				description:
-					"Domluvené termíny dodržuji a o průběhu máte vždy přehled. Když se cokoli změní, dozvíte se to ode mě hned, ne až v den odevzdání.",
+					"Zaplatíte přesně tolik, na kolika se předem domluvíme. Pokud budete chtít něco navíc, nejdřív se domluvíme na ceně a termínu.",
 			},
 			{
-				title: "Rychlý a kvalitní web",
+				title: "Všechno patří vám",
 				description:
-					"Načte se hned, funguje na telefonu i na počítači a je postavený tak, aby se dal snadno udržovat a rozšiřovat.",
+					"Doména i hosting jsou na vaše jméno a hotový web nebo aplikace patří vám. Kdybyste někdy chtěli pokračovat s někým jiným, nic vás u mě nedrží.",
 			},
 			{
-				title: "Vaše spokojenost",
+				title: "Průběžně vidíte, na čem pracuji",
 				description:
-					"Hotovo je, až když jste spokojení vy. Ne ve chvíli, kdy si úkol odškrtnu já.",
+					"Na výsledek se můžete podívat dávno před dokončením a rovnou ho připomínkovat. Spouštíme až ve chvíli, kdy oba víme, že je to ono.",
 			},
 		],
 		photoAlt: "Portrét Michala Roučky",
 	},
+	faq: {
+		title: "Časté otázky",
+		items: [
+			{
+				question: "Kolik to bude stát?",
+				answer: "Prezentační web začíná na {presentation-website}, web s rezervacemi na {website-with-system} a aplikace na {custom-application}. Záleží na rozsahu. Přesnou cenu dostanete v nabídce, ještě než začnu.",
+			},
+			{
+				question: "Jak dlouho to trvá?",
+				answer: "Prezentační web obvykle 2 až 4 týdny, web s rezervacemi 1 až 2 měsíce a aplikace od 2 měsíců. Počítá se to od chvíle, kdy mám texty a fotky. Přesný termín najdete v nabídce.",
+			},
+			{
+				question: "Kolik budu platit po spuštění?",
+				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací podle náročnosti víc. Obojí platíte přímo poskytovateli. Pravidelná údržba je dobrovolná a domluvíme se na ní zvlášť.",
+			},
+			{
+				question: "Kdy se platí?",
+				answer: "Třetinu ceny předem, zbytek před spuštěním. U větších projektů lze platbu rozdělit na víc částí.",
+			},
+			{
+				question: "Můžu si obsah měnit sám?",
+				answer: "Ano, když se na tom předem domluvíme. Připravím vám jednoduchou správu a ukážu, jak funguje. Nebo mi změny prostě pošlete a zapracuji je za vás. Větší úpravy vám předem nacením.",
+			},
+			{
+				question: "Už web mám. Dá se předělat?",
+				answer: "Většinou ano. Často se vyplatí postavit ho znovu a převzít texty, fotky i doménu. Pošlete mi odkaz a řeknu vám, co dává smysl.",
+			},
+			{
+				question:
+					"Co když něco nebude fungovat nebo se mi nebude líbit?",
+				answer: "Funkční chyby opravuji 6 měsíců od předání zdarma. První měsíc máte navíc až 5 hodin úprav v ceně, pokud nejdou nad domluvený rozsah.",
+			},
+		],
+	},
 	contact: {
 		title: "Kontakt",
-		intro: "Napište mi přes formulář níže, nebo mi rovnou pošlete e-mail či zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
+		intro: "Napište mi přes formulář, pošlete e-mail nebo rovnou zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
 		launchOffer: {
 			text: "První tři klienti získají slevu 15\u00a0%.",
 			link: "Víc o nabídce",
