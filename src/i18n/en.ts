@@ -183,7 +183,7 @@ export const en: Dictionary = {
 			{
 				title: "A reply within two working days",
 				description:
-					"I get back to every message within two working days at the latest – in a human, straightforward way and without needless jargon.",
+					"I get back to you within two working days at the latest. We go through everything clearly and in plain language.",
 			},
 			{
 				title: "No surprises on the invoice",

@@ -182,7 +182,7 @@ export const cs = {
 			{
 				title: "Odpověď do dvou pracovních dnů",
 				description:
-					"Na každou zprávu se ozvu nejpozději do dvou pracovních dnů – lidsky, na rovinu a bez zbytečného žargonu.",
+					"Na zprávu se ozvu nejpozději do dvou pracovních dnů. Všechno probereme jasně a srozumitelně.",
 			},
 			{
 				title: "Žádné překvapení na faktuře",
