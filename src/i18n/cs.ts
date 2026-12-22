@@ -158,7 +158,7 @@ export const cs = {
 				{
 					title: "Mám to vystudované",
 					description:
-						"Softwarové inženýrství jsem vystudoval na Západočeské univerzitě a pokračuji v magisterském studiu. Díky tomu poznám, kdy řešení jen vypadá hotově, a umím ho postavit tak, aby se dalo později rozšířit.",
+						"Na Západočeské univerzitě jsem dokončil bakaláře v oboru softwarové inženýrství a pokračuji v magisterském studiu. Vím proto, jak web nebo aplikaci navrhnout tak, aby byly rychlé, bezpečné a daly se časem rozšiřovat. Nemusíte je pak za rok nechat dělat znovu.",
 				},
 				{
 					title: "Umím i větší systémy",
