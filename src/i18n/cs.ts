@@ -215,7 +215,7 @@ export const cs = {
 			},
 			{
 				question: "Kolik budu platit po spuštění?",
-				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací podle náročnosti o něco víc. Obojí platíte přímo poskytovateli. Pravidelná údržba je dobrovolná a domluvíme se na ní zvlášť.",
+				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací podle náročnosti víc. Obojí platíte přímo poskytovateli. Pravidelná údržba je dobrovolná a domluvíme se na ní zvlášť.",
 			},
 			{
 				question: "Kdy se platí?",
@@ -223,7 +223,7 @@ export const cs = {
 			},
 			{
 				question: "Můžu si obsah měnit sám?",
-				answer: "Ano, když se na tom předem domluvíme. Připravím vám jednoduchou správu a ukážu, jak funguje. Nebo mi změny prostě pošlete a zapracuji je za vás.",
+				answer: "Ano, když se na tom předem domluvíme. Připravím vám jednoduchou správu a ukážu, jak funguje. Nebo mi změny prostě pošlete a zapracuji je za vás. Větší úpravy vám předem nacením.",
 			},
 			{
 				question: "Už web mám. Dá se předělat?",

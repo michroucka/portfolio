@@ -216,7 +216,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "What will I pay after launch?",
-				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, a little more for applications depending on their complexity. You pay the providers directly for both. Regular maintenance is optional and we agree on it separately.",
+				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, more for applications depending on their complexity. You pay the providers directly for both. Regular maintenance is optional and we agree on it separately.",
 			},
 			{
 				question: "When do I pay?",
@@ -224,7 +224,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "Can I change the content myself?",
-				answer: "Yes, if we agree on it in advance. I’ll set up a simple way to edit it and show you how it works. Or just send me the changes and I’ll work them in for you.",
+				answer: "Yes, if we agree on it in advance. I’ll set up a simple way to edit it and show you how it works. Or just send me the changes and I’ll work them in for you. For larger changes, I’ll give you a price in advance.",
 			},
 			{
 				question: "I already have a website. Can you redo it?",
