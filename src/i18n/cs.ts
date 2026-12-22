@@ -156,7 +156,7 @@ export const cs = {
 						"Jako skoro každému vývojáři dnes mi AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždy prochází mýma rukama. Díky tomu vím, kam sáhnout, když se něco pokazí nebo je potřeba něco změnit. Výsledku vždy rozumím a ručím za něj.",
 				},
 				{
-					title: "Mám to vystudované",
+					title: "Vzdělání v oboru",
 					description:
 						"Na Západočeské univerzitě jsem dokončil bakaláře v oboru softwarové inženýrství a pokračuji v magisterském studiu. Vím proto, jak web nebo aplikaci navrhnout tak, aby byly rychlé, bezpečné a daly se časem rozšiřovat. Nemusíte je pak za rok nechat dělat znovu.",
 				},

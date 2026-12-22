@@ -157,7 +157,7 @@ export const en: Dictionary = {
 						"Like almost every developer today, I use AI to work faster and try out more solutions in less time. But the decisions, the architecture and the final code always go through my hands. That’s how I know where to look when something breaks or needs to change. I always understand the result and stand behind it.",
 				},
 				{
-					title: "I studied this",
+					title: "A degree in the field",
 					description:
 						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. So I know how to design a website or an app to be fast, secure and easy to extend over time. You won’t have to have it rebuilt a year later.",
 				},
