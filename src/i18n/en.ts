@@ -152,9 +152,9 @@ export const en: Dictionary = {
 			intro: "With AI, anyone can generate a website in a few minutes today. You notice the difference when it really has to do something, when something breaks or when it needs to change.",
 			reasons: [
 				{
-					title: "I use AI as a tool, not a replacement",
+					title: "I use AI as a tool",
 					description:
-						"Like almost every developer today, I use AI to work faster and try out more solutions in less time. But the decisions, the architecture and the final code always go through my hands. That’s how I know where to look when something breaks or needs to change. I understand the result and I stand behind it.",
+						"Like almost every developer today, I use AI to work faster and try out more solutions in less time. But the decisions, the architecture and the final code always go through my hands. That’s how I know where to look when something breaks or needs to change. I always understand the result and stand behind it.",
 				},
 				{
 					title: "I studied this",

@@ -151,9 +151,9 @@ export const cs = {
 			intro: "Web dnes s pomocí AI vygeneruje za pár minut kdokoli. Rozdíl poznáte ve chvíli, kdy má něco opravdu umět, něco se pokazí nebo je potřeba ho změnit.",
 			reasons: [
 				{
-					title: "AI používám jako nástroj, ne náhradu",
+					title: "AI používám jako nástroj",
 					description:
-						"Jako skoro každému vývojáři mi dnes AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždycky prochází mýma rukama. Díky tomu vím, kam sáhnout, když se něco pokazí nebo je potřeba něco změnit. Výsledku rozumím a ručím za něj.",
+						"Jako skoro každému vývojáři dnes mi AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždy prochází mýma rukama. Díky tomu vím, kam sáhnout, když se něco pokazí nebo je potřeba něco změnit. Výsledku vždy rozumím a ručím za něj.",
 				},
 				{
 					title: "Mám to vystudované",
