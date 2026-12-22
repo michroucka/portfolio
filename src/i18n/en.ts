@@ -164,9 +164,9 @@ export const en: Dictionary = {
 				{
 					title: "Websites and larger systems",
 					description:
-						"I can handle a simple website as well as an app your daily operations depend on: bookings, QR code payments, different permissions for employees or monthly billing.",
+						"I can handle a simple website as well as an app your daily operations depend on: bookings with automatic reminders, online payments through a payment gateway, different permissions for employees or monthly reports that create themselves.",
 					demo: {
-						before: "You can try most of it in the ",
+						before: "You can try the permissions and reports in the ",
 						link: "live demo",
 						after: " of my own app, CareTracker.",
 					},
