@@ -173,7 +173,7 @@ export const cs = {
 				{
 					title: "Jednáte přímo se mnou",
 					description:
-						"Web i aplikaci navrhnu, naprogramuji a spustím sám. Mluvíte tak rovnou s tím, kdo na nich pracuje, a nic se neztratí cestou přes obchodníka nebo projektového manažera. A když budete něco potřebovat i po spuštění, víte, komu zavolat.",
+						"Web i aplikaci osobně navrhnu, naprogramuji a spustím. Mluvíte tak rovnou s tím, kdo na projektu pracuje – bez tiché pošty přes obchodníka nebo projekťáka. A když budete něco potřebovat i po spuštění, víte, komu zavolat.",
 				},
 			],
 		},

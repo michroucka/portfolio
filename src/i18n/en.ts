@@ -174,7 +174,7 @@ export const en: Dictionary = {
 				{
 					title: "You deal directly with me",
 					description:
-						"I design, code and launch the website or app myself. You talk straight to the person working on it, and nothing gets lost on the way through a salesperson or a project manager. And if you need something after launch, you know who to call.",
+						"I personally design, code and launch the website or app. You talk straight to the person working on the project – no game of telephone through a salesperson or a project manager. And if you need something after launch, you know who to call.",
 				},
 			],
 		},
