@@ -117,7 +117,7 @@ export const cs = {
 			{
 				title: "Podklady",
 				description:
-					"Pokud ještě nemáte texty, fotky nebo logo, připravím je. Texty napíšu podle krátkého rozhovoru, fotky nafotím a logo navrhnu. Všechno spolu bude ladit a vy jen schválíte výsledek.",
+					"Pokud ještě nemáte texty, fotky nebo logo, připravím je. Texty napíšu podle krátkého rozhovoru, fotky nafotím a navrhnu jednoduché logo. Všechno spolu bude ladit a vy jen schválíte výsledek.",
 			},
 			{
 				title: "Vývoj",

@@ -118,7 +118,7 @@ export const en: Dictionary = {
 			{
 				title: "Materials",
 				description:
-					"If you don’t have texts, photos or a logo yet, I prepare them. I write the texts after a short chat, take the photos and design the logo. Everything fits together and you just approve the result.",
+					"If you don’t have texts, photos or a logo yet, I prepare them. I write the texts after a short chat, take the photos and design a simple logo. Everything fits together and you just approve the result.",
 			},
 			{
 				title: "Development",
