@@ -128,7 +128,7 @@ export const en: Dictionary = {
 			{
 				title: "Launch",
 				description:
-					"I help you choose hosting and buy a domain, and you pay the providers directly for both. Then I launch everything, set the website up for Google and show you how to work with it or with the app.",
+					"I help you choose hosting and buy a domain, and you pay the providers directly for both. Then I launch everything, set the website up for search engines and show you how to work with it all.",
 			},
 			{
 				title: "Support",
