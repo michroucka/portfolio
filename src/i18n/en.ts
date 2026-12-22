@@ -142,7 +142,7 @@ export const en: Dictionary = {
 		text: [
 			"My name is Michal Roučka, I come from the Pilsen Region and I build websites and apps for businesses and sole traders. What I enjoy most is leaving behind something that makes people’s work easier every day.",
 			"It usually starts with a paper diary, a spreadsheet nobody can find their way around any more, or a phone that rings in the middle of work. I look for what a website or an app can take over for you, and I build them to be easy to use even for people who aren’t good with computers.",
-			"Besides programming, I take photos and do graphic design. So I care not only about how a website works, but also about how it looks and whether it suits your business.",
+			"Besides programming, I also take photos. That’s one reason I care not only about how a website works, but also about how it looks and whether it suits your business.",
 			"On every project I first want to understand how your business works, and only then do I design a solution. We can meet in person or online, so it doesn’t matter where in the country you are.",
 		],
 		cta: "Want to talk about your project?",

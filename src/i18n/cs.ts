@@ -141,7 +141,7 @@ export const cs = {
 		text: [
 			"Jmenuji se Michal Roučka, pocházím z Plzeňska a stavím weby a aplikace pro firmy a živnostníky. Nejvíc mě baví, když po mně zůstane něco, co lidem každý den ulehčuje práci.",
 			"Většinou to začíná papírovým diářem, tabulkou, ve které se už nikdo nevyzná, nebo telefonem, který zvoní uprostřed práce. Hledám, co z toho za vás může převzít web nebo aplikace, a stavím je tak, aby se s nimi dobře pracovalo i lidem, kteří na počítače moc nejsou.",
-			"Kromě programování fotím a věnuji se grafice. Záleží mi proto nejen na tom, jak web funguje, ale i na tom, jak vypadá a jestli sedí k vaší firmě.",
+			"Kromě programování také fotím. I proto mi záleží nejen na tom, jak web funguje, ale i na tom, jak vypadá a jestli sedí k vaší firmě.",
 			"U každé zakázky chci nejdřív pochopit, jak vaše firma funguje, a teprve potom navrhuji řešení. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
 		],
 		cta: "Chcete probrat svůj projekt?",
