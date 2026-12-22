@@ -164,7 +164,7 @@ export const en: Dictionary = {
 				{
 					title: "Websites and larger systems",
 					description:
-						"I build simple business websites as well as apps for daily operations: online bookings with reminders, online payments, different permissions for employees or automatic monthly reports.",
+						"I build simple websites as well as apps for daily operations: bookings with reminders, online payments, different permissions for employees or automatic monthly reports.",
 					demo: {
 						before: "You can try working with permissions and reports right away in the ",
 						link: "live demo",

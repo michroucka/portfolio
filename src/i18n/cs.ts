@@ -163,7 +163,7 @@ export const cs = {
 				{
 					title: "Weby i větší systémy",
 					description:
-						"Postavím jednoduchou prezentaci i aplikaci pro každodenní provoz: online rezervace s připomínkami, online platby, různá oprávnění pro zaměstnance nebo automatické měsíční výkazy.",
+						"Postavím jednoduchý web i aplikaci pro každodenní provoz: rezervace s připomínkami, online platby, různá oprávnění pro zaměstnance nebo automatické měsíční výkazy.",
 					demo: {
 						before: "Práci s oprávněními i výkazy si můžete rovnou vyzkoušet v ",
 						link: "živém demu",
