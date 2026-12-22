@@ -154,22 +154,22 @@ export const en: Dictionary = {
 				{
 					title: "I use AI, but I make the decisions",
 					description:
-						"AI speeds up my work, as it does for almost every developer today. But I never take the first result as it is. I go through it, test it and rework it, and I don’t hand over anything I don’t understand myself.",
+						"AI speeds up my work, as it does for almost every developer today. But first I decide myself what to build and how. Whatever AI prepares, I go through, test and rework. I don’t hand over anything I don’t understand myself.",
 				},
 				{
 					title: "I studied this",
 					description:
-						"I have a degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. It helps me tell a good solution from one that only looks finished.",
+						"I have a degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. It helps me tell when a solution only looks finished, and build it so that it can be extended later.",
 				},
 				{
 					title: "I can build larger systems too",
 					description:
-						"Online bookings, QR code payments, sign-in with different permissions or monthly billing. You can click through both projects above yourself.",
+						"I don’t stop at a few pages with contact details. I also build bookings, QR code payments, sign-in with different permissions or monthly billing. You can try it in the live demo of my own app, CareTracker.",
 				},
 				{
 					title: "Everything from one person",
 					description:
-						"I design, code and launch the website or app myself, and add a logo and photos if you need them. You don’t have to find a designer, a photographer and a programmer separately.",
+						"I design, code and launch the website or app myself. You don’t have to find a designer and a programmer separately, and nothing gets lost in handovers between people.",
 				},
 			],
 		},

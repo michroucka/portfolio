@@ -153,22 +153,22 @@ export const cs = {
 				{
 					title: "AI používám, ale rozhoduji já",
 					description:
-						"AI mi zrychluje práci, jako dnes skoro každému vývojáři. Nikdy ale neberu první výsledek tak, jak je. Všechno projdu, otestuji a upravím a nepředám vám nic, čemu sám nerozumím.",
+						"AI mi zrychluje práci, jako dnes skoro každému vývojáři. Nejdřív ale sám rozhodnu, co a jak se má postavit. Co mi AI připraví, to projdu, otestuji a upravím. Nepředám vám nic, čemu sám nerozumím.",
 				},
 				{
 					title: "Mám to vystudované",
 					description:
-						"Softwarové inženýrství jsem vystudoval na Západočeské univerzitě a pokračuji v magisterském studiu. Díky tomu poznám, kdy je řešení dobré a kdy jen vypadá hotově.",
+						"Softwarové inženýrství jsem vystudoval na Západočeské univerzitě a pokračuji v magisterském studiu. Díky tomu poznám, kdy řešení jen vypadá hotově, a umím ho postavit tak, aby se dalo později rozšířit.",
 				},
 				{
 					title: "Umím i větší systémy",
 					description:
-						"Online rezervace, platby přes QR kód, přihlášení s různými právy nebo měsíční vyúčtování. Oba projekty výše si můžete sami proklikat.",
+						"Nekončím u pár stránek s kontaktem. Postavím i rezervace, platby přes QR kód, přihlášení s různými právy nebo měsíční vyúčtování. Vyzkoušet si to můžete v živém demu mojí aplikace CareTracker.",
 				},
 				{
 					title: "Všechno od jednoho člověka",
 					description:
-						"Web i aplikaci navrhnu, naprogramuji a spustím sám, a když potřebujete, přidám logo a fotky. Nemusíte shánět zvlášť grafika, fotografa a programátora.",
+						"Web i aplikaci navrhnu, naprogramuji a spustím sám. Nemusíte shánět zvlášť grafika a programátora a nic se neztratí při předávání mezi lidmi.",
 				},
 			],
 		},
