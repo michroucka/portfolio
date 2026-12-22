@@ -158,7 +158,7 @@ Screenshoty jsou rozdělené do sekcí podle části projektu (u Nohou v cajku W
 Text je psaný jazykem klienta; technologie jsou sekundární vrstva.
 Screenshoty admin rozhraní a rezervace pouze s dummy daty; web může být z produkce.
 
-Stránka: pod coverem je pruh s fakty (rok, co vzniklo, odkazy), štítky technologií jsou v hlavičce.
+Stránka: pod coverem je pruh s fakty (rok, co vzniklo, odkazy), štítky technologií jsou až na konci pod textem o technologiích.
 Od `lg` sedí nadpisy sekcí v levé třetině a text vpravo v `max-w-prose`; obrázky a galerie jdou přes celou šířku.
 
 ### Kontrola párování
