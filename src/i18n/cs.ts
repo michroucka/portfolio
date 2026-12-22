@@ -192,7 +192,7 @@ export const cs = {
 			{
 				title: "Všechno patří vám",
 				description:
-					"Doména, hosting i výsledek jsou na vaše jméno. Kdybyste někdy chtěli pokračovat s někým jiným, nic vás u mě nedrží.",
+					"Doména i hosting jsou na vaše jméno a hotový web nebo aplikace patří vám. Kdybyste někdy chtěli pokračovat s někým jiným, nic vás u mě nedrží.",
 			},
 			{
 				title: "Průběžně vidíte, na čem pracuji",

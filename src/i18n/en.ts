@@ -193,7 +193,7 @@ export const en: Dictionary = {
 			{
 				title: "Everything is yours",
 				description:
-					"The domain, the hosting and the result are in your name. If you ever want to continue with someone else, nothing ties you to me.",
+					"The domain and hosting are in your name, and the finished website or app belongs to you. If you ever want to continue with someone else, nothing ties you to me.",
 			},
 			{
 				title: "You see what I’m working on",
