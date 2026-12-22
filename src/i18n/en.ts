@@ -103,7 +103,7 @@ export const en: Dictionary = {
 	},
 	process: {
 		title: "How we work together",
-		intro: "You don’t need to know anything about websites. I explain everything in plain words and teach you how to use the finished website or app. During development you keep running your business while I handle most things myself and only get in touch when I need your opinion.",
+		intro: "You don’t need to know anything about websites. During development you keep running your business – I handle most things myself and only get in touch when I need your opinion. At the end I show you everything in plain words, so you can work with the finished website or app with ease.",
 		steps: [
 			{
 				title: "Consultation",
