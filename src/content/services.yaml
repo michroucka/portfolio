@@ -61,12 +61,12 @@
           - Společný rozbor toho, co má aplikace řešit
           - Funguje v prohlížeči na počítači i jako aplikace v telefonu
           - Různá oprávnění pro vás a vaše zaměstnance
-          - Přehledy a výkazy, které se vytvoří samy
+          - Automatické přehledy, reporty nebo výkazy
           - Napojení na nástroje, které už používáte
       en:
           - We work out together what the app should solve
           - Works in the browser on your computer and as an app on your phone
           - Different permissions for you and your employees
-          - Overviews and reports that create themselves
+          - Automatic overviews, reports or timesheets
           - Connections to tools you already use
   order: 3
