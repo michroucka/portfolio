@@ -163,7 +163,7 @@ export const cs = {
 				{
 					title: "Umím i větší systémy",
 					description:
-						"Nekončím u pár stránek s kontaktem. Postavím i rezervace, platby přes QR kód, přihlášení s různými právy nebo měsíční vyúčtování. Vyzkoušet si to můžete v živém demu mojí aplikace CareTracker.",
+						"Nekončím u pár stránek s kontaktem. Postavím i rezervace, platby přes QR kód, přihlášení s různými právy nebo měsíční vyúčtování. Většinu z toho si můžete vyzkoušet v živém demu mojí aplikace CareTracker.",
 				},
 				{
 					title: "Všechno od jednoho člověka",

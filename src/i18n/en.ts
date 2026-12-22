@@ -164,7 +164,7 @@ export const en: Dictionary = {
 				{
 					title: "I can build larger systems too",
 					description:
-						"I don’t stop at a few pages with contact details. I also build bookings, QR code payments, sign-in with different permissions or monthly billing. You can try it in the live demo of my own app, CareTracker.",
+						"I don’t stop at a few pages with contact details. I also build bookings, QR code payments, sign-in with different permissions or monthly billing. You can try most of it in the live demo of my own app, CareTracker.",
 				},
 				{
 					title: "Everything from one person",
