@@ -1,7 +1,7 @@
 # Michal Roučka – portfolio website
 
 A bilingual (Czech/English) website through which I offer websites, booking systems and custom
-web applications to businesses and sole traders in the Pilsen region.
+web applications to businesses and sole traders in the Pilsen Region and across Czechia.
 
 ![Homepage in the dark theme](docs/screenshots/home-dark.png)
 
@@ -76,16 +76,16 @@ npm run dev
 
 The environment variables are described in [`.env.example`](.env.example).
 
-| Command               | What it does                                              |
-| --------------------- | --------------------------------------------------------- |
-| `npm run dev`         | development server                                        |
-| `npm run check`       | type check (`astro check`)                                |
-| `npm run lint`        | ESLint                                                    |
-| `npm run format`      | Prettier (`format:check` only verifies)                   |
-| `npm test`            | unit tests (Vitest), `npm run test:watch` in watch mode   |
-| `npm run build`       | production build into `dist/`                             |
-| `npm run preview`     | preview the build                                         |
-| `npm run verify:dist` | checks the inline theme script and CSP hashes after build |
+| Command               | What it does                                                         |
+| --------------------- | -------------------------------------------------------------------- |
+| `npm run dev`         | development server                                                   |
+| `npm run check`       | type check (`astro check`)                                           |
+| `npm run lint`        | ESLint                                                               |
+| `npm run format`      | Prettier (`format:check` only verifies)                              |
+| `npm test`            | unit tests (Vitest), `npm run test:watch` in watch mode              |
+| `npm run build`       | production build into `dist/`                                        |
+| `npm run preview`     | preview the build                                                    |
+| `npm run verify:dist` | checks the theme script, CSP hashes and scroll timelines after build |
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all checks on every pull request
 and push to `main`. Vercel deploys `main` to production and every branch to a preview URL.
@@ -101,7 +101,7 @@ src/
   i18n/         dictionaries and the translated route map
   lib/          plain TypeScript logic with Vitest tests next to it
   styles/       design tokens and shared utilities
-scripts/        build output checks (theme script, CSP)
+scripts/        build output checks (theme script, CSP, scroll timelines)
 brand/          logo, brand guidelines and asset sources
 docs/           design spec, implementation plan and task texts (Czech)
 ```

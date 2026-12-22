@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-// An endpoint rather than public/robots.txt, so the sitemap URL follows `site` once the domain is set (#14).
+// An endpoint rather than public/robots.txt, so the sitemap URL always follows `site`.
 export const GET: APIRoute = ({ site }) => {
 	if (!site) {
 		throw new Error(

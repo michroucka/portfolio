@@ -2,10 +2,10 @@
 
 Texty GitHub issues v repu `michroucka/portfolio`. Při rozporu s GitHubem platí tento soubor.
 Úlohy #7–#13 odpovídají úkolům 5–11 z [plánu](plans/2026-10-16-portfolio.md) – podrobné kroky
-a testy jsou tam, issue je neopakuje. #14–#17 jsou otevřené body
-[specu § 10](specs/2026-10-16-portfolio-design.md).
+a testy jsou tam, issue je neopakuje. #14–#17 vznikly z otevřených bodů
+[specu § 10](specs/2026-10-16-portfolio-design.md); otevřené zůstává jen #17.
 
-Implementuje Michal sám (mentor režim), Claude radí, dává kostry a dělá review.
+Od 24. 10. 2026 implementuje Claude, Michal dělá review. Mentor režim jen na vyžádání (`/mentor`).
 
 ## Přehled
 

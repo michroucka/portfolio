@@ -32,8 +32,10 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 
 ### Rozhodnutí o obsahu a značce
 - **Ceny:** u každé služby orientační cena „od X Kč“ + „přesná cena po nezávazné konzultaci“.
-- **Reference:** projekt Nohy v cajku (pedicure-web) jako case study, ne samostatná sekce recenzí.
+- **Reference:** projekt Nohy v cajku (pedicure-web) jako case study, ne samostatná sekce recenzí. Case study je bez citátu klientky.
   Sekce „Reference“ se přidá až při 2–3 zakázkách.
+- **Zaváděcí nabídka:** první tři klienti mají slevu 15 % z celkové ceny výměnou za krátkou referenci a souhlas
+  s ukázkou projektu. Je pod službami, v kontaktu na ni vede odkaz (`launchOffer` ve slovnících).
 - **Značka:** vystupování pod vlastním jménem + vlastní vizuální identita (monogram/logo, barvy, typografie).
 - **Doména:** `michalroucka.cz` – celé jméno se dobře diktuje a `.cz` působí na české zákazníky důvěryhodněji
   než `.dev`. `michroucka.dev` se nenapojuje a nechá se vypršet.
@@ -154,7 +156,7 @@ a vykreslí sdílenou komponentu stránky. Žádná duplikace obsahu ani markupu
 
 Tělo MDX má kostru: **jak to bylo předtím → co se změnilo → jednotlivé části s krátkým textem a snímky → technologie**.
 Projekt ve vývoji (CareTracker) má místo „co se změnilo“ část **kde je projekt teď** – žádné vymyšlené dopady, odkaz na demo.
-Screenshoty jsou rozdělené do sekcí podle části projektu (u Nohou v cajku Web, Rezervace, Administrace).
+Screenshoty jsou rozdělené do sekcí podle části projektu (u Nohou v cajku Web, Rezervace, Kalendář místo diáře, Logo a tiskoviny).
 Text je psaný jazykem klienta; technologie jsou sekundární vrstva.
 Screenshoty admin rozhraní a rezervace pouze s dummy daty; web může být z produkce.
 
@@ -177,13 +179,16 @@ layouts/
   BaseLayout        – <head>, SEO meta, hreflang, Header, Footer
 components/
   Header, Footer, LanguageSwitcher
-  sections/         – Hero, Services, FeaturedProjects, Process, About, Contact
+  sections/         – Hero, Services, FeaturedProjects, About, Process, Faq, Contact
   cards/            – ServiceCard, ProjectCard
   mdx/              – Gallery, Quote
 ```
 
 - Komponenty jsou `.astro`. Žádný React ani UI knihovna.
-- JavaScript na klientu pouze: Turnstile widget, mobilní menu (malý inline skript nebo `<details>`).
+- JavaScript na klientu pouze: kontaktní formulář (odeslání + Turnstile), mobilní menu, přepínač tématu, galerie
+  (lightbox), časová osa spolupráce a odhalování obsahu při scrollu. Časté otázky jsou nativní `<details>`.
+- **Česká typografie:** `src/middleware.ts` při buildu nahradí na českých stránkách mezeru za jednopísmennými slovy
+  nezlomitelnou (`src/lib/czech-typography.ts`), takže předložka nezůstane na konci řádku.
 - Přepínač jazyka jsou obyčejné odkazy (0 JS).
 - **Vizuální identita** je hotová – viz `brand/README.md` a `brand/brand-board.html`
   (logo „mr.“, paleta Ink/Graphite/Paper/Ash/Signal, písmo Archivo ve dvou šířkách).
@@ -229,7 +234,8 @@ Pod formulářem: informace o zpracování osobních údajů s odkazem na GDPR s
   `elapsedMs` – server tak neporovnává hodiny návštěvníka se svými.
 - Turnstile se načítá až u formuláře (`IntersectionObserver`), v režimu `interaction-only`
   (většina lidí widget nevidí) a s `refresh-expired: "auto"`. Token je jednorázový, po každém
-  odeslání se widget resetuje; tlačítko je povolené jen s platným tokenem.
+  odeslání se widget resetuje; tlačítko funguje od načtení skriptu a zpráva odeslaná
+  dřív, než je token hotový, na něj počká.
 
 ### Záměrně vynecháno
 - databáze (záznamem je e-mail)
@@ -242,7 +248,7 @@ Pod formulářem: informace o zpracování osobních údajů s odkazem na GDPR s
 | detekovaný spam | navenek úspěch (bez zpětné vazby pro bota), e-mail se neodešle |
 | odmítnutý Turnstile token | „ověření vypršelo, zkuste znovu“ – nejčastěji prošlý token člověka, ne bot |
 | selhání Resend / Turnstile API | obecná chyba + fallback „napište mi přímo na e-mail“ |
-| Turnstile se nenačte (blokátor, výpadek) | hláška + fallback „napište mi přímo na e-mail“, tlačítko zůstane zakázané |
+| Turnstile se nenačte (blokátor, výpadek) | hláška + fallback „napište mi přímo na e-mail“, tlačítko zůstane aktivní a odeslání hlášku zopakuje |
 
 ### Konfigurace
 - `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` – tajné, v proměnných prostředí Vercelu.
@@ -303,12 +309,12 @@ E2E testy (Playwright) zatím ne – ruční průchod preview URL před mergem.
 
 ### Nástroje
 - TypeScript strict, `astro check`, ESLint, Prettier (`prettier-plugin-astro`).
-- Git + GitHub repozitář (projekt zatím není git repozitář).
+- Git + GitHub repozitář.
 
 ### Nasazení
 - Vercel, propojení s GitHub přes **Git integraci Vercelu**:
   push do `main` → produkce, větve/PR → preview URL.
-- GitHub Actions na každém PR: `astro check`, lint, testy, build.
+- GitHub Actions na každém PR: `astro check`, lint, `format:check`, testy, build, `verify:dist`.
 
 ---
 

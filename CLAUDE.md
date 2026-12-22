@@ -13,6 +13,9 @@ the only server part is the contact form action running as a Vercel Function.
 
 - `src/pages/` – thin page wrappers per locale (`en/` for English), they only render a page component
 - `src/components/` – `.astro` components; `pages/` holds the shared page components
+- `src/layouts/` – `BaseLayout.astro`: `<head>`, header, footer and the scroll reveal script
+- `src/actions/` – the contact form action, the only code that runs on the server per request
+- `src/middleware.ts` – Czech typography (no-break spaces after one-letter words), runs at build time
 - `src/i18n/` – dictionaries (`cs.ts` is the source, `en.ts` must match its shape) and the translated route map
 - `src/lib/` – plain TypeScript helpers with Vitest tests next to them
 - `src/content/`, `src/content.config.ts` – content collections (services, case studies)
@@ -41,9 +44,9 @@ Run them before declaring a task done.
 
 ## Working mode
 
-Mentor mode: Michal implements the tasks. Claude explains, reviews and, when asked how to proceed,
-puts skeletons into the files – signatures and test cases with `TODO`s, not the implementation.
-Write the implementation only when Michal explicitly asks for it.
+Claude implements the tasks directly, Michal reviews. Mentor mode applies only when Michal explicitly
+turns it on with `/mentor`: Claude then explains, reviews and puts skeletons into the files –
+signatures and test cases with `TODO`s, not the implementation.
 
 ## Git
 

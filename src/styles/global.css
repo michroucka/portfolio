@@ -326,7 +326,7 @@ body {
 	}
 }
 
-/* Muted (Ash / Ash Deep) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
+/* Muted (Ash / Slate) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
 @utility button-secondary {
 	@apply button border-muted bg-transparent text-foreground;
 
@@ -335,7 +335,7 @@ body {
 	}
 }
 
-/* Input (Ash / Ash Deep) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
+/* Input (Ash / Slate) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
 @utility contact-form-field {
 	@apply w-full border border-input bg-background p-4 text-base font-normal text-foreground;
 
