@@ -151,9 +151,9 @@ export const cs = {
 			intro: "Web dnes s pomocí AI vygeneruje za pár minut kdokoli. Rozdíl poznáte ve chvíli, kdy má něco opravdu umět, něco se pokazí nebo je potřeba ho změnit.",
 			reasons: [
 				{
-					title: "AI používám, ale rozhoduji já",
+					title: "AI používám s rozumem",
 					description:
-						"AI mi zrychluje práci, jako dnes skoro každému vývojáři. Nejdřív ale sám rozhodnu, co a jak se má postavit. Co mi AI připraví, to projdu, otestuji a upravím. Nepředám vám nic, čemu sám nerozumím.",
+						"S AI pracuji, jako dnes skoro každý vývojář. Neřeknu jí ale „udělej mi web“ a nevezmu první výsledek. Řešení s ní stavím krok za krokem, promýšlím ho, zkouším různé cesty a průběžně všechno kontroluji. Výsledku rozumím a ručím za něj.",
 				},
 				{
 					title: "Mám to vystudované",

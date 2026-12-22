@@ -152,9 +152,9 @@ export const en: Dictionary = {
 			intro: "With AI, anyone can generate a website in a few minutes today. You notice the difference when it really has to do something, when something breaks or when it needs to change.",
 			reasons: [
 				{
-					title: "I use AI, but I make the decisions",
+					title: "I use AI sensibly",
 					description:
-						"AI speeds up my work, as it does for almost every developer today. But first I decide myself what to build and how. Whatever AI prepares, I go through, test and rework. I don’t hand over anything I don’t understand myself.",
+						"I work with AI, like almost every developer today. But I don’t tell it “make me a website” and take the first result. I build the solution with it step by step, think it through, try different approaches and check everything along the way. I understand the result and I stand behind it.",
 				},
 				{
 					title: "I studied this",
