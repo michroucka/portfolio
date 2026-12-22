@@ -191,7 +191,8 @@ const messagesJson = toInlineJson(
 				></p>
 			</div>
 
-			<div class="absolute left-[-9999px]" aria-hidden="true">
+			{/* select-none keeps the label out of the text when a visitor copies the whole page. */}
+			<div class="absolute left-[-9999px] select-none" aria-hidden="true">
 				<label for="contact-note">
 					{dictionary.contact.form.honeypot}
 				</label>
