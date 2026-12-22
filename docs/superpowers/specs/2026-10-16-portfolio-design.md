@@ -60,6 +60,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   ├─ Vybrané projekty     – 2–3 karty → case studies
   ├─ O mně                – fotka, studium, okolí Plzně, na čem si zakládám
   ├─ Jak spolupráce probíhá – 6 kroků (konzultace → návrh → podklady → vývoj → spuštění → podpora)
+  ├─ Časté otázky         – 7 rozklikávacích otázek, není v navigaci
   └─ Kontakt              – formulář + e-mail/telefon
 
 /projekty/[slug]          Case study
@@ -67,7 +68,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 404
 ```
 
-Mimo rozsah (YAGNI): blog, FAQ, samostatné stránky služeb, stránka pro vývojáře.
+Mimo rozsah (YAGNI): blog, samostatné stránky služeb, stránka pro vývojáře.
 
 ---
 

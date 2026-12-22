@@ -203,6 +203,39 @@ export const en: Dictionary = {
 		],
 		photoAlt: "Portrait of Michal Roučka",
 	},
+	faq: {
+		title: "Common questions",
+		items: [
+			{
+				question: "How much will it cost?",
+				answer: "A business website starts at {presentation-website}, a website with bookings at {website-with-system} and an application at {custom-application}. It depends on the scope. You get the exact price in the proposal, before I start.",
+			},
+			{
+				question: "How long does it take?",
+				answer: "A business website usually takes 2 to 4 weeks, a website with bookings 1 to 2 months and an application 2 months or more. That counts from the moment I have the texts and photos. You’ll find the exact deadline in the proposal.",
+			},
+			{
+				question: "What will I pay after launch?",
+				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, more for applications. You pay the providers directly for both. Regular maintenance is optional and we agree on it separately.",
+			},
+			{
+				question: "When do I pay?",
+				answer: "A third of the price up front, the rest before launch. For larger projects, the payment can be split into more parts.",
+			},
+			{
+				question: "Can I change the content myself?",
+				answer: "Yes, if we agree on it in advance. I’ll set up a simple way to edit it and show you how it works. Or send me the changes and I’ll make them for you.",
+			},
+			{
+				question: "I already have a website. Can you redo it?",
+				answer: "Usually, yes. It often pays off to build it again and keep the texts, photos and domain. Send me a link and I’ll tell you what makes sense.",
+			},
+			{
+				question: "What if something doesn’t work or I don’t like it?",
+				answer: "I fix functional errors for free for 6 months after handover. In the first month you also get up to 5 hours of changes included in the price, as long as they stay within the agreed scope.",
+			},
+		],
+	},
 	contact: {
 		title: "Contact",
 		intro: "Write to me using the form, send an email or just give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",

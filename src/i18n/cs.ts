@@ -202,6 +202,40 @@ export const cs = {
 		],
 		photoAlt: "Portrét Michala Roučky",
 	},
+	faq: {
+		title: "Časté otázky",
+		items: [
+			{
+				question: "Kolik to bude stát?",
+				answer: "Prezentační web začíná na {presentation-website}, web s rezervacemi na {website-with-system} a aplikace na {custom-application}. Záleží na rozsahu. Přesnou cenu dostanete v nabídce, ještě než začnu.",
+			},
+			{
+				question: "Jak dlouho to trvá?",
+				answer: "Prezentační web obvykle 2 až 4 týdny, web s rezervacemi 1 až 2 měsíce a aplikace od 2 měsíců. Počítá se to od chvíle, kdy mám texty a fotky. Přesný termín najdete v nabídce.",
+			},
+			{
+				question: "Kolik budu platit po spuštění?",
+				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací víc. Obojí platíte přímo poskytovateli. Pravidelná údržba je dobrovolná a domluvíme se na ní zvlášť.",
+			},
+			{
+				question: "Kdy se platí?",
+				answer: "Třetinu ceny předem, zbytek před spuštěním. U větších projektů lze platbu rozdělit na víc částí.",
+			},
+			{
+				question: "Můžu si obsah měnit sám?",
+				answer: "Ano, když se na tom předem domluvíme. Připravím vám jednoduchou správu a ukážu, jak funguje. Nebo mi změny pošlete a udělám je za vás.",
+			},
+			{
+				question: "Už web mám. Dá se předělat?",
+				answer: "Většinou ano. Často se vyplatí postavit ho znovu a převzít texty, fotky i doménu. Pošlete mi odkaz a řeknu vám, co dává smysl.",
+			},
+			{
+				question:
+					"Co když něco nebude fungovat nebo se mi nebude líbit?",
+				answer: "Funkční chyby opravuji 6 měsíců od předání zdarma. První měsíc máte navíc až 5 hodin úprav v ceně, pokud nejdou nad domluvený rozsah.",
+			},
+		],
+	},
 	contact: {
 		title: "Kontakt",
 		intro: "Napište mi přes formulář, pošlete e-mail nebo rovnou zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
