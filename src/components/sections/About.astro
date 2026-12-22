@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
 import { getDictionary, type Locale } from "../../i18n";
 import portrait from "../../assets/about/portrait.jpg";
 import { getSectionHref } from "../../lib/sections";
@@ -11,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const dictionary = getDictionary(locale);
+const careTracker = await getEntry("projects", `${locale}/caretracker`);
 ---
 
 <Section id="about" title={dictionary.about.title}>
@@ -50,7 +52,24 @@ const dictionary = getDictionary(locale);
 						<dt class="text-xl font-extrabold font-stretch-expanded">
 							{reason.title}
 						</dt>
-						<dd class="mt-3 max-w-[60ch]">{reason.description}</dd>
+						<dd class="mt-3 max-w-[60ch]">
+							{reason.description}
+							{reason.demo && (
+								<>
+									{" "}
+									{reason.demo.before}
+									<a
+										href={careTracker?.data.demoUrl}
+										target="_blank"
+										rel="noopener"
+										class="-my-3 inline-block py-3 font-semibold text-accent link-underline"
+									>
+										{reason.demo.link}
+									</a>
+									{reason.demo.after}
+								</>
+							)}
+						</dd>
 					</div>
 				))}
 			</dl>

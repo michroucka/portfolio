@@ -159,17 +159,22 @@ export const en: Dictionary = {
 				{
 					title: "A degree in the field",
 					description:
-						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. That’s why I don’t make things that just “seem to work at first glance” – I build them to be reliable and painless to extend in the future.",
+						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m now continuing with a master’s. That’s why I don’t make things that just “seem to work at first glance” – I build them to be reliable and painless to extend in the future.",
 				},
 				{
-					title: "I can build larger systems too",
+					title: "Websites and larger systems",
 					description:
-						"I don’t stop at a few pages with contact details. I also build bookings, QR code payments, sign-in with different permissions or monthly billing. You can try most of it in the live demo of my own app, CareTracker.",
+						"I can handle a simple website as well as an app your daily operations depend on: bookings, QR code payments, different permissions for employees or monthly billing.",
+					demo: {
+						before: "You can try most of it in the ",
+						link: "live demo",
+						after: " of my own app, CareTracker.",
+					},
 				},
 				{
-					title: "Everything from one person",
+					title: "You deal directly with me",
 					description:
-						"I design, code and launch the website or app myself. You don’t have to find a designer and a programmer separately, and nothing gets lost in handovers between people.",
+						"I design, code and launch the website or app myself. You talk straight to the person working on it, and nothing gets lost on the way through a salesperson or a project manager. And if you need something after launch, you know who to call.",
 				},
 			],
 		},

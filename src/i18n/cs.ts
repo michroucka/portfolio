@@ -158,17 +158,22 @@ export const cs = {
 				{
 					title: "Vzdělání v oboru",
 					description:
-						"Vystudoval jsem softwarové inženýrství na Západočeské univerzitě a pokračuji v magisterském studiu. Díky tomu nedělám věci jen „aby na první pohled fungovaly“ – stavím je tak, aby byly spolehlivé a daly se do budoucna bezbolestně rozšiřovat.",
+						"Vystudoval jsem softwarové inženýrství na Západočeské univerzitě a nyní pokračuji v magisterském studiu. Díky tomu nedělám věci jen „aby na první pohled fungovaly“ – stavím je tak, aby byly spolehlivé a daly se do budoucna bezbolestně rozšiřovat.",
 				},
 				{
-					title: "Umím i větší systémy",
+					title: "Weby i větší systémy",
 					description:
-						"Nekončím u pár stránek s kontaktem. Postavím i rezervace, platby přes QR kód, přihlášení s různými právy nebo měsíční vyúčtování. Většinu z toho si můžete vyzkoušet v živém demu mojí aplikace CareTracker.",
+						"Zvládnu jednoduchý web i aplikaci, na které stojí každodenní provoz: rezervace, platby přes QR kód, různá oprávnění pro zaměstnance nebo měsíční vyúčtování.",
+					demo: {
+						before: "Většinu z toho si můžete vyzkoušet v ",
+						link: "živém demu",
+						after: " mojí aplikace CareTracker.",
+					},
 				},
 				{
-					title: "Všechno od jednoho člověka",
+					title: "Jednáte přímo se mnou",
 					description:
-						"Web i aplikaci navrhnu, naprogramuji a spustím sám. Nemusíte shánět zvlášť grafika a programátora a nic se neztratí při předávání mezi lidmi.",
+						"Web i aplikaci navrhnu, naprogramuji a spustím sám. Mluvíte tak rovnou s tím, kdo na nich pracuje, a nic se neztratí cestou přes obchodníka nebo projektového manažera. A když budete něco potřebovat i po spuštění, víte, komu zavolat.",
 				},
 			],
 		},
