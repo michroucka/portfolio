@@ -4,31 +4,29 @@ import type { Section } from "../lib/sections";
 interface Props {
 	id: Section;
 	title: string;
+	/** From lg the intro stands in its own column beside the content. */
 	intro?: string;
-	/** From lg the title and intro stand in their own column beside the content. */
-	titleBeside?: boolean;
 }
 
-const { id, title, intro, titleBeside = false } = Astro.props;
+const { id, title, intro } = Astro.props;
 // aria-labelledby turns the section into a named region landmark for screen readers.
 const titleId = `${id}-title`;
 ---
 
-<section
-	id={id}
-	aria-labelledby={titleId}
-	class:list={[
-		"py-16 md:py-24",
-		titleBeside && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
-	]}
->
-	<div>
-		<h2 id={titleId} class="text-2xl sm:text-3xl md:text-4xl">
-			{title}
-		</h2>
-		{intro && <p class="mt-6 max-w-[60ch] text-lg">{intro}</p>}
-	</div>
-	<div class:list={["mt-10", titleBeside && "lg:mt-0"]}>
-		<slot />
+<section id={id} aria-labelledby={titleId} class="py-16 md:py-24">
+	<h2 id={titleId} class="text-2xl sm:text-3xl md:text-4xl">
+		{title}
+	</h2>
+	<div
+		class={
+			intro
+				? "mt-6 lg:mt-10 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12"
+				: "mt-10"
+		}
+	>
+		{intro && <p class="max-w-[60ch] text-lg">{intro}</p>}
+		<div class:list={[intro && "mt-10 lg:mt-0"]}>
+			<slot />
+		</div>
 	</div>
 </section>
