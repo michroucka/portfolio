@@ -163,9 +163,9 @@ export const cs = {
 				{
 					title: "Weby i větší systémy",
 					description:
-						"Zvládnu jednoduchý web i aplikaci, na které stojí každodenní provoz: rezervace s automatickými připomínkami, online platby přes platební bránu, různá oprávnění pro zaměstnance nebo měsíční výkazy, které vzniknou samy.",
+						"Postavím jednoduchou prezentaci i aplikaci pro každodenní provoz: online rezervace s připomínkami, online platby, různá oprávnění pro zaměstnance nebo automatické měsíční výkazy.",
 					demo: {
-						before: "Oprávnění i výkazy si můžete vyzkoušet v ",
+						before: "Práci s oprávněními i výkazy si můžete rovnou vyzkoušet v ",
 						link: "živém demu",
 						after: " mojí aplikace CareTracker.",
 					},
