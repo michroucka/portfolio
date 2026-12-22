@@ -12,7 +12,7 @@
     --ink: #0E0F11; --graphite: #1B1D21; --paper: #F5F3EE;
     --ash: #A09F99; --ash-deep: #64635E;
     --signal: #FF6A3D; --signal-deep: #C2410C; --signal-light: #FF7F57; --signal-dark: #9A3412;
-    --chalk: #FCFBF8; --line: #2A2D32; --line-light: #DDD9D0;
+    --mist: #F3F4F4; --white: #FFFFFF; --slate: #5C5F63; --line: #2A2D32; --line-light: #D9DBDC;
   }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--ink); color: var(--paper); font-family: "Archivo", system-ui, sans-serif; font-stretch: 100%; }
@@ -66,7 +66,7 @@
 <div class="wrap">
 
   <h1>Michal Roučka<span class="dot" aria-hidden="true"></span></h1>
-  <p class="lead">Pro firmy a živnostníky z Plzně a okolí je Michal Roučka vývojář, který jim postaví web i aplikaci na míru –
+  <p class="lead">Pro firmy a živnostníky z Plzeňska a celé ČR je Michal Roučka vývojář, který jim postaví web i aplikaci na míru –
     srozumitelně, osobně a se spolehlivostí, jakou čekají od profesionála.</p>
 
   <h2>Logo</h2>
@@ -89,25 +89,27 @@
   <div class="grid g4">
     <div class="sw" style="background:var(--ink); border:1px solid var(--line)"><b>Ink</b>#0E0F11<br>Pozadí tmavého tématu, text světlého (17,3 : 1 na Paper)</div>
     <div class="sw" style="background:var(--graphite)"><b>Graphite</b>#1B1D21<br>Plochy, karty a sekce na tmavém pozadí</div>
-    <div class="sw" style="background:var(--paper); color:var(--ink)"><b>Paper</b>#F5F3EE<br>Pozadí světlého tématu, text tmavého (15,2 : 1 na Graphite)</div>
+    <div class="sw" style="background:var(--paper); color:var(--ink)"><b>Paper</b>#F5F3EE<br>Světlá v logu a tisku, text tmavého tématu (15,2 : 1 na Graphite)</div>
     <div class="sw" style="background:var(--signal); color:var(--ink)"><b>Signal</b>#FF6A3D<br>Akcent: tečka v logu, CTA, odkazy na tmavém (6,7 : 1 na Ink)</div>
   </div>
   <div class="grid g4" style="margin-top:16px">
     <div class="sw" style="background:var(--ash); color:var(--ink); min-height:120px"><b>Ash</b>#A09F99<br>Vedlejší text na tmavém (7,2 : 1 na Ink)</div>
-    <div class="sw" style="background:var(--ash-deep); min-height:120px"><b>Ash Deep</b>#64635E<br>Vedlejší text na světlém (5,4 : 1 na Paper)</div>
-    <div class="sw" style="background:var(--signal-deep); min-height:120px"><b>Signal Deep</b>#C2410C<br>Akcent ve světlém tématu (4,7 : 1 na Paper)</div>
-    <div class="sw" style="background:transparent; border:1px dashed var(--line); color:var(--ash); min-height:120px">Ash Deep a Signal Deep jsou
+    <div class="sw" style="background:var(--ash-deep); min-height:120px"><b>Ash Deep</b>#64635E<br>Vedlejší text na Paper v tisku (5,4 : 1)</div>
+    <div class="sw" style="background:var(--signal-deep); min-height:120px"><b>Signal Deep</b>#C2410C<br>Akcent na světlém (4,7 : 1 na Paper i Mist)</div>
+    <div class="sw" style="background:transparent; border:1px dashed var(--line); color:var(--ash); min-height:120px">Slate (web), Ash Deep (tisk) a Signal Deep jsou
       světlé protějšky Ash a Signal – stejná role, jen upravený tón kvůli kontrastu.</div>
   </div>
   <div class="grid g4" style="margin-top:16px">
-    <div class="sw" style="background:var(--chalk); color:var(--ink); border:1px solid var(--line-light); min-height:120px"><b>Chalk</b>#FCFBF8<br>Plochy a karty ve světlém tématu (Signal Deep 5,0 : 1, Ash Deep 5,8 : 1)</div>
-    <div class="sw" style="background:var(--ink); border:1px solid var(--line); min-height:120px"><b>Line</b>#2A2D32<br>Oddělovače a okraje karet v tmavém tématu</div>
-    <div class="sw" style="background:var(--paper); color:var(--ink); border:1px solid var(--line-light); min-height:120px"><b>Line Light</b>#DDD9D0<br>Oddělovače a okraje karet ve světlém tématu</div>
-    <div class="sw" style="background:transparent; border:1px dashed var(--line); color:var(--ash); min-height:120px">Okraje formulářových polí potřebují 3 : 1 – použij Ash (tmavé) / Ash Deep (světlé), ne Line.</div>
+    <div class="sw" style="background:var(--mist); color:var(--ink); min-height:120px"><b>Mist</b>#F3F4F4<br>Pozadí světlého tématu webu (Ink 17,4 : 1, Signal Deep 4,7 : 1)</div>
+    <div class="sw" style="background:var(--slate); color:var(--white); min-height:120px"><b>Slate</b>#5C5F63<br>Vedlejší text ve světlém tématu webu (5,8 : 1 na Mist)</div>
+    <div class="sw" style="background:var(--white); color:var(--ink); border:1px solid var(--line-light); min-height:120px"><b>White</b>#FFFFFF<br>Plochy a karty ve světlém tématu, text CTA (Signal Deep 5,2 : 1, Slate 6,4 : 1)</div>
+    <div class="sw" style="background:var(--ink); border:1px solid var(--line); min-height:120px"><b>Line</b>#2A2D32<br>Oddělovače a okraje v tmavém tématu</div>
+    <div class="sw" style="background:var(--mist); color:var(--ink); border:1px solid var(--line-light); min-height:120px"><b>Line Light</b>#D9DBDC<br>Oddělovače a okraje ve světlém tématu</div>
+    <div class="sw" style="background:transparent; border:1px dashed var(--line); color:var(--ash); min-height:120px">Okraje formulářových polí potřebují 3 : 1 – použij Ash (tmavé) / Slate (světlé), ne Line.</div>
   </div>
   <div class="grid g4" style="margin-top:16px">
     <div class="sw" style="background:var(--signal-light); color:var(--ink); min-height:120px"><b>Signal Light</b>#FF7F57<br>Hover CTA na tmavém (Ink na ní 7,7 : 1)</div>
-    <div class="sw" style="background:var(--signal-dark); min-height:120px"><b>Signal Dark</b>#9A3412<br>Hover CTA na světlém (Paper na ní 6,6 : 1)</div>
+    <div class="sw" style="background:var(--signal-dark); min-height:120px"><b>Signal Dark</b>#9A3412<br>Hover CTA na světlém (White na ní 7,3 : 1)</div>
     <div class="sw" style="background:transparent; border:1px dashed var(--line); color:var(--ash); min-height:120px">Hover jen posune odstín akcentu:
       na tmavém zesvětlí, na světlém ztmaví. Text tlačítka zůstává.</div>
   </div>

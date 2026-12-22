@@ -2,7 +2,7 @@
 
 Vizuální přehled: [`brand-board.html`](brand-board.html)
 
-**Poziční věta:** Pro firmy a živnostníky z Plzně a okolí je Michal Roučka vývojář, který jim postaví web i aplikaci
+**Poziční věta:** Pro firmy a živnostníky z Plzeňska a celé ČR je Michal Roučka vývojář, který jim postaví web i aplikaci
 na míru – srozumitelně, osobně a se spolehlivostí, jakou čekají od profesionála.
 
 **Přívlastky:** spolehlivý · moderní · přátelský · profesionální, ale osobní

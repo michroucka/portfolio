@@ -1,6 +1,6 @@
 # Portfolio web – implementační plán
 
-> **Režim provedení:** implementuje Michal sám (mentor režim). Claude radí, vysvětluje a dělá review po každém úkolu.
+> **Režim provedení:** od 24. 10. 2026 implementuje Claude, Michal dělá review. Mentor režim (kostry a rady místo implementace) jen na vyžádání (`/mentor`).
 > Plán záměrně neobsahuje kód: u každého kroku je *co* a *kde*, u testů *co ověřují*. Signatury v TS nebo kostry
 > testů doplní Claude na vyžádání. Kroky používají checkboxy (`- [ ]`) pro sledování postupu.
 
@@ -22,10 +22,11 @@ Zod (`astro/zod`), Resend, Cloudflare Turnstile, Vitest, ESLint, Prettier + `pre
 - `defaultLocale: "cs"`, `locales: ["cs", "en"]`, `prefixDefaultLocale: false`; žádný automatický redirect podle jazyka.
 - Přeložené cesty: `/` ↔ `/en/`, `/projekty/[slug]` ↔ `/en/projects/[slug]`, `/ochrana-osobnich-udaju` ↔ `/en/privacy`.
 - Odkazy nikdy ručně skládanými stringy – vždy přes mapu cest / `getRelativeLocaleUrl`.
-- Komponenty `.astro`, žádný React ani UI knihovna. Klientský JS jen: kontaktní formulář (odeslání + Turnstile), mobilní menu, přepínač tématu, animace loga, časová osa spolupráce a odhalování obsahu při scrollu.
+- Komponenty `.astro`, žádný React ani UI knihovna. Klientský JS jen: kontaktní formulář (odeslání + Turnstile), mobilní menu, přepínač tématu, galerie (lightbox), časová osa spolupráce a odhalování obsahu při scrollu.
 - Barvy jen z palety: Ink `#0E0F11`, Graphite `#1B1D21`, Paper `#F5F3EE`, Ash `#A09F99`, Ash Deep `#64635E`,
-  Signal `#FF6A3D`, Signal Deep `#C2410C`, Signal Light `#FF7F57` / Signal Dark `#9A3412` (hover CTA), Chalk `#FCFBF8` (plocha ve světlém), Line `#2A2D32` / Line Light `#DDD9D0`
-  (okraje). Signal na Paper se nepoužívá. Okraje formulářových polí Ash / Ash Deep (≥ 3 : 1).
+  Signal `#FF6A3D`, Signal Deep `#C2410C`, Signal Light `#FF7F57` / Signal Dark `#9A3412` (hover CTA), Mist `#F3F4F4` (pozadí světlého), White `#FFFFFF` (plocha ve světlém),
+  Slate `#5C5F63` (vedlejší text ve světlém), Line `#2A2D32` / Line Light `#D9DBDC` (okraje). Paper a Ash Deep patří
+  ve světlém jen do loga a tisku. Signal na světlém se nepoužívá. Okraje formulářových polí Ash / Slate (≥ 3 : 1).
 - Písmo: Archivo (variabilní, osy `wdth`, `wght`), self-hosted, `font-display: swap`; nadpisy `wdth` 125, text `wdth` 100.
 - Téma: výchozí tmavé, světlé podle `prefers-color-scheme`, ruční přepínač v patičce.
 - Logo: tmavé téma → `brand/logo/*-negative.svg`, světlé → `*-positive.svg`.
@@ -146,7 +147,7 @@ přepínač tématu.
 - *Nad rámec plánu:*
   - `src/lib/site.ts` – údaje o webu (e-mail, telefon, IČO, rok) a `pageContainer` (sdílený sloupec obsahu: `max-w-7xl` + vodorovný okraj; v úkolu 6 nahradil `pagePaddingX`).
   - Navigace v hlavičce se ukazuje od `lg` (1024 px), pod tím je hamburger: na `md` se nevešla (EN „About me“ se zalamoval, přepínač jazyka vyjel z obrazovky). Na `lg` má `text-base`, od `xl` `text-lg`.
-  - Hlavička je `sticky` (větev `feat/sticky-header`): přes celou šířku, progresivní blur (4 vrstvy `backdrop-filter` s ubývajícím rozmazáním a maskou + postupně slábnoucí tónování, 4 rem pod hlavičku) – žádný okraj. Výška řádku hlavičky je token `--header-height` (4,75 rem): je to `min-height` hlavičky a používá ho `scroll-padding-top` na `html`, aby kotvy nezajely pod lištu. Auto-hide (schování při scrollu dolů) zatím ne: potřeboval by klientský JS.
+  - Hlavička je `sticky` (větev `feat/sticky-header`): přes celou šířku, progresivní blur (4 vrstvy `backdrop-filter` s ubývajícím rozmazáním a maskou + postupně slábnoucí tónování, 4 rem pod hlavičku) – žádný okraj. Výška řádku hlavičky je token `--header-height` (4,75 rem): je to `min-height` hlavičky a používá ho `scroll-padding-top` na `html`, aby kotvy nezajely pod lištu. Auto-hide (schování při scrollu dolů) zatím ne: potřeboval by klientský JS. Blur jsem později odstranil, hlavička má plné pozadí (větev `feat/deslop-homepage`).
   - Typografická škála z manuálu (`--text-*` v `@theme`, výchozí velikosti Tailwindu vypnuté) – využije Úkol 6.
   - Utilita `link-underline` (podtržení přijede zleva, odjede doprava) pro navigaci, patičku a přepínač jazyka.
   - Logo v hlavičce je bez animace: hover efekt (tečka → blikající kurzor) byl odebrán (větev `feat/home-header-tweaks`), animace tečky zůstává jen pro hero (Úkol 9).
@@ -224,7 +225,7 @@ přepínač tématu.
   - Výplň čáry časové osy řídí CSS scroll-driven animace (`view-timeline` s insetem 50 % = střed obrazovky), takže na mobilu nezaostává za prstem; skript už jen obarvuje dosažené kroky. Prohlížeče bez `animation-timeline` (Firefox, Safari < 26) plní čáru skriptem jako dřív. Animace je zapsaná v longhands: minifikátor v buildu jinak spojí `animation` + `animation-timeline` do zkratky, kterou Chrome i Safari zahodí; hlídá to `scripts/verify-scroll-timelines.mjs` v `npm run verify:dist` (větev `feat/scroll-reveal`).
   - Číslování a karty jsem nakonec zrušil. Zůstala vybarvující se osa s ikonami vlevo od textu. Od `lg` je vlevo nadpis a pod ním krátký úvod (`intro` v `Section.astro`), vpravo osa, která začíná ve výšce úvodu.
   - Odhalování při scrollu: prvky s `data-reveal` (nadpisy sekcí, karty, bloky About, kroky časové osy, časté otázky, kontakt) při prvním vjetí do obrazovky jednou najedou – průhlednost + posun o 1 rem, 500 ms ease-out; co vjede najednou, naskakuje po 80 ms (nejvýš 4 kroky). Spouští je `IntersectionObserver` v `BaseLayout.astro`. Skryté jsou jen s atributem `data-reveal-ready`, který skript nastaví na `<html>`, takže když se JS nenačte, obsah je vidět; co je při načtení už na obrazovce, se neanimuje (bliklo by to). Skrývá se jen na `screen` (tisk ukáže vše), fokus z klávesnice prvek odhalí taky a s `prefers-reduced-motion` je bez animace. Na časové ose najíždí jen text, ikona zůstává na místě. Hero zůstává bez efektu (větev `feat/scroll-reveal`).
-  - Pozadí hero (větev `feat/hero-grid`): mřížka čtyřcípých hvězd s rovnými hranami (buňka 4 rem, jedna hvězda na levém okraji obsahu). SVG je jen maska, barva je token Line (`#2A2D32` / `#DDD9D0`), takže se přepíná s tématem. Mizí ke všem okrajům a pod textem, na mobilu je slabší. Prohnutá hvězda ✦ zamítnuta – čte se jako ikona AI. Pravá strana hero zůstává pro velkou značku z úkolu 9.
+  - Pozadí hero (větev `feat/hero-grid`): mřížka čtyřcípých hvězd s rovnými hranami (buňka 4 rem, jedna hvězda na levém okraji obsahu). SVG je jen maska, barva je token Line (`#2A2D32` / `#DDD9D0`), takže se přepíná s tématem. Mizí ke všem okrajům a pod textem, na mobilu je slabší. Prohnutá hvězda ✦ zamítnuta – čte se jako ikona AI. Pravá strana hero zůstává pro velkou značku z úkolu 9. Mřížku jsem později odstranil (větev `feat/deslop-homepage`).
 - *Otevřené:* odkaz z karty projektu vede na stránku case study, která vznikne až v úkolu 7.
 
 ### Úkol 7: Stránky case studies a MDX komponenty
@@ -346,7 +347,7 @@ funkci sestavení a odeslání e-mailu; action `contact`; mapování chyb na kl�
 
 - *Rozhodnutí:*
   - Samostatná `HeroMark.astro` se symbolem `mr.` vpravo od textu, jen od `md`. Na telefonu je skrytá, aby CTA zůstalo nahoře, takže tam animace není.
-  - `HeroMark.astro` jsem později odstranil, logo se v hero opakovalo. Vpravo (na telefonu pod CTA) jsou CareTracker na notebooku a úvodní stránka Nohou v cajku na telefonu (`components/devices/`) a animace běží na tečce nadpisu (`BrandDot animated`).
+  - `HeroMark.astro` jsem později odstranil, logo se v hero opakovalo. Vpravo (na telefonu pod CTA) jsou CareTracker na notebooku a úvodní stránka Nohou v cajku na telefonu (`components/devices/`) a animace běží na tečce nadpisu (`BrandDot animated`): čistě v CSS, jednou po načtení se zpožděním 600 ms, bez hoveru a bez skriptu. **Následující body o `HeroMark` (jedno SVG, `data-dot-cursor`, hover, viewBox) jsou jen historie**, `dotToRect` ani `fitViewBoxToCenteredMark` už v kódu nejsou.
   - Jedno SVG pro obě témata: barvy přepisuje CSS (písmena `--color-foreground`, tečka `--color-accent`), nevykreslují se dvě kopie jako v `Logo.astro`. Značka je `aria-hidden`: obsah nese `<h1>`, logo s popiskem je v hlavičce.
   - Animaci spouští skript atributem `data-dot-cursor` (po načtení se zpožděním 600 ms, jen když je značka vidět a není zapnutý reduced motion), CSS ji pustí jen s tímto atributem uvnitř `@media (prefers-reduced-motion: no-preference)`. Bez JS i bez animace drží tečku atributy `<rect>`, takže klidový stav je vždy „mr.“.
   - Po načtení proběhne jednou, pak znovu při najetí myší (volitelný hover z manuálu značky). Interval zamítnutý: manuál chce jedno přehrání a opakované blikání delší než 5 s by podle WCAG 2.2.2 potřebovalo ovládání pauzy.
