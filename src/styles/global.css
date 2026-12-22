@@ -261,6 +261,12 @@ body {
 		@apply lg:mt-16;
 	}
 
+	/* A heading taller than its only paragraph would push the next heading below its own text.
+	   The space between sections is big enough to absorb the difference. */
+	& > h2:has(+ p + h2) {
+		@apply lg:-mb-8;
+	}
+
 	& > h3 {
 		@apply mt-10 max-w-prose text-xl;
 	}
