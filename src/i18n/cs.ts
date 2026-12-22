@@ -58,7 +58,7 @@ export const cs = {
 		launchOffer: {
 			title: "Zaváděcí nabídka",
 			discount: "\u221215\u00a0%",
-			text: "První tři klienti získají slevu 15\u00a0% ze sjednané ceny. Na oplátku mi stačí krátká reference a souhlas, že můžu váš projekt ukázat mezi svými pracemi.",
+			text: "První tři klienti získají slevu 15\u00a0% z celkové ceny výměnou za krátkou referenci a souhlas s ukázkou projektu v mém portfoliu.",
 		},
 		somethingElse: "Potřebujete něco jiného?",
 		somethingElseLink: "Napište mi",

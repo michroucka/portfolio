@@ -58,7 +58,7 @@ export const en: Dictionary = {
 		launchOffer: {
 			title: "Launch offer",
 			discount: "\u221215%",
-			text: "The first three clients get 15% off the agreed price. All I ask in return is a short testimonial and permission to show your project among my work.",
+			text: "The first three clients get 15% off the total price in exchange for a short testimonial and permission to show the project in my portfolio.",
 		},
 		priceNote: "I will give you an exact price after a free consultation.",
 		somethingElse: "Need something else?",
