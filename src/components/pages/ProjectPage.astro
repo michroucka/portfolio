@@ -55,14 +55,6 @@ const ogImage = await getImage({ src: cover, width: 1200, format: "jpg" });
 				{status === "in-development" &&
 					` · ${dictionary.projects.inDevelopment}`}
 			</p>
-			<ul
-				aria-label={dictionary.projectPage.tagsLabel}
-				class="mt-8 flex flex-wrap gap-2"
-			>
-				{tags.map((tag) => (
-					<li class="bg-surface px-3 py-1">{tag}</li>
-				))}
-			</ul>
 		</header>
 
 		{/* Cover sizes follow the layout: the full max-w-7xl column minus px-6 (≤ 1232 px). */}
@@ -144,6 +136,15 @@ const ogImage = await getImage({ src: cover, width: 1200, format: "jpg" });
 		<div class="case-study">
 			<Content components={{ Gallery, Quote }} />
 		</div>
+		{/* Every case study ends with its technology section, whose text column the tags line up with. */}
+		<ul
+			aria-label={dictionary.projectPage.tagsLabel}
+			class="mt-8 flex flex-wrap gap-2 lg:ms-[calc(100%/3)]"
+		>
+			{tags.map((tag) => (
+				<li class="bg-surface px-3 py-1">{tag}</li>
+			))}
+		</ul>
 
 		{testimonial && (
 			<div class="mt-16 max-w-prose">
