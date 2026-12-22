@@ -39,11 +39,36 @@ function fillPrices(answer: string): string {
 						class="mt-0.5 size-6 shrink-0 text-accent"
 					>
 						<path d="M5 12h14" />
-						<path d="M12 5v14" class="group-open:hidden" />
+						<path
+							d="M12 5v14"
+							class="origin-center transition-transform duration-300 group-open:scale-y-0 motion-reduce:transition-none"
+						/>
 					</svg>
 				</summary>
-				<p class="max-w-[60ch] pb-6 md:pb-8">{fillPrices(answer)}</p>
+				<div class="min-h-0 overflow-hidden">
+					<p class="max-w-[60ch] pb-6 md:pb-8">
+						{fillPrices(answer)}
+					</p>
+				</div>
 			</details>
 		))}
 	</div>
 </Section>
+
+<style>
+	/* Grid rows animate between 0fr and 1fr in every browser that knows ::details-content, while
+	   height: auto animates only in Chromium. Older browsers open the answer at once. */
+	@media (prefers-reduced-motion: no-preference) {
+		details::details-content {
+			display: grid;
+			grid-template-rows: 0fr;
+			transition:
+				grid-template-rows 300ms ease,
+				content-visibility 300ms allow-discrete;
+		}
+
+		details[open]::details-content {
+			grid-template-rows: 1fr;
+		}
+	}
+</style>
