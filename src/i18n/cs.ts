@@ -204,7 +204,7 @@ export const cs = {
 	},
 	contact: {
 		title: "Kontakt",
-		intro: "Napište mi přes formulář, nebo mi rovnou pošlete e-mail či zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
+		intro: "Napište mi přes formulář, pošlete e-mail nebo rovnou zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
 		launchOffer: {
 			text: "První tři klienti získají slevu 15\u00a0%.",
 			link: "Víc o nabídce",

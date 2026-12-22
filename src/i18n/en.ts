@@ -205,7 +205,7 @@ export const en: Dictionary = {
 	},
 	contact: {
 		title: "Contact",
-		intro: "Write to me using the form, or send me an email or give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
+		intro: "Write to me using the form, send an email or just give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
 		launchOffer: {
 			text: "The first three clients get 15% off.",
 			link: "About the offer",
