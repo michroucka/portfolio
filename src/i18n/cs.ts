@@ -140,8 +140,8 @@ export const cs = {
 		title: "O mně",
 		text: [
 			"Jmenuji se Michal Roučka, pocházím z Plzeňska a stavím weby a aplikace pro firmy a živnostníky. Nejvíc mě baví, když po mně zůstane něco, co lidem každý den ulehčuje práci.",
-			"Třeba pedikúra v Kralovicích zapisovala všechny termíny do papírového diáře. Postavil jsem jí web s online rezervacemi a navrhl celou vizuální identitu. Zákazníci se teď objednají sami, klidně i večer, a diář skončil v šuplíku.",
-			"Z podobného důvodu vznikl i CareTracker, moje vlastní aplikace pro pečovatelské služby. Pečovatelé v nich často píšou záznamy ručně a někdo je pak hodiny přepisuje do výkazů. V aplikaci péči zapíšou rovnou na mobilu a výkazy vzniknou samy. Začal jsem ji jako bakalářskou práci a vyvíjím ji dál.",
+			"Většinou to začíná papírovým diářem, tabulkou, ve které se už nikdo nevyzná, nebo telefonem, který zvoní uprostřed práce. Hledám, co z toho za vás může převzít web nebo aplikace, a stavím je tak, aby se s nimi dobře pracovalo i lidem, kteří na počítače moc nejsou.",
+			"Kromě programování fotím a věnuji se grafice. Záleží mi proto nejen na tom, jak web funguje, ale i na tom, jak vypadá a jestli sedí k vaší firmě.",
 			"U každé zakázky chci nejdřív pochopit, jak vaše firma funguje, a teprve potom navrhuji řešení. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
 		],
 		cta: "Chcete probrat svůj projekt?",
