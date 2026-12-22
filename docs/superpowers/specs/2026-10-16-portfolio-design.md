@@ -152,7 +152,8 @@ a vykreslí sdílenou komponentu stránky. Žádná duplikace obsahu ani markupu
 - `featured: boolean` (výchozí `false`), `order` – celé číslo
 - `testimonial?: { quote, author }`
 
-Tělo MDX má pevnou kostru: **problém → řešení → výsledek → (branding) → screenshoty → technologie**.
+Tělo MDX má kostru: **jak to bylo předtím → co se změnilo → jednotlivé části s krátkým textem a snímky → technologie**.
+CareTracker má zatím původní kostru problém → řešení → stav → screenshoty → technologie.
 Projekt ve vývoji (CareTracker) má místo výsledku sekci **stav** – žádné vymyšlené dopady, odkaz na demo.
 Screenshoty jsou rozdělené do sekcí podle části projektu (u Nohou v cajku Web, Rezervace, Administrace).
 Text je psaný jazykem klienta; technologie jsou sekundární vrstva.
