@@ -158,7 +158,7 @@ export const cs = {
 				{
 					title: "Vzdělání v oboru",
 					description:
-						"Na Západočeské univerzitě jsem dokončil bakaláře v oboru softwarové inženýrství a pokračuji v magisterském studiu. Vím proto, jak web nebo aplikaci navrhnout tak, aby byly rychlé, bezpečné a daly se časem rozšiřovat. Nemusíte je pak za rok nechat dělat znovu.",
+						"Vystudoval jsem softwarové inženýrství na Západočeské univerzitě a pokračuji v magisterském studiu. Díky tomu nedělám věci jen „aby na první pohled fungovaly“ – stavím je tak, aby byly spolehlivé a daly se do budoucna bezbolestně rozšiřovat.",
 				},
 				{
 					title: "Umím i větší systémy",

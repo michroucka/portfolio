@@ -159,7 +159,7 @@ export const en: Dictionary = {
 				{
 					title: "A degree in the field",
 					description:
-						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. So I know how to design a website or an app to be fast, secure and easy to extend over time. You won’t have to have it rebuilt a year later.",
+						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m continuing with a master’s. That’s why I don’t make things that just “seem to work at first glance” – I build them to be reliable and painless to extend in the future.",
 				},
 				{
 					title: "I can build larger systems too",
