@@ -45,7 +45,7 @@ export const en: Dictionary = {
 	hero: {
 		title: "Websites and apps for businesses and sole traders",
 		subtitle:
-			"Websites that bring in clients and apps that save time. All custom-built, no templates. Customers find you easily and book online, and your own app replaces paper and spreadsheets. Based in the Pilsen Region, working across Czechia.",
+			"They bring you clients and save you time. All custom-built, no templates. Customers find you easily and book online, and your own app replaces paper and spreadsheets. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
 		careTrackerAlt:
