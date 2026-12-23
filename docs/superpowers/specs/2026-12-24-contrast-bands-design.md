@@ -21,9 +21,9 @@ Homepage má jedno pozadí a sekce dělí mezery a nadpisy. Vyzkoušené a zamí
 
 ### 1. Header
 
-- Nahoře vypadá jako dnes. Po odscrollování o 24 px se změní v zaoblenou plovoucí lištu s odsazením od okrajů.
+- Nahoře je bez pozadí, v ose obsahu. Po odscrollování o 24 px se změní v zaoblenou plovoucí lištu s odsazením od okrajů.
 - Pozadí lišty je Surface aktuálního tématu, s krytím 82 %, rozmazáním a jemným stínem (bez linky), aby bylo menu čitelné i nad screenshoty.
-- Kontakt je na desktopu tlačítko (`button-primary` v menší velikosti).
+- Kontakt je na desktopu tlačítko (`button-primary` v menší velikosti). Menu má 16 px, od 1280 px 18 px.
 - U sekce, která je právě uprostřed obrazovky, je v menu tečka značky; odkaz má `aria-current="location"`.
   Mezi položkami se tečka plynule přesouvá. Na podstránkách a v hero není.
 - Přepínač jazyka na desktopu ukazuje jen druhý jazyk. Mobilní menu a patička nechávají oba.
@@ -36,6 +36,11 @@ Homepage má jedno pozadí a sekce dělí mezery a nadpisy. Vyzkoušené a zamí
 - Nadpisy `h2` sekcí vyjíždějí po slovech, rozestup 60 ms. Výřez kolem slova nesmí uříznout českou diakritiku
   a jednopísmenná slova zůstávají u následujícího slova („O mně“ je jeden celek).
 - Bez rozmazání. S `prefers-reduced-motion` a bez JavaScriptu je vše vidět hned.
+
+### 3. Drobnosti
+
+- Označený text má barvy CTA místo výchozí modré, na samotném CTA prohozené.
+- Hero má nad nadpisem víc místa: 64 px na mobilu, 96 px na tabletu, 128 px na desktopu.
 
 ## Co se nemění
 

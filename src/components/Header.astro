@@ -35,7 +35,6 @@ const menuIconSize = "1.75em";
 		<div class="hidden lg:flex items-center gap-5">
 			<nav
 				aria-label={dictionary.header.navigation}
-				data-section-nav
 				class="relative flex items-center gap-6 whitespace-nowrap text-base font-stretch-expanded font-semibold xl:gap-9 xl:text-nav"
 			>
 				<span
@@ -47,11 +46,11 @@ const menuIconSize = "1.75em";
 					<a
 						href={getSectionHref(section, locale)}
 						data-section-link={section}
-						class:list={[
+						class={
 							section === "contact"
 								? "button-primary min-h-10 px-5 py-1.5"
-								: "link-underline",
-						]}
+								: "link-underline"
+						}
 					>
 						{dictionary.nav[section]}
 					</a>
@@ -242,13 +241,23 @@ const menuIconSize = "1.75em";
 		}
 
 		.section-dot {
-			transition: opacity var(--default-transition-duration)
-				var(--default-transition-timing-function);
+			transition-property: opacity, translate;
+			transition-duration: var(--default-transition-duration);
+			transition-timing-function: var(
+				--default-transition-timing-function
+			);
+		}
+	}
+
+	/* Forced colours drop the shadow and paint the dot in the page colour. */
+	@media (forced-colors: active) {
+		.header-row::before {
+			border: 1px solid CanvasText;
+			background-color: Canvas;
 		}
 
-		/* Appearing for the first time it fades in at its place instead of sliding from the edge. */
-		.section-dot[data-visible] {
-			transition-property: opacity, translate;
+		.section-dot {
+			background-color: CanvasText;
 		}
 	}
 

@@ -1,11 +1,12 @@
-# Contrast Bands Implementation Plan
+# Floating Header and Scroll Reveal Implementation Plan
+
+> The files and the branch keep the name of the contrast bands, the first idea, which was dropped after review.
 
 > **For agentic workers:** use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Contrast bands, a floating header and a more visible scroll reveal on the homepage.
+**Goal:** A floating header and a more visible scroll reveal on the homepage.
 
-**Architecture:** The bands reuse the existing theme tokens: CSS assigns the opposite set inside `[data-band="contrast"]`.
-The header keeps its box and only fades in a pill behind its row. The reveal keeps the current observer in `BaseLayout.astro`.
+**Architecture:** The header keeps its box and only fades in a pill behind its row. The reveal keeps the current observer in `BaseLayout.astro`.
 
 **Tech Stack:** Astro, Tailwind CSS v4, Vitest. No new dependency.
 
@@ -13,15 +14,15 @@ The header keeps its box and only fades in a pill behind its row. The reveal kee
 
 ## Review Focus
 
-- No JavaScript: dark page, light bands, everything visible, header with a solid background.
+- No JavaScript: dark page, everything visible, header with a solid background.
 - Reduced motion: no movement, the navigation dot jumps.
-- Theme toggled while the page is open: the bands flip too.
-- Phone width: no horizontal scrollbar from the full-width bands.
+- Theme toggled while the page is open: the pill and its shadow follow.
+- Phone width: the logo and the menu button fit inside the pill.
 - Czech headings: diacritics are not cut and „O mně“ moves as one piece.
 
 These are visual, so they are checked in a real browser in task 5.
 
-### Task 1: Contrast bands
+### Task 1: Contrast bands (dropped)
 
 > Dropped after review: neither the bands in the opposite theme nor an alternating surface colour stayed. The homepage
 > keeps one background; tasks 2 and 3 are unaffected. The spec describes the final state.
@@ -39,7 +40,7 @@ These are visual, so they are checked in a real browser in task 5.
 
 **Files:** `src/components/Header.astro`
 
-- [x] `data-floating` on the header once `scrollY > 24`; the pill fades in behind the row, nothing else moves
+- [x] `data-floating` on the header once `scrollY > 24`; the pill fades in behind the row; between 22.5rem and 84rem the content moves 8 px inwards
 - [x] Contact in the desktop navigation is a small `button-primary`
 - [x] Dot next to the link of the section in the middle of the viewport, `aria-current="location"` on that link; none in the hero, the FAQ and on subpages
 - [x] `npm run check`, commit
@@ -57,7 +58,7 @@ These are visual, so they are checked in a real browser in task 5.
 
 **Files:** `brand/README.md`, `docs/superpowers/specs/2026-10-16-portfolio-design.md`
 
-- [x] Dot in the navigation (§ 4), scroll motion (§ 5), bands (§ 6); link the new spec from the main one; commit
+- [x] Dot in the navigation (§ 4), scroll motion (§ 5); link the new spec from the main one; commit
 
 ### Task 5: Verification
 

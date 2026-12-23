@@ -58,7 +58,7 @@ Tlačítko CTA: na tmavém pozadí Signal, text Ink (6,7 : 1); na světlém poza
 Hover CTA jen posune odstín akcentu, text zůstává: na tmavém Signal Light (zesvětlí), na světlém Signal Dark (ztmaví).
 Signal na Paper (2,6 : 1) **nepoužívat** – na světlém vždy Signal Deep.
 Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a ikony dosažených kroků. Akcentem jsou i odrážky seznamů a označený text
-(stejná dvojice barev jako CTA).
+(stejná dvojice barev jako CTA, na samotném CTA prohozená).
 Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 
 ## 3. Typografie
@@ -66,7 +66,8 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 - **Nadpisy:** Archivo, šířka 125 (Expanded), váha 700–800
 - **Text:** Archivo, šířka 100, váha 400–600
 - Jeden variabilní soubor (osy `wdth`, `wght`), licence SIL Open Font License – volné i pro logo a komerční použití.
-- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Jediná výjimka je menu v headeru na širokém desktopu (18 px). Fallback `system-ui, sans-serif`.
+- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Mimo škálu je jen header: menu na širokém
+  desktopu (18 px) a přepínač jazyka (12,8 px, o stupeň pod základem). Fallback `system-ui, sans-serif`.
 - Logo je převedené do křivek – nikdy ho nepsat písmem.
 
 ## 4. Prvek značky: tečka
