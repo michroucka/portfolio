@@ -25,8 +25,7 @@ const menuIconSize = "1.75em";
 ---
 
 <!-- Full-width sticky bar; the content row inside keeps to the page container. Once the page scrolls,
-     the script sets data-floating: the bar turns transparent and a pill fades in behind the row,
-     which itself does not move. -->
+     the script sets data-floating: the bar turns transparent and a pill fades in behind the row. -->
 <header data-site-header class="sticky top-0 z-40 bg-background">
 	<div class:list={["header-row", headerClasses]}>
 		<a href={homePath} class="py-2.5">
@@ -108,7 +107,7 @@ const menuIconSize = "1.75em";
 		aria-label={dictionary.header.menu}
 		class="fixed inset-0 outline-none open:flex flex-col w-full h-dvh bg-background text-foreground border-0 p-0 m-0 max-w-none max-h-none"
 	>
-		<div class={headerClasses}>
+		<div class:list={["menu-row", headerClasses]}>
 			<a href={homePath} class="py-2.5">
 				<Logo class={logoClasses} />
 			</a>
@@ -157,7 +156,6 @@ const menuIconSize = "1.75em";
 		position: relative;
 	}
 
-	/* The pill reaches 1rem beyond the content on each side, so the logo and the menu stay put. */
 	.header-row::before {
 		content: "";
 		position: absolute;
@@ -172,6 +170,23 @@ const menuIconSize = "1.75em";
 		);
 		backdrop-filter: blur(12px);
 		opacity: 0;
+	}
+
+	/* Room between the pill's rounded ends and its content. Wide screens have space for the pill to
+	   reach outside the page container; narrower ones move the content inwards instead. The menu's
+	   top row moves along, so the open and close buttons still line up. Below 22.5rem the logo and
+	   the button need the full width. */
+	@media (width >= 84rem) {
+		.header-row::before {
+			inset-inline: -0.5rem;
+		}
+	}
+
+	@media (22.5rem <= width < 84rem) {
+		[data-floating] .header-row,
+		[data-floating] .menu-row {
+			padding-inline: 2rem;
+		}
 	}
 
 	/* Beside the pill the page shows through, so it must stay clickable there. */
@@ -206,6 +221,11 @@ const menuIconSize = "1.75em";
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		.header-row {
+			transition: padding-inline var(--default-transition-duration)
+				var(--default-transition-timing-function);
+		}
+
 		.header-row::before {
 			transition: opacity var(--default-transition-duration)
 				var(--default-transition-timing-function);
