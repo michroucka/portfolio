@@ -9,11 +9,11 @@ interface Props {
 	title: string;
 	/** From lg the intro stands in its own column beside the content. */
 	intro?: string;
-	/** Full-width band in the theme opposite to the page. */
-	contrast?: boolean;
+	/** Full-width band in the surface colour; tinted and plain blocks alternate down the page. */
+	tinted?: boolean;
 }
 
-const { id, title, intro, contrast = false } = Astro.props;
+const { id, title, intro, tinted = false } = Astro.props;
 // aria-labelledby turns the section into a named region landmark for screen readers.
 const titleId = `${id}-title`;
 // The middleware binds one-letter words only within one text node, and here every word gets its own.
@@ -25,9 +25,9 @@ const titleWords = splitWords(
 <section
 	id={id}
 	aria-labelledby={titleId}
-	data-band={contrast ? "contrast" : undefined}
 	class:list={[
 		"py-16 md:py-24",
+		tinted && "tinted-band",
 		intro && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
 	]}
 >

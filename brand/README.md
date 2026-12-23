@@ -93,7 +93,8 @@ s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-redu
 
 Výchozí tmavé, světlé podle `prefers-color-scheme`, ruční přepínač v patičce.
 
-**Kontrastní pásy:** sekce Projekty a Kontakt mají opačné téma než stránka a pozadí přes celou šířku. Žádný pás v barvě akcentu.
+**Střídání odstínů:** bloky homepage střídají pozadí (Ink / Mist) a plochu (Graphite / White) přes celou šířku. Žádný pás
+v opačném tématu ani v barvě akcentu.
 
 ## 7. Nedělat
 

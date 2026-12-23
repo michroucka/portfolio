@@ -201,8 +201,8 @@ const menuIconSize = "1.75em";
 		opacity: 1;
 	}
 
-	/* A band of the opposite theme shows through the pill, where the muted colour of the other
-	   language drops below 4.5 : 1. */
+	/* A dark screenshot under the light pill (or a light one under the dark pill) shows through and
+	   takes the muted colour of the other language below 4.5 : 1. */
 	[data-floating]
 		.header-row
 		:global(a[hreflang]:not([aria-current], :hover)) {
