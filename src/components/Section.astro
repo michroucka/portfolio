@@ -1,5 +1,7 @@
 ---
+import { bindSingleLetterWords } from "../lib/czech-typography";
 import type { Section } from "../lib/sections";
+import { splitWords } from "../lib/text";
 
 interface Props {
 	/** The FAQ is not in the navigation, so it is not one of the navigable sections. */
@@ -14,6 +16,10 @@ interface Props {
 const { id, title, intro, contrast = false } = Astro.props;
 // aria-labelledby turns the section into a named region landmark for screen readers.
 const titleId = `${id}-title`;
+// The middleware binds one-letter words only within one text node, and here every word gets its own.
+const titleWords = splitWords(
+	Astro.currentLocale === "cs" ? bindSingleLetterWords(title) : title,
+);
 ---
 
 <section
@@ -25,8 +31,18 @@ const titleId = `${id}-title`;
 		intro && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
 	]}
 >
-	<h2 id={titleId} data-reveal class="text-2xl sm:text-3xl md:text-4xl">
-		{title}
+	<h2
+		id={titleId}
+		data-reveal="words"
+		class="text-2xl sm:text-3xl md:text-4xl"
+	>
+		{titleWords.map((word, index) => (
+			<>
+				<span class="reveal-word" style={{ "--word-index": index }}>
+					<span>{word}</span>
+				</span>{" "}
+			</>
+		))}
 	</h2>
 	{intro && (
 		<p

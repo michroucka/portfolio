@@ -16,3 +16,8 @@ export function splitLastWord(text: string): SplitText {
 				lastWord: trimmed.substring(lastSpaceIndex + 1),
 			};
 }
+
+/** Splits on regular spaces only, so words bound by a non-breaking space stay in one piece. */
+export function splitWords(text: string): string[] {
+	return text.split(/[ \t\n]+/).filter((word) => word !== "");
+}

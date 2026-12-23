@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitLastWord } from "./text";
+import { splitLastWord, splitWords } from "./text";
 
 describe("splitLastWord", () => {
 	it("splits a sentence before the last word", () => {
@@ -27,5 +27,23 @@ describe("splitLastWord", () => {
 			lead: "pro malé",
 			lastWord: "a firmy",
 		});
+	});
+});
+
+describe("splitWords", () => {
+	it("splits a heading into words", () => {
+		expect(splitWords("Jak spolupráce probíhá")).toEqual([
+			"Jak",
+			"spolupráce",
+			"probíhá",
+		]);
+	});
+
+	it("keeps words bound by a non-breaking space together", () => {
+		expect(splitWords("O\u00a0mně")).toEqual(["O\u00a0mně"]);
+	});
+
+	it("ignores extra spaces", () => {
+		expect(splitWords("  Časté   otázky ")).toEqual(["Časté", "otázky"]);
 	});
 });
