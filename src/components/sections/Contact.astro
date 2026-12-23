@@ -17,6 +17,7 @@ interface Props {
 const { services, locale } = Astro.props;
 const dictionary = getDictionary(locale);
 const { email, phone } = siteDetails;
+const [emailName, emailDomain] = email.split("@");
 const phoneHref = phone && telHref(phone);
 const serviceMismatch = findServiceMismatch(services.map(({ id }) => id));
 if (serviceMismatch.length > 0) {
@@ -50,7 +51,8 @@ const messagesJson = toInlineJson(
 							href={`mailto:${email}`}
 							class="inline-block py-1.5 link-underline"
 						>
-							{email}
+							{emailName}@<wbr />
+							{emailDomain}
 						</a>
 					</dd>
 				</div>
