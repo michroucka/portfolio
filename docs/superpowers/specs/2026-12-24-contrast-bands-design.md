@@ -22,7 +22,7 @@ Homepage má jedno pozadí a sekce dělí mezery a nadpisy. Vyzkoušené a zamí
 ### 1. Header
 
 - Nahoře vypadá jako dnes. Po odscrollování o 24 px se změní v zaoblenou plovoucí lištu s odsazením od okrajů.
-- Pozadí lišty je Surface aktuálního tématu, s krytím 82 % a rozmazáním, aby bylo menu čitelné i nad screenshoty.
+- Pozadí lišty je Surface aktuálního tématu, s krytím 82 %, rozmazáním a jemným stínem (bez linky), aby bylo menu čitelné i nad screenshoty.
 - Kontakt je na desktopu tlačítko (`button-primary` v menší velikosti).
 - U sekce, která je právě uprostřed obrazovky, je v menu tečka značky; odkaz má `aria-current="location"`.
   Mezi položkami se tečka plynule přesouvá. Na podstránkách a v hero není.

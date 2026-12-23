@@ -40,6 +40,8 @@
 	--theme-accent-foreground: #0e0f11;
 	--theme-line: #2a2d32;
 	--theme-input: #a09f99;
+	/* Floating header; dark needs more, a shadow barely shows on Ink and Graphite. */
+	--theme-shadow: rgb(0 0 0 / 0.7);
 	/* Laptop and phone mock-ups (components/devices). */
 	--theme-device: #050506;
 	--theme-device-edge: #4a4e56;
@@ -57,6 +59,7 @@
 	--theme-accent-foreground: #ffffff;
 	--theme-line: #d9dbdc;
 	--theme-input: #5c5f63;
+	--theme-shadow: rgb(14 15 17 / 0.2);
 	--theme-device: #0e0f11;
 	--theme-device-edge: #8b9097;
 	--theme-device-body: #c3c7cc;
