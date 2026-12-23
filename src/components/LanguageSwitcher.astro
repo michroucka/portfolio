@@ -10,9 +10,21 @@ interface Props {
 	// false renders a plain group instead of <nav>: a second switcher (footer) would otherwise add
 	// a second identical "Language" landmark for screen readers.
 	landmark?: boolean;
+	// Leaves out the current language, for places where the switcher has to stay small.
+	otherOnly?: boolean;
 }
 
-const { locale, page, params, class: className, landmark = true } = Astro.props;
+const {
+	locale,
+	page,
+	params,
+	class: className,
+	landmark = true,
+	otherOnly = false,
+} = Astro.props;
+const shownLocales = otherOnly
+	? locales.filter((lang) => lang !== locale)
+	: locales;
 const Tag = landmark ? "nav" : "div";
 const alternates = getAlternates(page, params);
 const dictionary = getDictionary(locale);
@@ -26,7 +38,7 @@ const dictionary = getDictionary(locale);
 		className,
 	]}
 >
-	{locales.map((lang, index) => (
+	{shownLocales.map((lang, index) => (
 		<>
 			{index > 0 && <span aria-hidden="true">·</span>}
 			<a

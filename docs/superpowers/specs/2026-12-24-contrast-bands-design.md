@@ -33,6 +33,7 @@ Homepage má od hero po patičku jedno pozadí a sekce dělí jen mezery, takže
 - Kontakt je na desktopu tlačítko (`button-primary` v menší velikosti).
 - U sekce, která je právě uprostřed obrazovky, je v menu tečka značky; odkaz má `aria-current="location"`.
   Mezi položkami se tečka plynule přesouvá. Na podstránkách a v hero není.
+- Přepínač jazyka na desktopu ukazuje jen druhý jazyk. Mobilní menu a patička nechávají oba.
 - Na mobilu platí stejná plovoucí lišta, celoobrazovkové menu se nemění.
 - `--header-height` a `scroll-padding-top` musí počítat s odsazením lišty.
 
