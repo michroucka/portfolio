@@ -66,7 +66,7 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 - **Nadpisy:** Archivo, šířka 125 (Expanded), váha 700–800
 - **Text:** Archivo, šířka 100, váha 400–600
 - Jeden variabilní soubor (osy `wdth`, `wght`), licence SIL Open Font License – volné i pro logo a komerční použití.
-- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Fallback `system-ui, sans-serif`.
+- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Jediná výjimka je menu v headeru na širokém desktopu (18 px). Fallback `system-ui, sans-serif`.
 - Logo je převedené do křivek – nikdy ho nepsat písmem.
 
 ## 4. Prvek značky: tečka

@@ -81,11 +81,14 @@
 
 	/* Type scale 1.25 (brand/README.md § 3): 16 · 20 · 25 · 31 · 39 · 49 · 61 px.
 	   Tailwind's default sizes are disabled so nothing off-scale can be used by accident.
-	   sm (12.8 px) is one step below the base – for small print and the language switcher in the header only. */
+	   sm (12.8 px) is one step below the base – for small print and the language switcher in the header only.
+	   nav (18 px) is the one size off the scale: in the header 16 px reads small and 20 px crowded. */
 	--text-*: initial;
 
 	--text-sm: 0.8rem;
 	--text-sm--line-height: 1.5;
+	--text-nav: 1.125rem;
+	--text-nav--line-height: 1.5;
 	--text-base: 1rem;
 	--text-base--line-height: 1.5;
 	--text-lg: 1.25rem;
