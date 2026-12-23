@@ -93,9 +93,6 @@ s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-redu
 
 Výchozí tmavé, světlé podle `prefers-color-scheme`, ruční přepínač v patičce.
 
-**Střídání odstínů:** bloky homepage střídají pozadí (Ink / Mist) a plochu (Graphite / White) přes celou šířku. Žádný pás
-v opačném tématu ani v barvě akcentu.
-
 ## 7. Nedělat
 
 Nedeformovat a neotáčet · nebarvit písmena akcentem (akcent patří jen tečce) · nepřidávat stíny, obrysy,

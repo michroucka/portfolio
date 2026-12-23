@@ -23,8 +23,8 @@ These are visual, so they are checked in a real browser in task 5.
 
 ### Task 1: Contrast bands
 
-> Replaced after review: the bands in the opposite theme gave way to blocks alternating between the background and the
-> surface colour (`tinted` on `Section.astro`, the `tinted-band` utility). The spec describes the final state.
+> Dropped after review: neither the bands in the opposite theme nor an alternating surface colour stayed. The homepage
+> keeps one background; tasks 2 and 3 are unaffected. The spec describes the final state.
 
 **Files:** `src/styles/global.css`, `src/components/Section.astro`, `src/components/sections/FeaturedProjects.astro`,
 `src/components/sections/Contact.astro`

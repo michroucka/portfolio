@@ -27,7 +27,6 @@ const stepIcons: ProcessStepIconName[] = [
 	id="collaboration"
 	title={dictionary.process.title}
 	intro={dictionary.process.intro}
-	tinted
 >
 	<!-- A vertical timeline with the line down its left edge. The line fills with the accent up to the middle of the viewport
 	     as the page scrolls (script below). Every step is rendered as reached, so without
@@ -45,7 +44,7 @@ const stepIcons: ProcessStepIconName[] = [
 				>
 					<div
 						data-timeline-node
-						class="col-start-1 row-start-1 grid size-10 place-items-center rounded-full border border-line bg-surface text-xl text-muted ring-4 ring-surface transition-colors duration-300 group-data-reached:border-accent group-data-reached:text-accent md:size-12 md:text-2xl"
+						class="col-start-1 row-start-1 grid size-10 place-items-center rounded-full border border-line bg-background text-xl text-muted ring-4 ring-background transition-colors duration-300 group-data-reached:border-accent group-data-reached:text-accent md:size-12 md:text-2xl"
 					>
 						<ProcessStepIcon name={stepIcons[index]} />
 					</div>
