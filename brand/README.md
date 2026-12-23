@@ -74,6 +74,8 @@ Kulatá tečka v barvě Signal (Signal Deep ve světlém tématu) na konci hlavn
 Ne znak `.` z písma (ten je v Archivu hranatý), ale samostatný kulatý prvek o průměru ~0,23 em sedící na účaří. Jen u nadpisů,
 které jsou celou větou, a nejvýš jednou na obrazovku.
 
+Druhé místo tečky je navigace: malá tečka (6 px) před odkazem označuje sekci, která je právě uprostřed obrazovky.
+
 ## 5. Pohyb: tečka → kurzor
 
 1. 0–280 ms: tečka se roztáhne a zploští (ease-out)
@@ -84,9 +86,14 @@ které jsou celou větou, a nejvýš jednou na obrazovku.
 - `prefers-reduced-motion: reduce` → bez animace, statická tečka.
 - Klidový stav loga je vždy „mr.“, nikdy „mr_“.
 
+**Obsah při scrollu:** bloky přijedou o 28 px za 800 ms, nadpisy sekcí vyjíždějí po slovech s rozestupem 60 ms, obojí
+s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-reduced-motion: reduce` je vše hned na místě.
+
 ## 6. Téma webu
 
 Výchozí tmavé, světlé podle `prefers-color-scheme`, ruční přepínač v patičce.
+
+**Kontrastní pásy:** sekce Projekty a Kontakt mají opačné téma než stránka a pozadí přes celou šířku. Žádný pás v barvě akcentu.
 
 ## 7. Nedělat
 

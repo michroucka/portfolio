@@ -198,6 +198,8 @@ components/
 - **Logo podle tématu:** v tmavém tématu soubory `negative`, ve světlém `positive` (opticky korigované, ne přebarvené).
 - **Animace loga:** v hero sekci se tečka jednou po načtení promění v blikající podtržítko (kurzor)
   a vrátí se zpět; při `prefers-reduced-motion` bez animace.
+- **Kontrastní pásy, plovoucí header a příjezd obsahu při scrollu:** viz
+  [`2026-12-24-contrast-bands-design.md`](2026-12-24-contrast-bands-design.md).
 
 ---
 
