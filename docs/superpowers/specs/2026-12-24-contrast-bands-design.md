@@ -1,6 +1,6 @@
 # Kontrastní pásy, plovoucí header a výraznější scroll – návrh
 
-Stav: čeká na schválení. Inspirace: gedeondrapak.com (styl, ne kopie).
+Stav: schváleno a implementováno. Inspirace: gedeondrapak.com (styl, ne kopie).
 
 ## Proč
 
