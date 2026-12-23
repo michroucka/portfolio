@@ -7,9 +7,11 @@ interface Props {
 	title: string;
 	/** From lg the intro stands in its own column beside the content. */
 	intro?: string;
+	/** Full-width band in the theme opposite to the page. */
+	contrast?: boolean;
 }
 
-const { id, title, intro } = Astro.props;
+const { id, title, intro, contrast = false } = Astro.props;
 // aria-labelledby turns the section into a named region landmark for screen readers.
 const titleId = `${id}-title`;
 ---
@@ -17,6 +19,7 @@ const titleId = `${id}-title`;
 <section
 	id={id}
 	aria-labelledby={titleId}
+	data-band={contrast ? "contrast" : undefined}
 	class:list={[
 		"py-16 md:py-24",
 		intro && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",

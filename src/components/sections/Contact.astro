@@ -29,7 +29,7 @@ const messagesJson = toInlineJson(
 );
 ---
 
-<Section id="contact" title={dictionary.contact.title}>
+<Section id="contact" title={dictionary.contact.title} contrast>
 	<div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
 		<div data-reveal>
 			<p class="max-w-[60ch] text-lg">{dictionary.contact.intro}</p>
@@ -491,7 +491,11 @@ const messagesJson = toInlineJson(
 			sitekey: PUBLIC_TURNSTILE_SITE_KEY,
 			appearance: "interaction-only",
 			// Read once at render: the widget keeps its theme if the visitor toggles it later.
-			theme: root.dataset.theme === "light" ? "light" : "dark",
+			// The section is a contrast band, so its colour scheme differs from the page theme.
+			theme:
+				getComputedStyle(turnstileContainer).colorScheme === "light"
+					? "light"
+					: "dark",
 			language: root.lang,
 			"refresh-expired": "auto",
 			callback: () => {

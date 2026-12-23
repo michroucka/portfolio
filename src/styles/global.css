@@ -28,7 +28,9 @@
 		U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root {
+/* A contrast band (Section.astro) takes the token set opposite to the page theme. */
+:root,
+[data-theme="light"] [data-band="contrast"] {
 	/* Native UI (scrollbars, form fields, autofill) follows the page theme. */
 	color-scheme: dark;
 	--theme-background: #0e0f11;
@@ -46,7 +48,8 @@
 	--theme-device-body: #7d828a;
 }
 
-[data-theme="light"] {
+[data-theme="light"],
+[data-band="contrast"] {
 	color-scheme: light;
 	--theme-background: #f3f4f4;
 	--theme-foreground: #0e0f11;
@@ -159,6 +162,15 @@
 body {
 	background-color: var(--color-background);
 	color: var(--color-foreground);
+}
+
+/* The colours reach both viewport edges although the section sits in the page container:
+   border-image paints outside the box without adding to the scrollable width. */
+[data-band="contrast"] {
+	background-color: var(--theme-background);
+	color: var(--theme-foreground);
+	border-image: conic-gradient(var(--theme-background) 0 0) fill 0 / 0 / 0
+		100vw;
 }
 
 /* Headings use the expanded width, body text the normal one (brand/README.md § 3).
