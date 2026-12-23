@@ -117,5 +117,10 @@ export default defineConfig({
 
 	vite: {
 		plugins: [tailwindcss()],
+		build: {
+			// Astro targets esnext, which strips vendor prefixes; Safari before 18 needs
+			// -webkit-backdrop-filter. 16.4 is the oldest Safari Tailwind v4 supports.
+			cssTarget: "safari16.4",
+		},
 	},
 });

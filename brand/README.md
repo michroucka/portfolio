@@ -57,7 +57,8 @@ na světlém vždy `positive`.
 Tlačítko CTA: na tmavém pozadí Signal, text Ink (6,7 : 1); na světlém pozadí Signal Deep, text White (5,2 : 1) – Ink na Signal Deep má jen 3,7 : 1, nepoužívat.
 Hover CTA jen posune odstín akcentu, text zůstává: na tmavém Signal Light (zesvětlí), na světlém Signal Dark (ztmaví).
 Signal na Paper (2,6 : 1) **nepoužívat** – na světlém vždy Signal Deep.
-Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a ikony dosažených kroků. Akcentem jsou i odrážky seznamů.
+Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a ikony dosažených kroků. Akcentem jsou i odrážky seznamů a označený text
+(stejná dvojice barev jako CTA, na samotném CTA prohozená).
 Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 
 ## 3. Typografie
@@ -65,7 +66,8 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 - **Nadpisy:** Archivo, šířka 125 (Expanded), váha 700–800
 - **Text:** Archivo, šířka 100, váha 400–600
 - Jeden variabilní soubor (osy `wdth`, `wght`), licence SIL Open Font License – volné i pro logo a komerční použití.
-- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Fallback `system-ui, sans-serif`.
+- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Mimo škálu je jen header: menu na širokém
+  desktopu (18 px) a přepínač jazyka (12,8 px, o stupeň pod základem). Fallback `system-ui, sans-serif`.
 - Logo je převedené do křivek – nikdy ho nepsat písmem.
 
 ## 4. Prvek značky: tečka
@@ -73,6 +75,8 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 Kulatá tečka v barvě Signal (Signal Deep ve světlém tématu) na konci hlavních nadpisů („Weby a aplikace pro firmy a živnostníky.“).
 Ne znak `.` z písma (ten je v Archivu hranatý), ale samostatný kulatý prvek o průměru ~0,23 em sedící na účaří. Jen u nadpisů,
 které jsou celou větou, a nejvýš jednou na obrazovku.
+
+Druhé místo tečky je navigace: malá tečka (6 px) před odkazem označuje sekci, která je právě uprostřed obrazovky.
 
 ## 5. Pohyb: tečka → kurzor
 
@@ -83,6 +87,9 @@ které jsou celou větou, a nejvýš jednou na obrazovku.
 - Jen na tečce hlavního nadpisu v hero sekci, jednou po načtení.
 - `prefers-reduced-motion: reduce` → bez animace, statická tečka.
 - Klidový stav loga je vždy „mr.“, nikdy „mr_“.
+
+**Obsah při scrollu:** bloky přijedou o 28 px za 800 ms, nadpisy sekcí vyjíždějí po slovech s rozestupem 60 ms, obojí
+s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-reduced-motion: reduce` je vše hned na místě.
 
 ## 6. Téma webu
 

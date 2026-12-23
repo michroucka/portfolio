@@ -40,6 +40,8 @@
 	--theme-accent-foreground: #0e0f11;
 	--theme-line: #2a2d32;
 	--theme-input: #a09f99;
+	/* Floating header; dark needs more, a shadow barely shows on Ink and Graphite. */
+	--theme-shadow: rgb(0 0 0 / 0.45);
 	/* Laptop and phone mock-ups (components/devices). */
 	--theme-device: #050506;
 	--theme-device-edge: #4a4e56;
@@ -57,6 +59,7 @@
 	--theme-accent-foreground: #ffffff;
 	--theme-line: #d9dbdc;
 	--theme-input: #5c5f63;
+	--theme-shadow: rgb(14 15 17 / 0.12);
 	--theme-device: #0e0f11;
 	--theme-device-edge: #8b9097;
 	--theme-device-body: #c3c7cc;
@@ -81,11 +84,14 @@
 
 	/* Type scale 1.25 (brand/README.md § 3): 16 · 20 · 25 · 31 · 39 · 49 · 61 px.
 	   Tailwind's default sizes are disabled so nothing off-scale can be used by accident.
-	   sm (12.8 px) is one step below the base – for small print only (footer). */
+	   sm (12.8 px) is one step below the base – only for the language switcher in the header.
+	   nav (18 px) is the one size off the scale: in the header 16 px reads small and 20 px crowded. */
 	--text-*: initial;
 
 	--text-sm: 0.8rem;
 	--text-sm--line-height: 1.5;
+	--text-nav: 1.125rem;
+	--text-nav--line-height: 1.5;
 	--text-base: 1rem;
 	--text-base--line-height: 1.5;
 	--text-lg: 1.25rem;
@@ -161,6 +167,14 @@ body {
 	color: var(--color-foreground);
 }
 
+/* In a layer so that button-primary can override it; unlayered rules beat every utility. */
+@layer base {
+	::selection {
+		background-color: var(--theme-accent);
+		color: var(--theme-accent-foreground);
+	}
+}
+
 /* Headings use the expanded width, body text the normal one (brand/README.md § 3).
    Sizes stay in the markup – they depend on where the heading sits. */
 @layer base {
@@ -185,16 +199,43 @@ body {
 	   BaseLayout.astro sets data-reveal-ready on <html> only once its observer runs, so if the
 	   script never loads, the content simply shows. Screen only – a printed page shows everything. */
 	@media screen and (prefers-reduced-motion: no-preference) {
-		html[data-reveal-ready] [data-reveal] {
+		html[data-reveal-ready] [data-reveal],
+		html[data-reveal-ready] .reveal-word > span {
 			transition-property: opacity, translate;
-			transition-duration: 500ms;
-			transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+			transition-duration: 800ms;
+			transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 			transition-delay: var(--reveal-delay, 0ms);
 		}
 
-		html[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+		html[data-reveal-ready]
+			[data-reveal]:not([data-revealed], [data-reveal="words"]) {
 			opacity: 0;
-			translate: 0 1rem;
+			translate: 0 1.75rem;
+		}
+
+		/* Section headings: each word rises from behind its own lower edge, one after another.
+		   The clip leaves room above and below the line for Czech diacritics and descenders. */
+		.reveal-word,
+		.reveal-word > span {
+			display: inline-block;
+		}
+
+		.reveal-word {
+			clip-path: inset(-0.2em -0.1em);
+		}
+
+		html[data-reveal-ready] .reveal-word > span {
+			transition-delay: calc(
+				var(--reveal-delay, 0ms) + var(--word-index) * 60ms
+			);
+		}
+
+		html[data-reveal-ready]
+			[data-reveal="words"]:not([data-revealed])
+			.reveal-word
+			> span {
+			opacity: 0;
+			translate: 0 130%;
 		}
 	}
 
@@ -323,6 +364,11 @@ body {
 
 	&:hover:not(:disabled) {
 		@apply border-accent-hover bg-accent-hover;
+	}
+
+	/* The page-wide selection has the colours of this button and would not show on it. */
+	&::selection {
+		@apply bg-accent-foreground text-accent;
 	}
 }
 
