@@ -24,9 +24,11 @@ const menuButtonClasses =
 const menuIconSize = "1.75em";
 ---
 
-<!-- Full-width sticky bar; the content row inside keeps to the page container. -->
+<!-- Full-width sticky bar; the content row inside keeps to the page container. Once the page scrolls,
+     the script sets data-floating: the bar turns transparent and a pill fades in behind the row,
+     which itself does not move. -->
 <header data-site-header class="sticky top-0 z-40 bg-background">
-	<div class={headerClasses}>
+	<div class:list={["header-row", headerClasses]}>
 		<a href={homePath} class="py-2.5">
 			<Logo class={logoClasses} />
 		</a>
@@ -34,12 +36,23 @@ const menuIconSize = "1.75em";
 		<div class="hidden lg:flex items-center gap-6">
 			<nav
 				aria-label={dictionary.header.navigation}
-				class="flex gap-5 whitespace-nowrap text-base font-stretch-expanded font-semibold xl:gap-6 xl:text-lg"
+				data-section-nav
+				class="relative flex items-center gap-5 whitespace-nowrap text-base font-stretch-expanded font-semibold xl:gap-6 xl:text-lg"
 			>
+				<span
+					aria-hidden="true"
+					data-section-dot
+					class="section-dot bg-accent"
+				></span>
 				{sections.map((section) => (
 					<a
 						href={getSectionHref(section, locale)}
-						class="link-underline"
+						data-section-link={section}
+						class:list={[
+							section === "contact"
+								? "button-primary min-h-10 px-5 py-1.5 text-base"
+								: "link-underline",
+						]}
 					>
 						{dictionary.nav[section]}
 					</a>
@@ -140,6 +153,75 @@ const menuIconSize = "1.75em";
 </header>
 
 <style>
+	.header-row {
+		position: relative;
+	}
+
+	/* The pill reaches 1rem beyond the content on each side, so the logo and the menu stay put. */
+	.header-row::before {
+		content: "";
+		position: absolute;
+		inset: 0.375rem 0.5rem;
+		z-index: -1;
+		border: 1px solid var(--theme-line);
+		border-radius: 999px;
+		background-color: color-mix(
+			in srgb,
+			var(--theme-surface) 92%,
+			transparent
+		);
+		backdrop-filter: blur(12px);
+		opacity: 0;
+	}
+
+	/* Beside the pill the page shows through, so it must stay clickable there. */
+	[data-floating] {
+		background-color: transparent;
+		pointer-events: none;
+	}
+
+	[data-floating] .header-row,
+	dialog[data-menu] {
+		pointer-events: auto;
+	}
+
+	[data-floating] .header-row::before {
+		opacity: 1;
+	}
+
+	/* Sits in the gap before the link; the script moves it with --dot-x. */
+	.section-dot {
+		position: absolute;
+		top: calc(50% - 0.1875rem);
+		left: 0;
+		width: 0.375rem;
+		height: 0.375rem;
+		border-radius: 50%;
+		translate: calc(var(--dot-x, 0px) - 0.8125rem) 0;
+		opacity: 0;
+	}
+
+	.section-dot[data-visible] {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.header-row::before {
+			transition: opacity var(--default-transition-duration)
+				var(--default-transition-timing-function);
+		}
+
+		.section-dot {
+			transition: opacity var(--default-transition-duration)
+				var(--default-transition-timing-function);
+		}
+
+		/* Appearing for the first time it fades in at its place instead of sliding from the edge. */
+		.section-dot[data-visible] {
+			transition-property: opacity, translate;
+		}
+	}
+
 	:global(html:has(dialog[open])) {
 		overflow: hidden;
 	}
@@ -255,4 +337,74 @@ const menuIconSize = "1.75em";
 			closeMenu();
 		}
 	});
+</script>
+
+<script>
+	const floatingOffset = 24;
+	const header = document.querySelector<HTMLElement>("[data-site-header]");
+
+	if (!header) {
+		throw new Error("Site header not found");
+	}
+
+	const updateFloating = (): void => {
+		header.toggleAttribute(
+			"data-floating",
+			window.scrollY > floatingOffset,
+		);
+	};
+
+	window.addEventListener("scroll", updateFloating, { passive: true });
+	updateFloating();
+</script>
+
+<script>
+	// Marks the navigation link of the section in the middle of the viewport with the brand dot.
+	const dot = document.querySelector<HTMLElement>("[data-section-dot]");
+	const links = new Map<Element, HTMLElement>();
+	let currentSection: Element | null = null;
+
+	for (const link of document.querySelectorAll<HTMLElement>(
+		"[data-section-link]",
+	)) {
+		const section = document.getElementById(link.dataset.sectionLink ?? "");
+		if (section) links.set(section, link);
+	}
+
+	function placeDot(): void {
+		const link = currentSection && links.get(currentSection);
+		if (link) dot?.style.setProperty("--dot-x", `${link.offsetLeft}px`);
+	}
+
+	function setCurrentSection(section: Element | null): void {
+		if (section === currentSection) return;
+		if (currentSection) {
+			links.get(currentSection)?.removeAttribute("aria-current");
+		}
+		currentSection = section;
+		if (section) {
+			links.get(section)?.setAttribute("aria-current", "location");
+		}
+		placeDot();
+		dot?.toggleAttribute("data-visible", section !== null);
+	}
+
+	// The margins shrink the viewport to its middle line.
+	const sectionObserver = new IntersectionObserver(
+		(entries) => {
+			const entered = entries.findLast((entry) => entry.isIntersecting);
+			const hasLeftCurrent = entries.some(
+				(entry) =>
+					!entry.isIntersecting && entry.target === currentSection,
+			);
+			if (entered) setCurrentSection(entered.target);
+			else if (hasLeftCurrent) setCurrentSection(null);
+		},
+		{ rootMargin: "-50% 0px -50% 0px" },
+	);
+
+	for (const section of links.keys()) sectionObserver.observe(section);
+	window.addEventListener("resize", placeDot);
+	// The web font changes the link widths once it loads.
+	void document.fonts.ready.then(placeDot);
 </script>
