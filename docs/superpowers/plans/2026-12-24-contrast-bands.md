@@ -1,6 +1,6 @@
 # Floating Header and Scroll Reveal Implementation Plan
 
-> The files and the branch keep the name of the contrast bands, the first idea, which was dropped after review.
+> The files keep the name of the contrast bands, the first idea, which was dropped after review.
 
 > **For agentic workers:** use superpowers:executing-plans to implement this plan task-by-task.
 
