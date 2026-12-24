@@ -1,0 +1,67 @@
+# Surcharges for the price calculator. The base price is priceFrom in services.yaml.
+# pricePerSubpage is added once for every page after the first one.
+- id: subpage
+  title:
+      cs: Podstránka navíc
+      en: Additional page
+  price: 0
+  pricePerSubpage: 1200
+  order: 0
+
+- id: contact-form
+  title:
+      cs: Kontaktní formulář
+      en: Contact form
+  price: 1600
+  order: 1
+
+- id: photo-gallery
+  title:
+      cs: Fotogalerie
+      en: Photo gallery
+  price: 800
+  order: 2
+
+- id: google-profile
+  title:
+      cs: Firemní profil na Googlu
+      en: Google Business Profile
+  price: 800
+  order: 3
+
+- id: copywriting
+  title:
+      cs: Pomoc s texty
+      en: Help with texts
+  price: 1600
+  pricePerSubpage: 400
+  order: 4
+
+- id: second-language
+  title:
+      cs: Druhý jazyk
+      en: Second language
+  price: 2000
+  pricePerSubpage: 400
+  order: 5
+
+- id: logo
+  title:
+      cs: Jednoduché logo
+      en: Simple logo
+  price: 2400
+  order: 6
+
+- id: self-editing
+  title:
+      cs: Texty, fotky a ceník si upravíte sami
+      en: You edit texts, photos and prices yourself
+  price: 3200
+  order: 7
+
+- id: gift-vouchers
+  title:
+      cs: Prodej poukazů online
+      en: Online gift voucher sales
+  price: 4800
+  order: 8

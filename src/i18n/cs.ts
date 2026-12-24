@@ -60,6 +60,7 @@ export const cs = {
 			discount: "\u221215\u00a0%",
 			text: "První tři klienti získají slevu 15\u00a0% z celkové ceny výměnou za krátkou referenci a souhlas s ukázkou projektu v mém portfoliu.",
 		},
+		calculatorLink: "Spočítat si přibližnou cenu",
 		somethingElse: "Potřebujete něco jiného?",
 		somethingElseLink: "Napište mi",
 	},
@@ -208,6 +209,7 @@ export const cs = {
 			{
 				question: "Kolik to bude stát?",
 				answer: "Prezentační web začíná na {presentation-website}, web s rezervacemi na {website-with-system} a aplikace na {custom-application}. Záleží na rozsahu. Přesnou cenu dostanete v nabídce, ještě než začnu.",
+				calculatorLink: "Spočítat si přibližnou cenu",
 			},
 			{
 				question: "Jak dlouho to trvá?",
@@ -235,6 +237,37 @@ export const cs = {
 				answer: "Funkční chyby opravuji 6 měsíců od předání zdarma. První měsíc máte navíc až 5 hodin úprav v ceně, pokud nejdou nad domluvený rozsah.",
 			},
 		],
+	},
+	calculator: {
+		title: "Kolik bude stát váš web?",
+		metaTitle: "Kalkulačka ceny webu",
+		description:
+			"Naklikejte si, co má váš web umět, a hned uvidíte přibližnou cenu. Bez registrace a bez zadávání e-mailu.",
+		intro: "Naklikejte si, co má web umět, a hned uvidíte přibližnou cenu. Když vám bude dávat smysl, pošlete mi výběr rovnou jako poptávku.",
+		typeLegend: "Co potřebujete",
+		pageCount: "Počet stránek",
+		pageCountHint:
+			"Na jednu stránku se vejde asi pět částí, třeba úvod, služby, ceník, o vás a kontakt. Víc než deset stránek nebo e-shop nacením po konzultaci.",
+		extrasLegend: "Co má web umět navíc",
+		perSubpage: "za každou další stránku",
+		included:
+			"V ceně je vždy design na míru, ovládání na mobilu i počítači, rychlé načítání, základní nastavení pro vyhledávače, kontakty, mapa a otevírací doba.",
+		consultationOnly:
+			"U aplikace záleží na tom, co přesně má řešit, takže ji nejde poctivě spočítat dopředu. Projdeme to spolu na konzultaci, která je nezávazná a zdarma.",
+		resultLabel: "Přibližná cena",
+		sendInquiry: "Poslat poptávku",
+		arrangeConsultation: "Domluvit konzultaci",
+		notes: [
+			"Přesnou cenu vám řeknu po nezávazné konzultaci.",
+			"Zaváděcí sleva 15\u00a0% pro první tři klienty tu není započítaná.",
+			"Doména a hosting se platí zvlášť, přímo poskytovateli.",
+		],
+		priceListTitle: "Ceník",
+		summary: {
+			heading: "Výběr z kalkulačky",
+			type: "Typ",
+			extras: "Navíc",
+		},
 	},
 	contact: {
 		title: "Kontakt",

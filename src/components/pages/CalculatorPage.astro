@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import { getDictionary, type Locale } from "../../i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteDetails } from "../../lib/site";
+import PriceCalculator from "../PriceCalculator.astro";
+import Contact from "../sections/Contact.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { calculator } = getDictionary(locale);
+const services = (await getCollection("services")).toSorted(
+	(a, b) => a.data.order - b.data.order,
+);
+const extras = (await getCollection("extras")).toSorted(
+	(a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+	locale={locale}
+	page="calculator"
+	title={`${calculator.metaTitle} – ${siteDetails.name}`}
+	description={calculator.description}
+>
+	<div class="py-16 md:py-24">
+		<header>
+			<h1 class="max-w-[20ch] text-3xl sm:text-4xl md:text-5xl">
+				{calculator.title}
+			</h1>
+			<p class="mt-6 max-w-[60ch] text-lg">{calculator.intro}</p>
+		</header>
+		<PriceCalculator services={services} extras={extras} locale={locale} />
+	</div>
+	<Contact services={services} locale={locale} />
+</BaseLayout>

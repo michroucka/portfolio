@@ -56,6 +56,7 @@
       cs: Když vám tabulky a papíry přestávají stačit. Aplikaci postavím podle toho, jak vaše firma funguje, takže se nemusíte přizpůsobovat hotovému programu.
       en: For when spreadsheets and paper are no longer enough. I build the application around the way your business works, so you don’t have to adapt to off-the-shelf software.
   priceFrom: 39900
+  isEstimable: false
   features:
       cs:
           - Společný rozbor toho, co má aplikace řešit

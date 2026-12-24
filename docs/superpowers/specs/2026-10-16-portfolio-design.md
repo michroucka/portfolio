@@ -32,6 +32,10 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 
 ### Rozhodnutí o obsahu a značce
 - **Ceny:** u každé služby orientační cena „od X Kč“ + „přesná cena po nezávazné konzultaci“.
+- **Kalkulačka:** na `/kalkulacka` si návštěvník nakliká typ webu, počet stránek a doplňky a vidí přibližné rozpětí
+  (součet až součet + 30 %, zaokrouhleno na 500 Kč, nikdy pod cenou na kartě služby). Cílem je víc poptávek a lépe
+  popsaných, proto je výsledek vidět bez e-mailu a vede do kontaktního formuláře. Aplikace, e-shop a web nad 10 stránek
+  se nepočítají, odkazují na konzultaci. Odkaz je pod službami a v častých otázkách, v navigaci ne.
 - **Reference:** projekt Nohy v cajku (pedicure-web) jako case study, ne samostatná sekce recenzí. Case study je bez citátu klientky.
   Sekce „Reference“ se přidá až při 2–3 zakázkách.
 - **Zaváděcí nabídka:** první tři klienti mají slevu 15 % z celkové ceny výměnou za krátkou referenci a souhlas
@@ -66,6 +70,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   └─ Kontakt              – formulář + e-mail/telefon
 
 /projekty/[slug]          Case study
+/kalkulacka               Kalkulačka přibližné ceny s kontaktním formulářem
 /ochrana-osobnich-udaju   Zásady zpracování osobních údajů (GDPR)
 404
 ```
@@ -111,6 +116,7 @@ Zamítnuté alternativy:
 |---|---|
 | `/` | `/en/` |
 | `/projekty/[slug]` | `/en/projects/[slug]` |
+| `/kalkulacka` | `/en/calculator` |
 | `/ochrana-osobnich-udaju` | `/en/privacy` |
 
 - **Žádný automatický redirect** podle jazyka prohlížeče. Jazyk volí uživatel přepínačem.
@@ -139,8 +145,14 @@ a vykreslí sdílenou komponentu stránky. Žádná duplikace obsahu ani markupu
 ### Schéma služby
 - `title`, `description` – lokalizované (`{ cs, en }`)
 - `priceFrom` – kladné celé číslo (Kč)
+- `isEstimable` – jestli jde cena služby spočítat v kalkulačce (výchozí ano)
 - `features` – lokalizovaný seznam toho, co služba obsahuje
 - `order` – pořadí zobrazení (celé číslo)
+
+### Schéma doplňku kalkulačky (`extras.yaml`)
+- `title` – lokalizovaný název
+- `price` – jednorázový příplatek (Kč), `pricePerSubpage` – příplatek za každou stránku nad první (výchozí 0)
+- `order` – pořadí; záznam `subpage` je cena podstránky a v seznamu doplňků se neukazuje
 
 ### Schéma case study (frontmatter)
 - `title`, `summary` (jedna věta pro kartu)
@@ -218,6 +230,10 @@ components/
 
 Pod formulářem: informace o zpracování osobních údajů s odkazem na GDPR stránku
 (bez checkboxu – právní titul oprávněný zájem; ověřit při psaní textu GDPR).
+
+### Předvyplnění z kalkulačky
+Kalkulačka má kontaktní formulář na stejné stránce. „Poslat poptávku“ v něm vybere službu a na začátek zprávy vloží
+výběr a rozpětí. Opakované kliknutí nahradí předchozí výběr a vlastní text návštěvníka zachová.
 
 ### Tok
 1. Klientský skript odešle formulář přes `actions.contact(new FormData(form))` – stránka se

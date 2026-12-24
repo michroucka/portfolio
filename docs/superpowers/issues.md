@@ -22,6 +22,7 @@ Od 24. 10. 2026 implementuje Claude, Michal dělá review. Mentor režim jen na 
 | #15 | Finální texty (sekce, case study, GDPR) | Dokončení a spuštění | content | – |
 | #16 | Ceny služeb | Dokončení a spuštění | content | – |
 | #17 | IČO v patičce | Dokončení a spuštění | external | – |
+| #56 | Kalkulačka orientační ceny | – | enhancement | – |
 
 #14–#17 záměrně nic neblokují: kód se staví s pracovními texty a placeholdery, nasazení (#13)
 běží na preview URL s testovacím odesílatelem Resend.
@@ -488,3 +489,67 @@ Patička obsahuje identifikační údaje podnikatele, jakmile bude založena ži
 ### Hotovo, když
 
 - [ ] IČO je vidět v patičce v obou jazycích
+
+---
+
+## #56 Kalkulačka orientační ceny
+
+Milestone: – · Assignee: michroucka · Labely: enhancement
+
+**Závisí na:** – · **Blokuje:** –
+
+### Záměr
+
+Návštěvník si nakliká, co má web umět, a hned uvidí přibližnou cenu. Cílem je víc poptávek a lépe popsaných, proto výsledek vede do kontaktního formuláře a je vidět bez zadání e-mailu.
+
+### Kontext
+
+Kalkulačka je samostatná stránka `/kalkulacka` (CS) a `/en/calculator` (EN). Odkazuje na ni text pod kartami služeb a odpověď o ceně v častých otázkách, hlavní navigace ne.
+
+**Základ** je `priceFrom` prezentačního webu (7 900 Kč): jedna stránka s asi 5 sekcemi, design na míru, mobil i počítač, rychlé načítání, základní nastavení pro vyhledávače, e-mail, telefon, mapa a otevírací doba. Texty a fotky dodá klient. Kontaktní formulář je za příplatek.
+
+**Web s rezervacemi** začíná na svém `priceFrom` (19 900 Kč), tedy základ + 12 000 Kč. Další položky se přičítají stejně.
+
+| Položka | Příplatek |
+|---|---|
+| Podstránka navíc | 1 200 Kč / ks |
+| Kontaktní formulář | 1 600 Kč |
+| Firemní profil na Googlu | 800 Kč |
+| Fotogalerie | 800 Kč |
+| Pomoc s texty | 1 600 Kč + 400 Kč / podstránka navíc |
+| Druhý jazyk | 2 000 Kč + 400 Kč / podstránka navíc |
+| Jednoduché logo | 2 400 Kč |
+| Texty, fotky a ceník si upravíte sami | 3 200 Kč |
+| Prodej poukazů online | 4 800 Kč |
+
+**Rozpětí:** od součtu do součtu + 30 %. Spodní hranice se zaokrouhlí na 500 Kč dolů, ale nikdy neklesne pod `priceFrom` zvoleného typu. Horní se zaokrouhlí na 500 Kč nahoru.
+
+| Výběr | Součet | Rozpětí |
+|---|---|---|
+| Prezentační web, 1 stránka | 7 900 Kč | 7 900 až 10 500 Kč |
+| Prezentační web, 5 stránek, formulář, galerie | 15 100 Kč | 15 000 až 20 000 Kč |
+| Prezentační web, 5 stránek, druhý jazyk | 16 300 Kč | 16 000 až 21 500 Kč |
+| Web s rezervacemi, 1 stránka | 19 900 Kč | 19 900 až 26 000 Kč |
+
+### Co udělat
+
+1. Příplatky a texty položek (CS + EN) na jednom místě v obsahu webu, základ číst z `priceFrom` ve `services.yaml`.
+2. Výpočet součtu a rozpětí jako čistá funkce v `src/lib/` s testy podle tabulky výše.
+3. Stránka v obou jazycích, vše na jedné obrazovce: typ webu, počet stránek 1 až 10, zaškrtávací položky s viditelnými příplatky a rozpětí, které se hned přepočítává a na mobilu zůstává dole na očích.
+4. Aplikace na míru ukáže jen „od 39 900 Kč“ (z `priceFrom`) a odkaz na konzultaci. Na konzultaci odkáže i více než 10 stránek a e-shop.
+5. Pod výsledkem poznámka: přesná cena po konzultaci, zaváděcí sleva 15 % není započítaná, doména a hosting se platí zvlášť.
+6. „Poslat poptávku“ otevře kontaktní formulář s vybranou službou a předvyplněnou zprávou (výběr a zobrazené rozpětí), kterou jde upravit. Serverová akce se nemění.
+7. Bez JavaScriptu se místo kalkulačky ukáže obyčejný ceník.
+8. Odkazy pod kartami služeb a v odpovědi o ceně, doplnit spec (§ 1 ceny, § 2 sitemap).
+
+Mimo rozsah: změna karet služeb, kalkulace aplikací a e-shopů, ukládání výběru.
+
+### Hotovo, když
+
+- [ ] výpočet odpovídá tabulce a pokrývají ho testy
+- [ ] stránka funguje v češtině i angličtině a přepínač jazyka vede na její protějšek
+- [ ] poptávka z kalkulačky dorazí e-mailem s výběrem a rozpětím
+- [ ] jde ovládat klávesnicí a změnu ceny oznámí čtečka obrazovky
+- [ ] rozpětí je na mobilu vidět a nic nezakrývá, ani při šířce 320 px
+- [ ] bez JavaScriptu je vidět ceník
+- [ ] spec odpovídá implementaci

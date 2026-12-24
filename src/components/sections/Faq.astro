@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getDictionary, type Locale } from "../../i18n";
+import { getPath } from "../../i18n/routes";
 import { formatPrice } from "../../lib/price";
 import Section from "../Section.astro";
 
@@ -26,7 +27,7 @@ function fillPrices(answer: string): string {
 
 <Section id="faq" title={dictionary.faq.title}>
 	<div>
-		{dictionary.faq.items.map(({ question, answer }) => (
+		{dictionary.faq.items.map(({ question, answer, calculatorLink }) => (
 			<details
 				data-reveal
 				class="group border-b border-line first:border-t"
@@ -51,6 +52,17 @@ function fillPrices(answer: string): string {
 				<div class="min-h-0 overflow-hidden">
 					<p class="max-w-[60ch] pb-6 md:pb-8">
 						{fillPrices(answer)}
+						{calculatorLink && (
+							<>
+								{" "}
+								<a
+									href={getPath("calculator", locale)}
+									class="font-semibold text-accent link-underline"
+								>
+									{calculatorLink}
+								</a>
+							</>
+						)}
 					</p>
 				</div>
 			</details>

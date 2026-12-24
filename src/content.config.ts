@@ -17,6 +17,18 @@ const services = defineCollection({
 		priceFrom: z.number().int().positive(),
 		features: localized(z.array(z.string())),
 		order: z.number().int(),
+		// The scope of some services is too open for the price calculator.
+		isEstimable: z.boolean().default(true),
+	}),
+});
+
+const extras = defineCollection({
+	loader: file("src/content/extras.yaml"),
+	schema: z.object({
+		title: localized(z.string()),
+		price: z.number().int().nonnegative(),
+		pricePerSubpage: z.number().int().nonnegative().default(0),
+		order: z.number().int(),
 	}),
 });
 
@@ -55,4 +67,4 @@ const projects = defineCollection({
 		}),
 });
 
-export const collections = { services, projects };
+export const collections = { services, extras, projects };
