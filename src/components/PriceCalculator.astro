@@ -63,7 +63,7 @@ const clientTexts = toInlineJson({
 							data-label={service.data.title[locale]}
 							data-price={service.data.priceFrom}
 							data-estimable={service.data.isEstimable}
-							class="size-5 shrink-0 accent-accent outline-none"
+							class="size-5 shrink-0 accent-accent outline-none max-lg:scroll-mb-48"
 						/>
 						<span class="flex flex-1 flex-wrap justify-between gap-x-4">
 							<span class="font-semibold">
@@ -106,7 +106,7 @@ const clientTexts = toInlineJson({
 					aria-describedby="page-count-hint"
 					data-price={subpage.data.price}
 					data-price-per-subpage={subpage.data.pricePerSubpage}
-					class="mt-2 h-11 w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+					class="mt-2 max-lg:scroll-mb-48 h-11 w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
 				/>
 				<p class="mt-1">
 					+ {formatPrice(subpage.data.pricePerSubpage, locale)}{" "}
@@ -131,7 +131,7 @@ const clientTexts = toInlineJson({
 								data-label={data.title[locale]}
 								data-price={data.price}
 								data-price-per-subpage={data.pricePerSubpage}
-								class="mt-0.5 size-5 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+								class="mt-0.5 max-lg:scroll-mb-48 size-5 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
 							/>
 							<span class="flex flex-1 flex-wrap justify-between gap-x-4">
 								<span class="font-semibold">
@@ -162,7 +162,8 @@ const clientTexts = toInlineJson({
 		</p>
 	</form>
 
-	{/* On phones the price sticks to the bottom edge while the options scroll above it. */}
+	{/* On phones the price sticks to the bottom edge while the options scroll above it. The inputs
+	    have a scroll margin (scroll-mb) so that keyboard focus never ends up behind it. */}
 	<div class="sticky bottom-0 z-10 -mx-6 mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line bg-surface px-6 py-4 lg:top-[calc(var(--header-height)+1.5rem)] lg:bottom-auto lg:mx-0 lg:mt-0 lg:flex-col lg:items-start lg:self-start lg:border-t-0 lg:p-8">
 		<div>
 			<p id="estimate-label" class="text-muted">
@@ -230,7 +231,7 @@ const clientTexts = toInlineJson({
 <script>
 	import type { Locale } from "../i18n";
 	import type { Dictionary } from "../i18n/cs";
-	import { mergeSummary } from "../lib/contact/prefill";
+	import { mergeSummary, type Summary } from "../lib/contact/prefill";
 	import { estimatePriceRange, type Surcharge } from "../lib/estimate";
 	import { formatPrice, formatPriceRange } from "../lib/price";
 
@@ -281,7 +282,12 @@ const clientTexts = toInlineJson({
 	);
 	const locale = document.documentElement.lang as Locale;
 
-	let lastSummary = "";
+	const summaryLabels = [
+		texts.summary.type,
+		texts.pageCount,
+		texts.summary.extras,
+		texts.resultLabel,
+	];
 
 	function readSurcharge({ dataset }: HTMLInputElement): Surcharge {
 		return {
@@ -342,35 +348,32 @@ const clientTexts = toInlineJson({
 		}
 	}
 
-	function buildSummary(service: HTMLInputElement): string {
-		if (!isEstimable(service)) return "";
-		const extraLabels = selectedExtras().map(
-			({ dataset }) => dataset.label,
-		);
-		return [
-			`${texts.summary.heading}:`,
-			`${texts.summary.type}: ${service.dataset.label}`,
-			`${texts.pageCount}: ${pageCountInput.value}`,
-			extraLabels.length > 0 &&
-				`${texts.summary.extras}: ${extraLabels.join(", ")}`,
-			`${texts.resultLabel}: ${priceText(service)}`,
-		]
-			.filter(Boolean)
-			.join("\n");
+	function buildSummary(service: HTMLInputElement): Summary {
+		const { heading, type, extras } = texts.summary;
+		if (!isEstimable(service)) return { heading, details: [] };
+
+		const extraLabels = selectedExtras()
+			.map(({ dataset }) => dataset.label)
+			.join(", ");
+		const details = [
+			{ label: type, value: service.dataset.label ?? "" },
+			{ label: texts.pageCount, value: pageCountInput.value },
+			{ label: extras, value: extraLabels },
+			{ label: texts.resultLabel, value: priceText(service) },
+		];
+		return { heading, details: details.filter(({ value }) => value) };
 	}
 
 	function prefillContactForm(): void {
 		const service = selectedService();
-		const summary = buildSummary(service);
 		serviceSelect.value = service.value;
 		messageField.value = mergeSummary(
 			messageField.value,
-			lastSummary,
-			summary,
+			buildSummary(service),
+			summaryLabels,
 		);
 		// Setting the value moves the caret to the end, below the summary.
 		messageField.setSelectionRange(0, 0);
-		lastSummary = summary;
 		// The contact form clears a field's error on input, which scripted changes do not fire.
 		for (const field of [serviceSelect, messageField]) {
 			field.dispatchEvent(new Event("input", { bubbles: true }));
