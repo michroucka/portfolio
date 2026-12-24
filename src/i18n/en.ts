@@ -61,7 +61,6 @@ export const en: Dictionary = {
 			text: "The first three clients get 15% off the total price in exchange for a short testimonial and permission to show the project in my portfolio.",
 		},
 		priceNote: "I will give you an exact price after a free consultation.",
-		calculatorLink: "Estimate your price",
 		somethingElse: "Need something else?",
 		somethingElseLink: "Get in touch",
 	},
@@ -210,7 +209,7 @@ export const en: Dictionary = {
 			{
 				question: "How much will it cost?",
 				answer: "A business website starts at {presentation-website}, a website with bookings at {website-with-system} and an application at {custom-application}. It depends on the scope. You get the exact price in the proposal, before I start.",
-				calculatorLink: "Estimate your price",
+				showsCalculatorHint: true,
 			},
 			{
 				question: "How long does it take?",
@@ -239,6 +238,11 @@ export const en: Dictionary = {
 		],
 	},
 	calculator: {
+		hint: {
+			before: "You can estimate the price with the ",
+			link: "calculator",
+			after: ".",
+		},
 		title: "How much will your website cost?",
 		metaTitle: "Website price calculator",
 		description:

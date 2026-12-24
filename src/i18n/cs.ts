@@ -60,7 +60,6 @@ export const cs = {
 			discount: "\u221215\u00a0%",
 			text: "První tři klienti získají slevu 15\u00a0% z celkové ceny výměnou za krátkou referenci a souhlas s ukázkou projektu v mém portfoliu.",
 		},
-		calculatorLink: "Spočítat si přibližnou cenu",
 		somethingElse: "Potřebujete něco jiného?",
 		somethingElseLink: "Napište mi",
 	},
@@ -209,7 +208,7 @@ export const cs = {
 			{
 				question: "Kolik to bude stát?",
 				answer: "Prezentační web začíná na {presentation-website}, web s rezervacemi na {website-with-system} a aplikace na {custom-application}. Záleží na rozsahu. Přesnou cenu dostanete v nabídce, ještě než začnu.",
-				calculatorLink: "Spočítat si přibližnou cenu",
+				showsCalculatorHint: true,
 			},
 			{
 				question: "Jak dlouho to trvá?",
@@ -239,6 +238,11 @@ export const cs = {
 		],
 	},
 	calculator: {
+		hint: {
+			before: "Přibližnou cenu si můžete spočítat pomocí ",
+			link: "kalkulačky",
+			after: ".",
+		},
 		title: "Kolik bude stát váš web?",
 		metaTitle: "Kalkulačka ceny webu",
 		description:
