@@ -1,12 +1,21 @@
-// Puts the current summary into the message without losing what the visitor has typed:
-// a summary from an earlier click is replaced, anything else stays below the new one.
+const SEPARATOR = "---";
+
+function summaryBlock(summary: string): string {
+	return `${SEPARATOR}\n${summary}`;
+}
+
+// Puts the summary under a separator, below the visitor's own text. The message starts with
+// an empty line when there is no text yet, so it is clear where to write.
+// A summary from an earlier click is replaced.
 export function mergeSummary(
 	message: string,
 	previousSummary: string,
 	summary: string,
 ): string {
 	const ownText = (
-		previousSummary ? message.replace(previousSummary, () => "") : message
+		previousSummary
+			? message.replace(summaryBlock(previousSummary), () => "")
+			: message
 	).trim();
-	return [summary, ownText].filter(Boolean).join("\n\n");
+	return summary ? `${ownText}\n\n${summaryBlock(summary)}` : ownText;
 }

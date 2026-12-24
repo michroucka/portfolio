@@ -4,29 +4,29 @@ import { mergeSummary } from "./prefill";
 describe("mergeSummary", () => {
 	it.each([
 		{
-			name: "fills an empty message",
+			name: "leaves an empty line for the visitor in an empty message",
 			message: "",
 			previous: "",
 			summary: "Estimate A",
-			expected: "Estimate A",
+			expected: "\n\n---\nEstimate A",
 		},
 		{
-			name: "keeps the visitor's own text below the summary",
+			name: "keeps the visitor's own text above the summary",
 			message: "Hello",
 			previous: "",
 			summary: "Estimate A",
-			expected: "Estimate A\n\nHello",
+			expected: "Hello\n\n---\nEstimate A",
 		},
 		{
 			name: "replaces the summary of an earlier click",
-			message: "Estimate A\n\nHello",
+			message: "Hello\n\n---\nEstimate A",
 			previous: "Estimate A",
 			summary: "Estimate B",
-			expected: "Estimate B\n\nHello",
+			expected: "Hello\n\n---\nEstimate B",
 		},
 		{
 			name: "removes the earlier summary when there is no new one",
-			message: "Estimate A\n\nHello",
+			message: "Hello\n\n---\nEstimate A",
 			previous: "Estimate A",
 			summary: "",
 			expected: "Hello",
@@ -36,7 +36,7 @@ describe("mergeSummary", () => {
 			message: "Estimate A, but cheaper",
 			previous: "Estimate A\nPages: 1",
 			summary: "Estimate B",
-			expected: "Estimate B\n\nEstimate A, but cheaper",
+			expected: "Estimate A, but cheaper\n\n---\nEstimate B",
 		},
 	])("$name", ({ message, previous, summary, expected }) => {
 		expect(mergeSummary(message, previous, summary)).toBe(expected);

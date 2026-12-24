@@ -368,6 +368,8 @@ const clientTexts = toInlineJson({
 			lastSummary,
 			summary,
 		);
+		// Setting the value moves the caret to the end, below the summary.
+		messageField.setSelectionRange(0, 0);
 		lastSummary = summary;
 		// The contact form clears a field's error on input, which scripted changes do not fire.
 		for (const field of [serviceSelect, messageField]) {

@@ -232,8 +232,8 @@ Pod formulářem: informace o zpracování osobních údajů s odkazem na GDPR s
 (bez checkboxu – právní titul oprávněný zájem; ověřit při psaní textu GDPR).
 
 ### Předvyplnění z kalkulačky
-Kalkulačka má kontaktní formulář na stejné stránce. „Poslat poptávku“ v něm vybere službu a na začátek zprávy vloží
-výběr a rozpětí. Opakované kliknutí nahradí předchozí výběr a vlastní text návštěvníka zachová.
+Kalkulačka má kontaktní formulář na stejné stránce. „Poslat poptávku“ v něm vybere službu a do zprávy vloží
+prázdný řádek, oddělovač `---` a pod něj výběr a rozpětí, aby bylo jasné, kam psát. Opakované kliknutí nahradí předchozí výběr a vlastní text návštěvníka zachová.
 
 ### Tok
 1. Klientský skript odešle formulář přes `actions.contact(new FormData(form))` – stránka se
