@@ -54,6 +54,7 @@ export const cs = {
 	services: {
 		title: "Služby",
 		priceFrom: "od",
+		calculatorCta: "Spočítat přibližnou cenu",
 		priceNote: "Přesnou cenu vám řeknu po nezávazné konzultaci.",
 		launchOffer: {
 			title: "Zaváděcí nabídka",

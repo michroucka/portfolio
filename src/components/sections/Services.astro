@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getDictionary, type Locale } from "../../i18n";
+import { getPath } from "../../i18n/routes";
 import { getSectionHref } from "../../lib/sections";
-import CalculatorHint from "../CalculatorHint.astro";
 import ServiceCard from "../cards/ServiceCard.astro";
 import Section from "../Section.astro";
 
@@ -21,6 +21,11 @@ const dictionary = getDictionary(locale);
 			<ServiceCard service={service} locale={locale} />
 		))}
 	</div>
+	<div data-reveal class="mt-8">
+		<a href={getPath("calculator", locale)} class="button-secondary">
+			{dictionary.services.calculatorCta}
+		</a>
+	</div>
 	<div
 		data-reveal
 		class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
@@ -38,8 +43,7 @@ const dictionary = getDictionary(locale);
 		</div>
 	</div>
 	<p data-reveal class="mt-8">
-		{dictionary.services.priceNote}{" "}
-		<CalculatorHint hint={dictionary.calculator.hint} locale={locale} />
+		{dictionary.services.priceNote}
 	</p>
 	<p data-reveal class="mt-4">
 		{dictionary.services.somethingElse}{" "}

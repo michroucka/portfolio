@@ -55,6 +55,7 @@ export const en: Dictionary = {
 	services: {
 		title: "Services",
 		priceFrom: "from",
+		calculatorCta: "Estimate your price",
 		launchOffer: {
 			title: "Launch offer",
 			discount: "\u221215%",
