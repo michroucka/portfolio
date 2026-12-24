@@ -280,6 +280,11 @@ export const cs = {
 			text: "První tři klienti získají slevu 15\u00a0%.",
 			link: "Víc o nabídce",
 		},
+		calculatorHint: {
+			before: "Nevíte, kolik by web stál? Naklikejte si ho v ",
+			link: "kalkulačce",
+			after: " a výběr mi pošlete rovnou s poptávkou.",
+		},
 		emailLabel: "E-mail",
 		phoneLabel: "Telefon",
 		form: {

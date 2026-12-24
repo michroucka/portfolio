@@ -35,7 +35,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 - **Kalkulačka:** na `/kalkulacka` si návštěvník nakliká typ webu, počet stránek a doplňky a vidí přibližné rozpětí
   (součet až součet + 30 %, zaokrouhleno na 500 Kč, nikdy pod cenou na kartě služby). Cílem je víc poptávek a lépe
   popsaných, proto je výsledek vidět bez e-mailu a vede do kontaktního formuláře. Aplikace, e-shop a web nad 10 stránek
-  se nepočítají, odkazují na konzultaci. Odkaz je pod službami a v častých otázkách, v navigaci ne.
+  se nepočítají, odkazují na konzultaci. Odkaz je pod službami, v častých otázkách a u kontaktního formuláře, v navigaci ne.
 - **Reference:** projekt Nohy v cajku (pedicure-web) jako case study, ne samostatná sekce recenzí. Case study je bez citátu klientky.
   Sekce „Reference“ se přidá až při 2–3 zakázkách.
 - **Zaváděcí nabídka:** první tři klienti mají slevu 15 % z celkové ceny výměnou za krátkou referenci a souhlas

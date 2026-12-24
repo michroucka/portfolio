@@ -56,7 +56,10 @@ function fillPrices(answer: string): string {
 							{showsCalculatorHint && (
 								<>
 									{" "}
-									<CalculatorHint locale={locale} />
+									<CalculatorHint
+										hint={dictionary.calculator.hint}
+										locale={locale}
+									/>
 								</>
 							)}
 						</p>

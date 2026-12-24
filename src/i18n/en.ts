@@ -280,6 +280,11 @@ export const en: Dictionary = {
 			text: "The first three clients get 15% off.",
 			link: "About the offer",
 		},
+		calculatorHint: {
+			before: "Not sure what a website would cost? Put it together in the ",
+			link: "calculator",
+			after: " and send me your selection with the enquiry.",
+		},
 		emailLabel: "Email",
 		phoneLabel: "Phone",
 		form: {

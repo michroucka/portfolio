@@ -38,7 +38,8 @@ const dictionary = getDictionary(locale);
 		</div>
 	</div>
 	<p data-reveal class="mt-8">
-		{dictionary.services.priceNote} <CalculatorHint locale={locale} />
+		{dictionary.services.priceNote}{" "}
+		<CalculatorHint hint={dictionary.calculator.hint} locale={locale} />
 	</p>
 	<p data-reveal class="mt-4">
 		{dictionary.services.somethingElse}{" "}

@@ -7,14 +7,17 @@ import { getSectionHref } from "../../lib/sections";
 import { contactFormMessages, toInlineJson } from "../../lib/contact/messages";
 import { findServiceMismatch } from "../../lib/contact/schema";
 import { siteDetails, telHref } from "../../lib/site";
+import CalculatorHint from "../CalculatorHint.astro";
 import Section from "../Section.astro";
 
 interface Props {
 	services: CollectionEntry<"services">[];
 	locale: Locale;
+	/** Left out on the calculator page, where the link would lead to itself. */
+	showsCalculatorHint?: boolean;
 }
 
-const { services, locale } = Astro.props;
+const { services, locale, showsCalculatorHint = false } = Astro.props;
 const dictionary = getDictionary(locale);
 const { email, phone } = siteDetails;
 const [emailName, emailDomain] = email.split("@");
@@ -43,6 +46,14 @@ const messagesJson = toInlineJson(
 					{dictionary.contact.launchOffer.link}
 				</a>
 			</p>
+			{showsCalculatorHint && (
+				<p class="mt-4 max-w-[60ch]">
+					<CalculatorHint
+						hint={dictionary.contact.calculatorHint}
+						locale={locale}
+					/>
+				</p>
+			)}
 			<dl class="mt-8 grid gap-4">
 				<div>
 					<dt class="text-muted">{dictionary.contact.emailLabel}</dt>
