@@ -1,6 +1,6 @@
 import type { Locale } from "./index";
 
-export const pages = ["home", "project", "privacy"] as const;
+export const pages = ["home", "project", "calculator", "privacy"] as const;
 
 export type Page = (typeof pages)[number];
 
@@ -18,6 +18,10 @@ const routes: Record<Page, Record<Locale, string>> = {
 	project: {
 		cs: `/projekty/${slugToken}/`,
 		en: `/en/projects/${slugToken}/`,
+	},
+	calculator: {
+		cs: "/kalkulacka/",
+		en: "/en/calculator/",
 	},
 	privacy: {
 		cs: "/ochrana-osobnich-udaju/",

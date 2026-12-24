@@ -21,6 +21,18 @@ describe("getPath", () => {
 			expected: "/en/projects/nohy-v-cajku/",
 		},
 		{
+			page: "calculator",
+			locale: "cs",
+			params: undefined,
+			expected: "/kalkulacka/",
+		},
+		{
+			page: "calculator",
+			locale: "en",
+			params: undefined,
+			expected: "/en/calculator/",
+		},
+		{
 			page: "privacy",
 			locale: "cs",
 			params: undefined,

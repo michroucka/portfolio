@@ -18,7 +18,7 @@ the only server part is the contact form action running as a Vercel Function.
 - `src/middleware.ts` – Czech typography (no-break spaces after one-letter words), runs at build time
 - `src/i18n/` – dictionaries (`cs.ts` is the source, `en.ts` must match its shape) and the translated route map
 - `src/lib/` – plain TypeScript helpers with Vitest tests next to them
-- `src/content/`, `src/content.config.ts` – content collections (services, case studies)
+- `src/content/`, `src/content.config.ts` – content collections (services, calculator extras, case studies)
 - `src/styles/global.css` – design tokens (`@theme`) and shared utilities
 - `public/` – fonts, favicons, web manifest
 - `brand/` – brand assets and their sources; the web uses copies in `public/` and inline SVG

@@ -32,7 +32,7 @@ const menuIconSize = "1.75em";
 			<Logo class={logoClasses} />
 		</a>
 
-		<div class="hidden lg:flex items-center gap-5">
+		<div class="hidden lg:flex items-center gap-6 xl:gap-9">
 			<nav
 				aria-label={dictionary.header.navigation}
 				class="relative flex items-center gap-6 whitespace-nowrap text-base font-stretch-expanded font-semibold xl:gap-9 xl:text-nav"
@@ -119,7 +119,7 @@ const menuIconSize = "1.75em";
 		<nav
 			aria-label={dictionary.header.navigation}
 			class:list={[
-				"flex flex-col text-2xl font-stretch-expanded font-semibold",
+				"flex flex-col text-lg font-stretch-expanded font-semibold",
 				pageContainer,
 			]}
 		>
@@ -130,7 +130,7 @@ const menuIconSize = "1.75em";
 					class="flex items-center justify-between py-4"
 				>
 					{dictionary.nav[section]}
-					<span aria-hidden="true" class="text-3xl">
+					<span aria-hidden="true" class="text-xl">
 						›
 					</span>
 				</a>

@@ -1,0 +1,387 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getDictionary, type Locale } from "../i18n";
+import { toInlineJson } from "../lib/contact/messages";
+import { estimatePriceRange, MAX_PAGE_COUNT } from "../lib/estimate";
+import { formatPrice, formatPriceRange } from "../lib/price";
+
+interface Props {
+	services: CollectionEntry<"services">[];
+	extras: CollectionEntry<"extras">[];
+	locale: Locale;
+}
+
+const { services, extras, locale } = Astro.props;
+const dictionary = getDictionary(locale);
+const { calculator } = dictionary;
+
+const subpage = extras.find(({ id }) => id === "subpage");
+const [defaultService] = services;
+if (!subpage || !defaultService?.data.isEstimable) {
+	throw new Error(
+		"The calculator needs the subpage extra and an estimable first service",
+	);
+}
+const optionalExtras = extras.filter((extra) => extra !== subpage);
+
+function priceFromLabel(amount: number): string {
+	return `${dictionary.services.priceFrom} ${formatPrice(amount, locale)}`;
+}
+
+const initialRange = estimatePriceRange({
+	basePrice: defaultService.data.priceFrom,
+	pageCount: 1,
+	surcharges: [],
+});
+const clientTexts = toInlineJson({
+	sendInquiry: calculator.sendInquiry,
+	arrangeConsultation: calculator.arrangeConsultation,
+	priceFrom: dictionary.services.priceFrom,
+	pageCount: calculator.pageCount,
+	resultLabel: calculator.resultLabel,
+	summary: calculator.summary,
+});
+---
+
+<script type="application/json" data-calculator-texts set:html={clientTexts} />
+<div
+	data-calculator
+	class="mt-12 lg:grid lg:grid-cols-[2fr_1fr] lg:gap-x-12 noscript:hidden"
+>
+	{/* Browsers restore form state on reload, which would not match the prerendered price. */}
+	<form autocomplete="off" class="grid gap-12" data-calculator-form>
+		<fieldset>
+			<legend class="calculator-legend">{calculator.typeLegend}</legend>
+			<div class="grid gap-3">
+				{services.map((service) => (
+					<label class="flex cursor-pointer items-center gap-4 border border-input p-4 transition-colors hover:border-foreground has-checked:border-accent has-checked:bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+						<input
+							type="radio"
+							name="service"
+							value={service.id}
+							checked={service === defaultService}
+							data-label={service.data.title[locale]}
+							data-price={service.data.priceFrom}
+							data-estimable={service.data.isEstimable}
+							class="size-5 shrink-0 accent-accent outline-none max-lg:scroll-mb-48"
+						/>
+						<span class="flex flex-1 flex-wrap justify-between gap-x-4">
+							<span class="font-semibold">
+								{service.data.title[locale]}
+							</span>
+							<span class="whitespace-nowrap text-muted">
+								{priceFromLabel(service.data.priceFrom)}
+							</span>
+						</span>
+					</label>
+				))}
+			</div>
+		</fieldset>
+
+		<div class="grid gap-12" data-estimable-options>
+			<div>
+				<div class="flex items-baseline justify-between gap-4">
+					<label
+						for="page-count"
+						class="text-xl font-semibold font-stretch-expanded"
+					>
+						{calculator.pageCount}
+					</label>
+					<output
+						for="page-count"
+						aria-live="off"
+						data-page-count
+						class="text-xl font-semibold text-accent tabular-nums font-stretch-expanded"
+					>
+						1
+					</output>
+				</div>
+				<input
+					type="range"
+					id="page-count"
+					name="pageCount"
+					min="1"
+					max={MAX_PAGE_COUNT}
+					value="1"
+					aria-describedby="page-count-hint"
+					data-price={subpage.data.price}
+					data-price-per-subpage={subpage.data.pricePerSubpage}
+					class="mt-2 max-lg:scroll-mb-48 h-11 w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+				/>
+				<p class="mt-1">
+					+ {formatPrice(subpage.data.pricePerSubpage, locale)}{" "}
+					{calculator.perSubpage}
+				</p>
+				<p id="page-count-hint" class="mt-2 max-w-prose text-muted">
+					{calculator.pageCountHint}
+				</p>
+			</div>
+
+			<fieldset>
+				<legend class="calculator-legend">
+					{calculator.extrasLegend}
+				</legend>
+				<div>
+					{optionalExtras.map(({ id, data }) => (
+						<label class="flex cursor-pointer items-start gap-4 border-b border-line py-4 transition-colors first:border-t hover:text-accent">
+							<input
+								type="checkbox"
+								name="extras"
+								value={id}
+								data-label={data.title[locale]}
+								data-price={data.price}
+								data-price-per-subpage={data.pricePerSubpage}
+								class="mt-0.5 max-lg:scroll-mb-48 size-5 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+							/>
+							<span class="flex flex-1 flex-wrap justify-between gap-x-4">
+								<span class="font-semibold">
+									{data.title[locale]}
+								</span>
+								<span class="text-muted">
+									+ {formatPrice(data.price, locale)}
+									{data.pricePerSubpage > 0 && (
+										<span class="block">
+											+{" "}
+											{formatPrice(
+												data.pricePerSubpage,
+												locale,
+											)}{" "}
+											{calculator.perSubpage}
+										</span>
+									)}
+								</span>
+							</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<p class="max-w-prose">{calculator.included}</p>
+		</div>
+		<p class="max-w-prose text-lg" data-consultation-only hidden>
+			{calculator.consultationOnly}
+		</p>
+	</form>
+
+	{/* On phones the price sticks to the bottom edge while the options scroll above it. The inputs
+	    have a scroll margin (scroll-mb) so that keyboard focus never ends up behind it. */}
+	<div class="sticky bottom-0 z-10 -mx-6 mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line bg-surface px-6 py-4 lg:top-[calc(var(--header-height)+1.5rem)] lg:bottom-auto lg:mx-0 lg:mt-0 lg:flex-col lg:items-start lg:self-start lg:border-t-0 lg:p-8">
+		<div>
+			<p id="estimate-label" class="text-muted">
+				{calculator.resultLabel}
+			</p>
+			<output
+				aria-labelledby="estimate-label"
+				data-estimate
+				class="block text-lg font-semibold text-accent font-stretch-expanded sm:text-xl"
+			>
+				{formatPriceRange(initialRange, locale)}
+			</output>
+		</div>
+		<a href="#contact" class="button-primary lg:mt-4" data-send-estimate>
+			{calculator.sendInquiry}
+		</a>
+	</div>
+</div>
+
+<noscript>
+	<h2 class="mt-12 text-2xl">{calculator.priceListTitle}</h2>
+	<dl class="mt-6">
+		{services.map(({ data }) => (
+			<div class="price-list-row">
+				<dt class="font-semibold">{data.title[locale]}</dt>
+				<dd>{priceFromLabel(data.priceFrom)}</dd>
+			</div>
+		))}
+		{extras.map(({ data }) => (
+			<div class="price-list-row">
+				<dt class="font-semibold">{data.title[locale]}</dt>
+				<dd>
+					{[
+						data.price > 0 && formatPrice(data.price, locale),
+						data.pricePerSubpage > 0 &&
+							`${formatPrice(data.pricePerSubpage, locale)} ${calculator.perSubpage}`,
+					]
+						.filter(Boolean)
+						.join(" + ")}
+				</dd>
+			</div>
+		))}
+	</dl>
+	<p class="mt-6 max-w-prose">{calculator.included}</p>
+</noscript>
+
+<ul class="mt-8 max-w-prose list-disc space-y-2 ps-5 text-muted marker:text-accent">
+	{calculator.notes.map((note) => (
+		<li>{note}</li>
+	))}
+</ul>
+
+<style>
+	@reference "../styles/global.css";
+
+	.calculator-legend {
+		@apply mb-4 text-xl font-semibold font-stretch-expanded;
+	}
+
+	.price-list-row {
+		@apply flex flex-wrap justify-between gap-x-4 border-b border-line py-3;
+	}
+</style>
+
+<script>
+	import type { Locale } from "../i18n";
+	import type { Dictionary } from "../i18n/cs";
+	import { mergeSummary, type Summary } from "../lib/contact/prefill";
+	import { estimatePriceRange, type Surcharge } from "../lib/estimate";
+	import { formatPrice, formatPriceRange } from "../lib/price";
+
+	type CalculatorTexts = Pick<
+		Dictionary["calculator"],
+		| "sendInquiry"
+		| "arrangeConsultation"
+		| "pageCount"
+		| "resultLabel"
+		| "summary"
+	> & { priceFrom: string };
+
+	function requireElement<T extends Element>(
+		selector: string,
+		type: new () => T,
+	): T {
+		const element = document.querySelector(selector);
+		if (!(element instanceof type)) {
+			throw new Error(`Calculator element ${selector} not found`);
+		}
+		return element;
+	}
+
+	const form = requireElement("[data-calculator-form]", HTMLFormElement);
+	const pageCountInput = requireElement("#page-count", HTMLInputElement);
+	const pageCountOutput = requireElement(
+		"[data-page-count]",
+		HTMLOutputElement,
+	);
+	const estimateOutput = requireElement("[data-estimate]", HTMLOutputElement);
+	const estimableOptions = requireElement(
+		"[data-estimable-options]",
+		HTMLElement,
+	);
+	const consultationOnly = requireElement(
+		"[data-consultation-only]",
+		HTMLElement,
+	);
+	const sendLink = requireElement("[data-send-estimate]", HTMLAnchorElement);
+	const serviceSelect = requireElement("#contact-service", HTMLSelectElement);
+	const messageField = requireElement(
+		"#contact-message",
+		HTMLTextAreaElement,
+	);
+	const texts: CalculatorTexts = JSON.parse(
+		requireElement("[data-calculator-texts]", HTMLScriptElement)
+			.textContent ?? "",
+	);
+	const locale = document.documentElement.lang as Locale;
+
+	const summaryLabels = [
+		texts.summary.type,
+		texts.pageCount,
+		texts.summary.extras,
+		texts.resultLabel,
+	];
+
+	function readSurcharge({ dataset }: HTMLInputElement): Surcharge {
+		return {
+			price: Number(dataset.price),
+			pricePerSubpage: Number(dataset.pricePerSubpage),
+		};
+	}
+
+	function selectedService(): HTMLInputElement {
+		return requireElement(
+			'input[name="service"]:checked',
+			HTMLInputElement,
+		);
+	}
+
+	function selectedExtras(): HTMLInputElement[] {
+		return [
+			...form.querySelectorAll<HTMLInputElement>(
+				'input[name="extras"]:checked',
+			),
+		];
+	}
+
+	function isEstimable(service: HTMLInputElement): boolean {
+		return service.dataset.estimable === "true";
+	}
+
+	function priceText(service: HTMLInputElement): string {
+		const basePrice = Number(service.dataset.price);
+		if (!isEstimable(service)) {
+			return `${texts.priceFrom} ${formatPrice(basePrice, locale)}`;
+		}
+		const range = estimatePriceRange({
+			basePrice,
+			pageCount: pageCountInput.valueAsNumber,
+			surcharges: [pageCountInput, ...selectedExtras()].map(
+				readSurcharge,
+			),
+		});
+		return formatPriceRange(range, locale);
+	}
+
+	function render(): void {
+		const service = selectedService();
+		const estimable = isEstimable(service);
+
+		pageCountOutput.textContent = pageCountInput.value;
+		estimableOptions.hidden = !estimable;
+		consultationOnly.hidden = estimable;
+		sendLink.textContent = estimable
+			? texts.sendInquiry
+			: texts.arrangeConsultation;
+
+		// Writing the same text again would make screen readers repeat it.
+		const price = priceText(service);
+		if (estimateOutput.textContent?.trim() !== price) {
+			estimateOutput.textContent = price;
+		}
+	}
+
+	function buildSummary(service: HTMLInputElement): Summary {
+		const { heading, type, extras } = texts.summary;
+		if (!isEstimable(service)) return { heading, details: [] };
+
+		const extraLabels = selectedExtras()
+			.map(({ dataset }) => dataset.label)
+			.join(", ");
+		const details = [
+			{ label: type, value: service.dataset.label ?? "" },
+			{ label: texts.pageCount, value: pageCountInput.value },
+			{ label: extras, value: extraLabels },
+			{ label: texts.resultLabel, value: priceText(service) },
+		];
+		return { heading, details: details.filter(({ value }) => value) };
+	}
+
+	function prefillContactForm(): void {
+		const service = selectedService();
+		serviceSelect.value = service.value;
+		messageField.value = mergeSummary(
+			messageField.value,
+			buildSummary(service),
+			summaryLabels,
+		);
+		// Setting the value moves the caret to the end, below the summary.
+		messageField.setSelectionRange(0, 0);
+		// The contact form clears a field's error on input, which scripted changes do not fire.
+		for (const field of [serviceSelect, messageField]) {
+			field.dispatchEvent(new Event("input", { bubbles: true }));
+		}
+	}
+
+	form.addEventListener("input", render);
+	form.addEventListener("submit", (event) => event.preventDefault());
+	sendLink.addEventListener("click", prefillContactForm);
+	render();
+</script>

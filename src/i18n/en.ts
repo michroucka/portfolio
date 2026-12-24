@@ -55,6 +55,7 @@ export const en: Dictionary = {
 	services: {
 		title: "Services",
 		priceFrom: "from",
+		calculatorCta: "Estimate your price",
 		launchOffer: {
 			title: "Launch offer",
 			discount: "\u221215%",
@@ -209,6 +210,7 @@ export const en: Dictionary = {
 			{
 				question: "How much will it cost?",
 				answer: "A business website starts at {presentation-website}, a website with bookings at {website-with-system} and an application at {custom-application}. It depends on the scope. You get the exact price in the proposal, before I start.",
+				showsCalculatorHint: true,
 			},
 			{
 				question: "How long does it take?",
@@ -236,12 +238,53 @@ export const en: Dictionary = {
 			},
 		],
 	},
+	calculator: {
+		hint: {
+			before: "You can estimate the price with the ",
+			link: "calculator",
+			after: ".",
+		},
+		title: "How much will your website cost?",
+		metaTitle: "Website price calculator",
+		description:
+			"Pick what your website should do and see an approximate price right away. No sign-up and no email needed.",
+		intro: "Pick what the website should do and see an approximate price right away. If it makes sense to you, send me your selection as an enquiry.",
+		typeLegend: "What you need",
+		pageCount: "Number of pages",
+		pageCountHint:
+			"One page holds about five parts, such as an introduction, services, prices, about you and contact. For more than ten pages or an online shop, I’ll give you a price after a consultation.",
+		extrasLegend: "What else the website should do",
+		perSubpage: "for each additional page",
+		included:
+			"The price always includes a custom design, easy use on phones and computers, fast loading, basic search engine setup, contact details, a map and opening hours.",
+		consultationOnly:
+			"The price of an application depends on what exactly it should solve, so there is no honest way to calculate it in advance. We’ll go through it together in a free consultation.",
+		resultLabel: "Approximate price",
+		sendInquiry: "Send an enquiry",
+		arrangeConsultation: "Arrange a consultation",
+		notes: [
+			"I will give you an exact price after a free consultation.",
+			"The 15% launch discount for the first three clients is not included here.",
+			"You pay for the domain and hosting separately, directly to the providers.",
+		],
+		priceListTitle: "Price list",
+		summary: {
+			heading: "Selection from the calculator",
+			type: "Type",
+			extras: "Extras",
+		},
+	},
 	contact: {
 		title: "Contact",
 		intro: "Write to me using the form, send an email or just give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
 		launchOffer: {
 			text: "The first three clients get 15% off.",
 			link: "About the offer",
+		},
+		calculatorHint: {
+			before: "Not sure what a website would cost? Put it together in the ",
+			link: "calculator",
+			after: " and send me your selection with the enquiry.",
 		},
 		emailLabel: "Email",
 		phoneLabel: "Phone",

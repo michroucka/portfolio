@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice } from "./price";
+import { formatPrice, formatPriceRange } from "./price";
 
 describe("formatPrice", () => {
 	describe("formats the price in Czech", () => {
@@ -40,5 +40,21 @@ describe("formatPrice", () => {
 				expect(formatPrice(amount, locale)).toBe(expected);
 			},
 		);
+	});
+});
+
+describe("formatPriceRange", () => {
+	it.each([
+		{ locale: "cs", from: "15 000", to: "20 000 Kč" },
+		{ locale: "en", from: "CZK 15,000", to: "20,000" },
+	] as const)("$locale: $from – $to", ({ locale, from, to }) => {
+		const text = formatPriceRange({ from: 15000, to: 20000 }, locale);
+		// The kind of space around the dash depends on the ICU version.
+		const [formattedFrom, formattedTo] = text
+			.replace(/\s/g, " ")
+			.split("–")
+			.map((part) => part.trim());
+		expect(formattedFrom).toBe(from);
+		expect(formattedTo).toBe(to);
 	});
 });
