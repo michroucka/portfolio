@@ -112,15 +112,17 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 
 | Parametr (k odladění) | Desktop | Telefon |
 |---|---|---|
-| Výška scény | 220vh | 180svh |
-| Otočení listu | 12–55 % | 8–55 % |
-| Start rezervace | 68 % | 65 % |
+| Výška scény | 420svh | 420svh |
+| Otočení listu | 6–34 % | 6–34 % |
+| Objednávání v telefonu | 44 % | 44 % (panel) |
+| Potvrzení | 62 % | panel zůstává |
+| Termín v kalendáři a oznámení | 80 % | 80 % |
 
-- Otočení i kroky 3 a 4 řídí scroll, aby se objednání nedalo přehlédnout. Uvnitř kroku běží krátké animace v čase. Výšku scény z tabulky bude potřeba zvětšit.
+- Otočení i kroky 3 a 4 řídí scroll, aby se objednání nedalo přehlédnout. Uvnitř kroku běží krátké animace v čase.
 - Na mobilu a tabletu je potvrzení v panelu (z verze 3 vyhovuje), na mobilu jen jeden den. Oznámení se tam přidá, pokud nezakryje novou kartu.
 - Každá karta ukazuje jméno a službu na všech šířkách. V úzkém sloupci se vynechá čas, ne služba.
-- Statická podoba (list nad kalendářem) platí bez JavaScriptu, při `prefers-reduced-motion`, bez podpory scroll timeline
-  a v nízkém okně (hranice kolem 700 px, doladit).
+- Statická podoba (list nad kalendářem) platí bez JavaScriptu, při `prefers-reduced-motion`
+  a v okně nižším než 40 em (640 px).
 - Když se otáčení na levném Androidu trhá, list místo toho vyjede nahoru.
 - Text slibuje jen to, co je vidět. Větu „místo i kontakt“ vypustit.
 
@@ -218,14 +220,21 @@ Poznámky k provedení:
 
 ### Úkol 4: Scéna s diářem
 
-**Nové soubory:** `sections/DiaryScene.astro`, `src/lib/diary.ts` a `diary.test.ts`
+**Nové soubory:** `sections/BookingScene.astro`, `src/lib/diary.ts` a `diary.test.ts`
 
-- [ ] Data termínů a výpočet pozic v `diary.ts`. Testy: pozice podle času, termíny se nepřekrývají, nová rezervace padne do volného místa.
-- [ ] Diář i kalendář se vykreslí při buildu. Čtečce se scéna popíše jednou větou, vnitřek je skrytý.
-- [ ] Otočení přes scroll timeline uvnitř `@supports`, zapsané bez zkratky `animation` (hlídá `verify-scroll-timelines`).
-- [ ] Objednání: velký telefon, potvrzení, přesun pozornosti na kalendář, nová karta a oznámení. Animuje se jen `transform` a `opacity`.
-- [ ] Jména v kartách nejsou nikdy uříznutá a oznámení nezakrývá novou kartu.
-- [ ] Rukopisné písmo hostované u nás, jen potřebné znaky, s licencí.
+- [x] Data termínů a výpočet pozic v `diary.ts`. Testy: pozice podle času, termíny se nepřekrývají, nová rezervace padne do volného místa.
+- [x] Diář i kalendář se vykreslí při buildu. Čtečce se scéna popíše jednou větou, vnitřek je skrytý.
+- [x] Otočení i kroky řídí malý skript podle posunutí (`getSceneState`), ne scroll timeline: funguje ve všech prohlížečích, jde i pozpátku a dá se testovat. O tom, jestli scéna běží, rozhoduje jen CSS.
+- [x] Objednání: velký telefon, potvrzení, přesun pozornosti na kalendář, nová karta a oznámení. Animuje se jen `transform` a `opacity`.
+- [x] Jména v kartách nejsou nikdy uříznutá a oznámení nezakrývá novou kartu.
+- [x] Rukopisné písmo hostované u nás, jen potřebné znaky, s licencí.
+
+Poznámky k provedení:
+
+- Vzorová data ve scéně jsou česky i v anglické verzi, stejně jako snímky z aplikace.
+- Přibyla čtvrtá věta („Vy dostanete upozornění a termín už máte v kalendáři.“), schvaluje Michal.
+- Sekce Vybrané projekty zatím zůstává pod scénou i s kartou Nohou v cajku. Nahradí ji CareTracker a vlastní projekty.
+- Trhání na levném Androidu ověřit na skutečném telefonu (úkol 7).
 
 ### Úkol 5: Web se jménem firmy
 

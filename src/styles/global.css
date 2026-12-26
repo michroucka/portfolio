@@ -28,6 +28,23 @@
 		U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Caveat 600, handwriting in the paper diary, cut down to Czech. Source: Fontsource, licence public/fonts/OFL-Caveat.txt. */
+@font-face {
+	font-family: "Caveat";
+	font-display: swap;
+	font-weight: 600;
+	src: url("/fonts/caveat-czech-latin-ext.woff2") format("woff2");
+	unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-017E;
+}
+
+@font-face {
+	font-family: "Caveat";
+	font-display: swap;
+	font-weight: 600;
+	src: url("/fonts/caveat-czech-latin.woff2") format("woff2");
+	unicode-range: U+0020-00FF, U+2013;
+}
+
 :root {
 	/* Native UI (scrollbars, form fields, autofill) follows the colours. */
 	color-scheme: dark;
@@ -62,6 +79,15 @@
 [data-field="white"] {
 	--theme-background: #ffffff;
 	--theme-surface: #f3f4f4;
+}
+
+/* The brand colour of Nohy v cajku; only the section about that project uses it. */
+[data-field="plum"] {
+	--theme-background: #38252a;
+	--theme-surface: #49343a;
+	--theme-muted: #c9b9b5;
+	--theme-line: #5d464c;
+	--theme-input: #c9b9b5;
 }
 
 /* Signal Deep. The accent turns white, as no shade of orange would show on it. */
@@ -180,6 +206,14 @@ body,
 [data-field] {
 	background-color: var(--theme-background);
 	color: var(--theme-foreground);
+}
+
+/* The turning page of the booking scene reaches past the window for a moment. Unlike hidden, clip
+   makes no scroll container, so sticky elements keep working. On both, because the value of body
+   alone would move to the viewport and clip nothing. */
+html,
+body {
+	overflow-x: clip;
 }
 
 /* In a layer so that button-primary can override it; unlayered rules beat every utility. */

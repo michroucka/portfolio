@@ -49,6 +49,28 @@ export const cs = {
 		desktopAlt: "Nohy v cajku na počítači: úvodní stránka webu",
 		phoneAlt: "Nohy v cajku na telefonu: výběr času rezervace",
 	},
+	booking: {
+		title: "Zákazníci se objednají sami",
+		beats: [
+			{ lead: "Dřív:", text: "diář, škrtance a chybějící čísla." },
+			{ lead: "Dnes:", text: "každý termín na svém místě." },
+			{
+				lead: "Zákazník",
+				text: "se objedná třeba večer z\u00a0gauče.",
+			},
+			{
+				lead: "Vy",
+				text: "dostanete upozornění a termín už máte v\u00a0kalendáři.",
+			},
+		],
+		sceneDescription:
+			"List popsaného papírového diáře se otočí a pod ním je přehledný týdenní kalendář. Zákaznice si v telefonu vybere pátek v 17 hodin, rezervace se potvrdí a termín se objeví v kalendáři. Vzorová data.",
+		projectTitle: "Nohy v\u00a0cajku: web, rezervace, logo i\u00a0poukazy",
+		projectText:
+			"Objednání bez registrace a\u00a0SMS připomínka v\u00a0den návštěvy.",
+		liveCta: "Otevřít web",
+		storyCta: "Celý příběh",
+	},
 	services: {
 		title: "Služby",
 		priceFrom: "od",

@@ -6,6 +6,7 @@ import { buildProfessionalService } from "../../lib/structured-data";
 import JsonLd from "../JsonLd.astro";
 import { getProjectsForLocale } from "../../lib/projects";
 import Hero from "../sections/Hero.astro";
+import BookingScene from "../sections/BookingScene.astro";
 import Services from "../sections/Services.astro";
 import FeaturedProjects from "../sections/FeaturedProjects.astro";
 import Process from "../sections/Process.astro";
@@ -39,6 +40,7 @@ const projects = getProjectsForLocale(await getCollection("projects"), locale, {
 >
 	<JsonLd slot="head" data={structuredData} />
 	<Hero locale={locale} />
+	<BookingScene locale={locale} />
 	<FeaturedProjects projects={projects} locale={locale} />
 	<Services services={services} locale={locale} />
 	<About locale={locale} />

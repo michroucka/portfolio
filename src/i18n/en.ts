@@ -50,6 +50,31 @@ export const en: Dictionary = {
 		desktopAlt: "Nohy v cajku on a computer: the website’s home page",
 		phoneAlt: "Nohy v cajku on a phone: choosing a booking time",
 	},
+	booking: {
+		title: "Customers book on their own",
+		beats: [
+			{
+				lead: "Before:",
+				text: "a diary, crossings-out, missing numbers.",
+			},
+			{ lead: "Now:", text: "every appointment in its place." },
+			{
+				lead: "Customers",
+				text: "book whenever it suits them, even from the sofa.",
+			},
+			{
+				lead: "You",
+				text: "get a notification and the booking is already in the calendar.",
+			},
+		],
+		sceneDescription:
+			"A page of a handwritten paper diary turns over and a tidy weekly calendar appears under it. A customer picks Friday at 5 p.m. on her phone, the booking is confirmed and it appears in the calendar. Sample data in Czech.",
+		projectTitle: "Nohy v cajku: website, bookings, logo and gift vouchers",
+		projectText:
+			"Booking without signing up and a text reminder on the day of the visit.",
+		liveCta: "Open the website",
+		storyCta: "The full story",
+	},
 	services: {
 		title: "Services",
 		priceFrom: "from",

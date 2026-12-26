@@ -96,6 +96,7 @@ s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-redu
 
 Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hlavička, hero, podstránky a patička. Na úvodní stránce se s ním
 střídají barevná pole přes celou šířku okna: Mist, White a jako důraz Signal Deep. Oranžové pole nikdy nesousedí s dalším oranžovým.
+Švestková `#38252A` je barva projektu Nohy v cajku a patří jen k jeho scéně s rezervací, stejně jako rukopisné písmo Caveat v diáři.
 Hlavička je tmavá nad všemi poli.
 
 ## 7. Nedělat
