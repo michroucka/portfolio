@@ -5,7 +5,7 @@ import Logo from "./Logo.astro";
 import { getSectionHref, sections } from "../lib/sections";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import MenuIcon from "./icons/MenuIcon.astro";
-import { pageContainer, siteDetails, telHref } from "../lib/site";
+import { pageContainer } from "../lib/site";
 
 interface Props {
 	locale: Locale;
@@ -22,8 +22,6 @@ const logoClasses = "w-56 lg:w-60";
 const menuButtonClasses =
 	"block lg:hidden noscript:hidden p-4 -mr-[calc(1rem+0.16em)]";
 const menuIconSize = "1.75em";
-const contactClasses =
-	"inline-block py-2 text-lead font-semibold font-stretch-[112%] link-underline";
 ---
 
 <header class="sticky top-0 z-40 bg-background">
@@ -99,12 +97,12 @@ const contactClasses =
 	</nav>
 
 	<!-- On close the dialog loses [open] immediately but stays visible for the transition (allow-discrete),
-	     so its position and layout must not depend on [open] (fixed inset-0, flex-col always) – only display (open:flex). -->
+	     so its position and layout must not depend on [open] – only display (open:block). -->
 	<dialog
 		data-menu
 		tabindex="-1"
 		aria-label={dictionary.header.menu}
-		class="fixed inset-0 overflow-y-auto outline-none open:flex flex-col w-full h-dvh bg-background text-foreground border-0 p-0 m-0 max-w-none max-h-none"
+		class="fixed inset-x-0 top-0 bottom-auto open:block w-full h-auto max-w-none max-h-dvh overflow-y-auto m-0 border-0 p-0 text-foreground outline-none"
 	>
 		<div class={headerClasses}>
 			<a href={homePath} class="py-2.5">
@@ -121,14 +119,9 @@ const contactClasses =
 		</div>
 		<nav
 			aria-label={dictionary.header.navigation}
-			class="flex flex-1 flex-col"
+			class:list={["pt-3 pb-7", pageContainer]}
 		>
-			<div
-				class:list={[
-					"flex flex-1 flex-col items-start justify-evenly py-4",
-					pageContainer,
-				]}
-			>
+			<div class="flex flex-col items-start">
 				{sections
 					.filter((section) => section !== "contact")
 					.map((section, index) => (
@@ -136,46 +129,29 @@ const contactClasses =
 							href={getSectionHref(section, locale)}
 							data-menu-link={section}
 							style={{ "--index": index }}
-							class="menu-link py-2 leading-none whitespace-nowrap font-extrabold tracking-[-0.02em] font-stretch-expanded"
+							class="menu-link py-2.5 leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-expanded"
 						>
 							{dictionary.nav[section]}
 						</a>
 					))}
 			</div>
-			<!-- The same horizon as in the hero: dark above, the orange field below. -->
-			<div data-field="orange" class="menu-contact">
-				<div class:list={["pt-6 pb-5", pageContainer]}>
-					<a
-						href={getSectionHref("contact", locale)}
-						class="button-light w-full text-lead sm:w-80"
-					>
-						{dictionary.nav.contact}
-					</a>
-					<div class="mt-4 flex items-center justify-between gap-4">
-						<a
-							href={telHref(siteDetails.phone)}
-							class={contactClasses}
-						>
-							{siteDetails.phone}
-						</a>
-						{page && (
-							<LanguageSwitcher
-								locale={locale}
-								page={page}
-								params={params}
-								otherOnly
-								landmark={false}
-								class="-mr-3 shrink-0 text-lead font-semibold font-stretch-[112%]"
-							/>
-						)}
-					</div>
-					<a
-						href={`mailto:${siteDetails.email}`}
-						class:list={[contactClasses, "wrap-anywhere"]}
-					>
-						{siteDetails.email}
-					</a>
-				</div>
+			<div class="mt-6 flex items-center justify-between">
+				<a
+					href={getSectionHref("contact", locale)}
+					class="button-primary"
+				>
+					{dictionary.nav.contact}
+				</a>
+				{page && (
+					<LanguageSwitcher
+						locale={locale}
+						page={page}
+						params={params}
+						otherOnly
+						landmark={false}
+						class="-mr-3 text-lead font-semibold font-stretch-[112%]"
+					/>
+				)}
 			</div>
 		</nav>
 	</dialog>
@@ -225,7 +201,7 @@ const contactClasses =
 
 	/* Limited by the height too, so that everything fits a low screen. */
 	.menu-link {
-		font-size: min(clamp(2rem, 11vw, 4rem), 8svh);
+		font-size: min(clamp(1.75rem, 8.5vw, 2.75rem), 8svh);
 	}
 
 	/* The full stop of the logo marks the section the visitor is reading. */
@@ -239,27 +215,20 @@ const contactClasses =
 		border-radius: 50%;
 	}
 
-	.menu-contact {
-		color: var(--theme-foreground);
+	/* The panel unrolls from the header, which it covers, so it starts in the colour of the header.
+	   The lighter surface then sets it apart from the dark sections of the page below. */
+	dialog[data-menu] {
 		background-color: var(--theme-background);
+		clip-path: inset(
+			0 0 calc(100% - var(--header-height)) 0 round 0 0 var(--card-radius)
+				var(--card-radius)
+		);
 	}
 
-	/* h-dvh ends above Safari's floating toolbar on iOS, but the page still renders beneath it.
-	   Hiding the page and colouring the canvas lets the orange field run on under the toolbar. */
-	:global(html:has(dialog[data-menu][open])) {
-		background-color: #c2410c;
-	}
-
-	:global(html:has(dialog[data-menu][open]) :is(main, body > footer)) {
-		visibility: hidden;
-	}
-
+	/* Reaches below the viewport: on iOS the page also renders under Safari's floating toolbar. */
 	dialog[data-menu]::backdrop {
-		background-color: var(--theme-background);
-	}
-
-	dialog[data-menu],
-	dialog[data-menu]::backdrop {
+		bottom: -8rem;
+		background-color: rgb(0 0 0 / 0.65);
 		opacity: 0;
 	}
 
@@ -268,7 +237,13 @@ const contactClasses =
 		translate: 0 -1rem;
 	}
 
-	dialog[data-menu][open],
+	dialog[data-menu][open] {
+		background-color: var(--theme-surface);
+		clip-path: inset(
+			0 0 0 0 round 0 0 var(--card-radius) var(--card-radius)
+		);
+	}
+
 	dialog[data-menu][open]::backdrop {
 		opacity: 1;
 	}
@@ -279,7 +254,13 @@ const contactClasses =
 	}
 
 	@starting-style {
-		dialog[data-menu][open],
+		dialog[data-menu][open] {
+			background-color: var(--theme-background);
+			clip-path: inset(
+				0 0 calc(100% - var(--header-height)) 0 round 0 0
+					var(--card-radius) var(--card-radius)
+			);
+		}
 		dialog[data-menu][open]::backdrop {
 			opacity: 0;
 		}
@@ -293,9 +274,10 @@ const contactClasses =
 		/* display + overlay (allow-discrete) keep the dialog visible until the close transition ends */
 		dialog[data-menu],
 		dialog[data-menu]::backdrop {
-			transition-property: opacity, display, overlay;
+			transition-property:
+				opacity, background-color, clip-path, display, overlay;
 			transition-behavior: allow-discrete;
-			transition-duration: var(--default-transition-duration);
+			transition-duration: 300ms;
 			transition-timing-function: var(
 				--default-transition-timing-function
 			);
@@ -348,9 +330,8 @@ const contactClasses =
 			return;
 		}
 
-		const link = event.target.closest("a");
-
-		if (link) {
+		// A click on the backdrop reports the dialog itself.
+		if (event.target === menu || event.target.closest("a")) {
 			closeMenu();
 		}
 	});
