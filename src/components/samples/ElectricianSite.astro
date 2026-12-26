@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import fuseBox from "../../assets/samples/fuse-box.webp";
+import electrician from "../../assets/samples/electrician.webp";
 import type { Dictionary } from "../../i18n/cs";
 import SampleName from "./SampleName.astro";
 
@@ -19,7 +19,7 @@ const { texts, sizes } = Astro.props;
 	</div>
 	<p class="headline">{texts.headline}</p>
 	<span class="cta">{texts.cta}</span>
-	<Image src={fuseBox} alt="" widths={[300, 600]} sizes={sizes} />
+	<Image src={electrician} alt="" widths={[300, 600]} sizes={sizes} />
 	<div class="services">
 		{texts.services.map(({ title, text }) => (
 			<p>
@@ -93,10 +93,10 @@ const { texts, sizes } = Astro.props;
 		position: absolute;
 		top: 9cqw;
 		right: 4cqw;
-		width: 25cqw;
-		height: 27cqw;
+		width: 33cqw;
+		height: 26cqw;
 		object-fit: cover;
-		object-position: 45% 50%;
+		object-position: 30% 50%;
 		border: 1cqw solid #fff;
 		rotate: 4deg;
 	}
