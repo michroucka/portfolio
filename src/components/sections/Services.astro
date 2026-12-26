@@ -89,12 +89,14 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 			.cards :global([data-card-head]) {
 				position: relative;
 				z-index: 1;
-				margin: -1.5rem -1.5rem -0.75rem;
-				padding: 1.5rem 1.5rem 0.75rem;
+				margin: -1.5rem -1.5rem -0.9375rem;
+				padding: 1.5rem 1.5rem 1.1875rem;
 				background: linear-gradient(
 					var(--theme-surface) calc(100% - 0.75rem),
 					transparent
 				);
+				/* Rounding can leave a pixel of the text visible above the head. */
+				box-shadow: 0 -2px var(--theme-surface);
 				animation-name: hold-head;
 				animation-duration: auto;
 				animation-timing-function: linear;
