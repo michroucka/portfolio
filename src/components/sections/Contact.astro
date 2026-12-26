@@ -219,9 +219,11 @@ const messagesJson = toInlineJson(
 				name="wantsDesign"
 				value="yes"
 				data-wants-design
-				class="size-6 shrink-0 accent-accent"
+				class="contact-form-checkbox"
 			/>
-			{dictionary.contact.form.wantsDesign}
+			<span class="[text-box:trim-both_cap_alphabetic]">
+				{dictionary.contact.form.wantsDesign}
+			</span>
 		</label>
 		<div class="hidden grid-cols-1 gap-6 group-has-[[data-wants-design]:checked]/form:grid">
 			{linkFields.map(({ name, id, label }) => (

@@ -576,6 +576,42 @@ body {
 	@apply mb-1.5 block text-base font-semibold text-foreground;
 }
 
+/* The native box cannot be rounded, so it is drawn here; forced colors get the native one back. */
+@utility contact-form-checkbox {
+	@apply grid size-6 shrink-0 cursor-pointer appearance-none place-items-center rounded-[0.5rem] border-2 border-input bg-background;
+
+	&::before {
+		content: "";
+		width: 0.375rem;
+		height: 0.6875rem;
+		border: solid var(--theme-accent-foreground);
+		border-width: 0 0.15625rem 0.15625rem 0;
+		translate: 0 -0.0625rem;
+		rotate: 45deg;
+		visibility: hidden;
+	}
+
+	&:checked {
+		@apply border-accent bg-accent;
+	}
+
+	&:checked::before {
+		visibility: visible;
+	}
+
+	&:focus-visible {
+		@apply outline-2 outline-offset-2 outline-accent;
+	}
+
+	@media (forced-colors: active) {
+		appearance: auto;
+
+		&::before {
+			display: none;
+		}
+	}
+}
+
 @utility contact-form-error {
 	@apply text-accent not-empty:mt-2;
 }
