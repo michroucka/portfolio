@@ -28,7 +28,7 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 >
 	<div class="cards grid grid-cols-1 gap-4 md:grid-cols-2">
 		<ServiceCard service={mainService} locale={locale} isWide>
-			<div class="self-end overflow-hidden rounded-t-xl">
+			<div class="self-end overflow-hidden max-md:-mx-6 md:rounded-t-xl">
 				<Image
 					src={calendar}
 					alt={dictionary.services.calendarAlt}
