@@ -34,7 +34,7 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 					alt={dictionary.services.calendarAlt}
 					widths={[700, 1100, 1600]}
 					sizes="(min-width: 1024px) 800px, 130vw"
-					class="h-[clamp(14rem,30vw,27rem)] w-full object-cover object-left-top"
+					class="h-[clamp(14rem,30vw,27rem)] max-md:h-[clamp(7rem,100svh-37.5rem,14rem)] w-full object-cover object-left-top"
 				/>
 			</div>
 		</ServiceCard>
@@ -57,14 +57,21 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 </Section>
 
 <style>
-	/* On a phone each card stops once it has been read to the end and the next one slides over it
-	   from below. The timeline does the stopping instead of position: sticky, which would cut off
+	/* On a phone each card stops once it has been read to the end, stands still for a while and then
+	   the next one slides over it from below. The timeline does the stopping instead of position: sticky, which would cut off
 	   the end of a card taller than the screen. */
 	@supports (animation-timeline: view()) {
 		@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
 			.cards {
 				--stop-top: calc(var(--header-height) + 1rem);
 				--stop-bottom: 1rem;
+				--pause: 12rem;
+				--room: calc(100dvh - var(--stop-top) - var(--stop-bottom));
+
+				/* A short card still fills the screen, so the next one never shows during the pause. */
+				grid-template-rows: repeat(2, minmax(var(--room), auto));
+				row-gap: var(--pause);
+				align-items: start;
 			}
 
 			.cards > :global(article) {
@@ -80,16 +87,17 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 				animation-timing-function: linear;
 				animation-fill-mode: both;
 				animation-timeline: --card;
-				animation-range: exit 0% exit 100%;
+				animation-range:
+					exit 0% exit calc(var(--room) + var(--pause)),
+					exit var(--pause) exit calc(var(--room) + var(--pause));
 			}
 		}
 	}
 
-	/* As far as the page scrolls during the exit range, so the card stands still. */
+	/* As far as the page scrolls during the range, so the card stands still. */
 	@keyframes stay {
 		to {
-			translate: 0
-				min(100%, 100dvh - var(--stop-top) - var(--stop-bottom));
+			translate: 0 calc(var(--room) + var(--pause));
 		}
 	}
 
