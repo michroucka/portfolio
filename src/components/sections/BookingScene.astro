@@ -203,7 +203,12 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			<p class="mt-3">{booking.projectText}</p>
 		</div>
 		<div class="flex flex-wrap gap-3">
-			<a href={project.data.liveUrl} class="button-light">
+			<a
+				href={project.data.liveUrl}
+				target="_blank"
+				rel="noopener"
+				class="button-light"
+			>
 				{booking.liveCta}
 			</a>
 			<a
