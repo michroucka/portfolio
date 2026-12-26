@@ -257,6 +257,7 @@ Poznámky k provedení:
 **Poznámky k provedení:**
 
 - `SampleSites.astro` a `components/samples/`. Texty jsou ve slovnících, ne v `concepts.yaml`: každá ukázka má jiné rozložení i jiné údaje, takže společné schéma by nic nehlídalo.
+- Na telefonu se obrazovka zastaví na výběru oboru, názvu firmy a zařízeních: počítač přijede ze strany a telefon se zmenší do rohu (animace řízená posouváním jako u vlastních projektů). Bez podpory, v nízkém okně a při omezeném pohybu jsou zařízení pod sebou.
 - Obor přepíná CSS (`:has()`), takže funguje i bez JavaScriptu. Skript jen vkládá název a bez něj je skryté jen pole pro název.
 - Na mobilu je telefon a pod ním počítač místo přepínače Telefon / Počítač. O jedno ovládání méně.
 - Autor se u fotek uvádět nemusí: [truhlář](https://www.pexels.com/photo/close-up-of-man-using-a-grinder-on-wood-5059649/) a [elektrikář](https://www.pexels.com/photo/electrician-fixing-an-opened-switchboard-257736/) jsou z Pexels (vybral Michal), káva z WordPress Photo Directory (CC0).

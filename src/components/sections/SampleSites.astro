@@ -16,82 +16,87 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 ---
 
 <Section id="samples" title={samples.title} lead={samples.lead} field="mist">
-	<div data-samples class="samples">
-		<div
-			data-reveal
-			class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between"
-		>
-			<fieldset class="min-w-0">
-				<legend class="sr-only">{samples.tradeLabel}</legend>
-				<div class="flex flex-wrap rounded-3xl bg-soft p-1.5">
-					{trades.map((id, index) => (
-						<label class="trade">
-							<input
-								type="radio"
-								name="sample-trade"
-								value={id}
-								checked={index === 0}
-								class="sr-only"
-							/>
-							{samples[id].trade}
-						</label>
-					))}
-				</div>
-			</fieldset>
-			<div class="name-field md:flex md:items-center md:gap-4">
-				<label
-					for="sample-name"
-					class="contact-form-label md:mb-0 md:shrink-0"
-				>
-					{samples.nameLabel}
-				</label>
-				<input
-					type="text"
-					id="sample-name"
-					maxlength="28"
-					autocomplete="off"
-					placeholder={samples.namePlaceholder}
-					data-sample-input
-					class="contact-form-field md:max-w-72"
-				/>
-			</div>
-		</div>
-
-		{trades.map((id) => (
-			<div data-sample={id} class="sample mt-10">
-				<div
-					role="img"
-					aria-label={samples[id].description}
-					class="grid items-end gap-8 md:grid-cols-[1fr_24%] lg:gap-12"
-				>
-					<div aria-hidden="true" class="order-last md:order-none">
-						<Desktop>
-							<div class="desktop-screen">
-								<SampleSite
-									trade={id}
-									samples={samples}
-									sizes="(min-width: 768px) 60vw, 90vw"
+	<div class="deck">
+		<div data-samples class="samples">
+			<div
+				data-reveal
+				class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between"
+			>
+				<fieldset class="min-w-0">
+					<legend class="sr-only">{samples.tradeLabel}</legend>
+					<div class="flex flex-wrap rounded-3xl bg-soft p-1.5">
+						{trades.map((id, index) => (
+							<label class="trade">
+								<input
+									type="radio"
+									name="sample-trade"
+									value={id}
+									checked={index === 0}
+									class="sr-only"
 								/>
-							</div>
-						</Desktop>
+								{samples[id].trade}
+							</label>
+						))}
 					</div>
-					<div
-						aria-hidden="true"
-						class="mx-auto w-[70%] max-w-72 md:w-full md:max-w-none"
+				</fieldset>
+				<div class="name-field md:flex md:items-center md:gap-4">
+					<label
+						for="sample-name"
+						class="contact-form-label md:mb-0 md:shrink-0"
 					>
-						<Phone screenColor="#111">
-							<div class="phone-screen">
-								<SampleSite
-									trade={id}
-									samples={samples}
-									sizes="288px"
-								/>
-							</div>
-						</Phone>
-					</div>
+						{samples.nameLabel}
+					</label>
+					<input
+						type="text"
+						id="sample-name"
+						maxlength="28"
+						autocomplete="off"
+						placeholder={samples.namePlaceholder}
+						data-sample-input
+						class="contact-form-field md:max-w-72"
+					/>
 				</div>
 			</div>
-		))}
+
+			{trades.map((id) => (
+				<div data-sample={id} class="sample mt-10">
+					<div
+						role="img"
+						aria-label={samples[id].description}
+						class="stage grid items-end gap-8 md:grid-cols-[1fr_24%] lg:gap-12"
+					>
+						<div
+							aria-hidden="true"
+							class="computer order-last md:order-none"
+						>
+							<Desktop>
+								<div class="desktop-screen">
+									<SampleSite
+										trade={id}
+										samples={samples}
+										sizes="(min-width: 768px) 60vw, 90vw"
+									/>
+								</div>
+							</Desktop>
+						</div>
+						<div
+							aria-hidden="true"
+							class="handset mx-auto w-[70%] max-w-72 md:w-full md:max-w-none"
+						>
+							<Phone screenColor="#111">
+								<div class="phone-screen">
+									<SampleSite
+										trade={id}
+										samples={samples}
+										sizes="288px"
+									/>
+								</div>
+							</Phone>
+						</div>
+					</div>
+				</div>
+			))}
+		</div>
 	</div>
 </Section>
 
@@ -157,6 +162,84 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 	.phone-screen {
 		position: absolute;
 		inset: 0;
+	}
+
+	/* On a phone the page stops at the controls and the devices: the computer arrives from the side
+	   and the phone makes room for it. Browsers without scroll-driven animations, low windows and
+	   reduced motion show the devices one below the other. */
+	@supports (animation-timeline: view()) {
+		@media (width < 48rem) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
+			.deck {
+				height: 220svh;
+				view-timeline-name: --samples;
+			}
+
+			.samples {
+				position: sticky;
+				top: var(--header-height);
+				display: flex;
+				flex-direction: column;
+				height: calc(100svh - var(--header-height));
+				margin-inline: calc(-1 * var(--page-margin));
+				padding: 1.25rem var(--page-margin);
+				overflow-x: clip;
+			}
+
+			.sample {
+				flex: 1;
+				min-height: 0;
+				margin-top: 1.5rem;
+			}
+
+			.stage {
+				position: relative;
+				display: block;
+				height: 100%;
+				container-type: size;
+			}
+
+			.computer,
+			.handset {
+				position: absolute;
+				animation-duration: auto;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --samples;
+				animation-range: contain 20% contain 70%;
+			}
+
+			/* The computer is 77cqw high; the rest of the stage is shared out above and below it. */
+			.computer {
+				inset: max(0px, (100cqh - 77cqw) * 0.2) 0 auto;
+				animation-name: arrive;
+			}
+
+			/* 0.48 is the width of the phone divided by its height. */
+			.handset {
+				--handset-width: min(48cqh, 80cqw);
+
+				bottom: 0;
+				left: calc(50% - var(--handset-width) / 2);
+				width: var(--handset-width);
+				max-width: none;
+				transform-origin: right bottom;
+				animation-name: make-room;
+			}
+		}
+	}
+
+	@keyframes arrive {
+		from {
+			rotate: 10deg;
+			translate: 115% 0;
+		}
+	}
+
+	@keyframes make-room {
+		to {
+			scale: 0.58;
+			translate: calc(50cqw - 50%) 0;
+		}
 	}
 </style>
 
