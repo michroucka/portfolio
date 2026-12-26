@@ -31,13 +31,13 @@ const projects = [
 ];
 ---
 
-<Section
-	id="own-projects"
-	title={ownProjects.title}
-	lead={ownProjects.lead}
-	field="mist"
->
-	<div class="deck">
+<div class="deck full-bleed" data-field="mist">
+	<Section
+		id="own-projects"
+		title={ownProjects.title}
+		lead={ownProjects.lead}
+		field="mist"
+	>
 		<div data-reveal class="tabletop grid grid-cols-1 gap-4 md:grid-cols-2">
 			{projects.map(
 				({ name, text, alt, colors, screenColor, screens }) => (
@@ -69,8 +69,8 @@ const projects = [
 				),
 			)}
 		</div>
-	</div>
-</Section>
+	</Section>
+</div>
 
 <style>
 	/* The phones stand lower than the card reaches, so it cuts them off. */
@@ -87,8 +87,9 @@ const projects = [
 		margin-top: clamp(2rem, 5vw, 4.5rem);
 	}
 
-	/* On a phone the page stops here and the second card is dealt over the first one. Browsers
-	   without scroll-driven animations, low windows and reduced motion show them one below the other. */
+	/* On a phone the whole section stops, heading included, and the second card is dealt over the
+	   first one. Browsers without scroll-driven animations, low windows and reduced motion show
+	   them one below the other. */
 	@supports (animation-timeline: view()) {
 		@media (width < 48rem) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
 			.deck {
@@ -96,14 +97,34 @@ const projects = [
 				view-timeline-name: --deck;
 			}
 
-			.tabletop {
+			.deck > :global(section) {
 				position: sticky;
 				top: var(--header-height);
-				align-content: center;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
 				height: calc(100svh - var(--header-height));
+				padding-block: 1.5rem;
+			}
+
+			/* The cards give way in a low window; their phones are cut off sooner. */
+			.deck > :global(section > :last-child) {
+				display: flex;
+				flex-direction: column;
+				min-height: 0;
+				margin-top: 1.75rem;
+			}
+
+			.tabletop {
+				grid-template-rows: minmax(0, auto);
+				min-height: 0;
 				margin-inline: calc(-1 * var(--page-margin));
 				padding-inline: var(--page-margin);
-				overflow: clip;
+				overflow-x: clip;
+			}
+
+			.phones {
+				min-height: 0;
 			}
 
 			.project {
