@@ -19,11 +19,11 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 	<div data-samples class="samples">
 		<div
 			data-reveal
-			class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+			class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between"
 		>
 			<fieldset class="min-w-0">
-				<legend class="contact-form-label">{samples.tradeLabel}</legend>
-				<div class="flex flex-wrap rounded-3xl bg-line p-1">
+				<legend class="sr-only">{samples.tradeLabel}</legend>
+				<div class="flex flex-wrap rounded-3xl bg-soft p-1.5">
 					{trades.map((id, index) => (
 						<label class="trade">
 							<input
@@ -38,8 +38,11 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 					))}
 				</div>
 			</fieldset>
-			<div class="name-field lg:w-80">
-				<label for="sample-name" class="contact-form-label">
+			<div class="name-field md:flex md:items-center md:gap-4">
+				<label
+					for="sample-name"
+					class="contact-form-label md:mb-0 md:shrink-0"
+				>
 					{samples.nameLabel}
 				</label>
 				<input
@@ -49,7 +52,7 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 					autocomplete="off"
 					placeholder={samples.namePlaceholder}
 					data-sample-input
-					class="contact-form-field"
+					class="contact-form-field md:max-w-72"
 				/>
 			</div>
 		</div>
@@ -97,9 +100,9 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 		display: grid;
 		flex: 1;
 		place-items: center;
-		min-height: 2.75rem;
+		min-height: 2.9rem;
 		padding-inline: 0.75rem;
-		font-weight: 600;
+		font-weight: 700;
 		cursor: pointer;
 		border-radius: 999px;
 
@@ -158,6 +161,8 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 </style>
 
 <script>
+	import { getNameFit } from "../../lib/text";
+
 	// The name stays in the page: it is neither sent nor stored.
 	const samples = document.querySelector<HTMLElement>("[data-samples]");
 	const input = samples?.querySelector<HTMLInputElement>(
@@ -168,12 +173,16 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 
 	const names = [
 		...samples.querySelectorAll<HTMLElement>("[data-sample-name]"),
-	].map((element) => ({ element, defaultName: element.textContent }));
+	].map((element) => ({ element, defaultName: element.textContent ?? "" }));
 
 	const showName = (): void => {
 		const typedName = input.value.trim();
 		for (const { element, defaultName } of names) {
-			element.textContent = typedName || defaultName;
+			const name = typedName || defaultName;
+			element.textContent = name;
+			for (const [property, value] of Object.entries(getNameFit(name))) {
+				element.style.setProperty(property, String(value));
+			}
 		}
 	};
 

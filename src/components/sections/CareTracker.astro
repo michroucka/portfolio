@@ -19,27 +19,27 @@ const project = await getEntry("projects", `${locale}/caretracker`);
 <section
 	data-field="violet"
 	aria-labelledby="caretracker-title"
-	class="full-bleed py-22 md:py-28"
+	class="full-bleed section-space"
 >
-	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-16">
+	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-[clamp(2rem,4vw,4rem)]">
 		<div data-reveal>
-			<h2 id="caretracker-title" class="text-3xl md:text-4xl">
+			<h2 id="caretracker-title" class="text-title">
 				{careTracker.title}
 			</h2>
-			<p class="mt-6 max-w-[45ch] text-lg">{careTracker.text}</p>
-			<p class="mt-4 max-w-[45ch] text-muted">{careTracker.note}</p>
-			<div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+			<p class="mt-5 max-w-[45ch] text-lead">{careTracker.text}</p>
+			<p class="mt-4 max-w-[45ch]">{careTracker.note}</p>
+			<div class="mt-7 flex flex-wrap gap-3">
 				<a
 					href={project?.data.demoUrl}
 					target="_blank"
 					rel="noopener"
-					class="button-contrast"
+					class="button-light"
 				>
 					{careTracker.demoCta}
 				</a>
 				<a
 					href={getPath("project", locale, { slug: "caretracker" })}
-					class="-my-3 inline-block py-3 font-semibold link-underline"
+					class="button-secondary"
 				>
 					{careTracker.storyCta}
 				</a>
@@ -79,7 +79,7 @@ const project = await getEntry("projects", `${locale}/caretracker`);
 		width: auto;
 		max-width: none;
 		height: clamp(18rem, 48vw, 36rem);
-		border-radius: 0.75rem;
+		border-radius: 0.875rem;
 	}
 
 	.phone {

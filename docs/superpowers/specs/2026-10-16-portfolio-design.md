@@ -218,7 +218,8 @@ components/
 - **Logo:** hlavička i patička jsou tmavé, používá se `negative`.
 - **Animace loga:** v hero sekci se tečka jednou po načtení promění v blikající podtržítko (kurzor)
   a vrátí se zpět; při `prefers-reduced-motion` bez animace.
-- **Plovoucí header a příjezd obsahu při scrollu:** viz
+- **Header:** plný tmavý pruh přes celou šířku, drží nahoře.
+- **Příjezd obsahu při scrollu:** viz
   [`2026-12-24-contrast-bands-design.md`](2026-12-24-contrast-bands-design.md) (zbytek dokumentu nahradila přestavba úvodní stránky).
 
 ---

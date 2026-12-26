@@ -47,5 +47,5 @@ export function telHref(phone: string): string {
 }
 
 // Content column shared by the header, mobile menu, main and footer, so everything starts
-// and ends on the same vertical line; max-w-7xl stops lines and cards stretching on wide screens.
-export const pageContainer = "mx-auto w-full max-w-7xl px-6";
+// and ends on the same vertical line; the maximum stops lines and cards stretching on wide screens.
+export const pageContainer = "mx-auto w-full max-w-[90rem] px-(--page-margin)";

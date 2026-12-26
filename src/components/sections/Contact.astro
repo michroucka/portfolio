@@ -51,261 +51,256 @@ const messagesJson = toInlineJson(
 	id="contact"
 	title={dictionary.contact.title}
 	lead={dictionary.contact.lead}
+	isSplit
 	field="orange"
 >
-	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.2fr]">
-		<div data-reveal>
-			<dl class="grid gap-4">
+	<div slot="aside" data-reveal class="mt-7">
+		<dl class="grid gap-1 text-[clamp(1.2rem,1rem+1.1vw,1.9rem)] leading-tight font-bold tracking-[-0.01em] font-stretch-[112%]">
+			{phone && (
 				<div>
-					<dt class="text-muted">{dictionary.contact.emailLabel}</dt>
-					<dd class="text-xl">
+					<dt class="sr-only">{dictionary.contact.phoneLabel}</dt>
+					<dd>
 						<a
-							href={`mailto:${email}`}
-							class="inline-block py-1.5 link-underline"
+							href={phoneHref}
+							class="inline-block py-2 whitespace-nowrap link-underline"
 						>
-							{emailName}@<wbr />
-							{emailDomain}
+							{phone}
 						</a>
 					</dd>
 				</div>
-				{phone && (
-					<div>
-						<dt class="text-muted">
-							{dictionary.contact.phoneLabel}
-						</dt>
-						<dd class="text-xl">
-							<a
-								href={phoneHref}
-								class="inline-block py-1.5 whitespace-nowrap link-underline"
-							>
-								{phone}
-							</a>
-						</dd>
-					</div>
-				)}
-			</dl>
-			{showsCalculatorHint && (
-				<p class="mt-8 max-w-[60ch]">
-					<CalculatorHint
-						hint={dictionary.contact.calculatorHint}
-						locale={locale}
-					/>
-				</p>
 			)}
+			<div>
+				<dt class="sr-only">{dictionary.contact.emailLabel}</dt>
+				<dd>
+					<a
+						href={`mailto:${email}`}
+						class="inline-block py-2 link-underline"
+					>
+						{emailName}@<wbr />
+						{emailDomain}
+					</a>
+				</dd>
+			</div>
+		</dl>
+		{showsCalculatorHint && (
+			<p class="mt-6 max-w-[45ch]">
+				<CalculatorHint
+					hint={dictionary.contact.calculatorHint}
+					locale={locale}
+				/>
+			</p>
+		)}
+	</div>
+
+	<script
+		type="application/json"
+		data-contact-messages
+		set:html={messagesJson}
+	/>
+	<form
+		method="POST"
+		action={actions.contact}
+		class="group/form grid grid-cols-1 gap-5 rounded-card p-[clamp(1.25rem,2.6vw,2.25rem)]"
+		data-field="white"
+		data-contact-form
+		data-reveal
+		novalidate
+	>
+		<div>
+			<label for="contact-name" class="contact-form-label">
+				{dictionary.contact.form.name}
+			</label>
+			<input
+				type="text"
+				name="name"
+				id="contact-name"
+				required
+				aria-describedby="contact-name-error"
+				autocomplete="name"
+				class="contact-form-field"
+			/>
+			<p
+				id="contact-name-error"
+				class="contact-form-error"
+				data-field-error="name"
+			></p>
+		</div>
+		<div>
+			<label for="contact-email" class="contact-form-label">
+				{dictionary.contact.form.email}
+			</label>
+			<input
+				type="email"
+				name="email"
+				id="contact-email"
+				required
+				aria-describedby="contact-email-error"
+				autocomplete="email"
+				class="contact-form-field"
+			/>
+			<p
+				id="contact-email-error"
+				class="contact-form-error"
+				data-field-error="email"
+			></p>
+		</div>
+		<div>
+			<label for="contact-phone" class="contact-form-label">
+				{dictionary.contact.form.phone}{" "}
+				<span class="text-muted font-normal font-stretch-normal">
+					{dictionary.contact.form.optional}
+				</span>
+			</label>
+			<input
+				type="tel"
+				name="phone"
+				id="contact-phone"
+				aria-describedby="contact-phone-error"
+				autocomplete="tel"
+				class="contact-form-field"
+			/>
+			<p
+				id="contact-phone-error"
+				class="contact-form-error"
+				data-field-error="phone"
+			></p>
+		</div>
+		<div>
+			<label for="contact-service" class="contact-form-label">
+				{dictionary.contact.form.service}
+			</label>
+			<select
+				name="service"
+				id="contact-service"
+				required
+				aria-describedby="contact-service-error"
+				class="contact-form-field contact-select"
+			>
+				<option value="">
+					{dictionary.contact.form.servicePlaceholder}
+				</option>
+				{services.map((service) => (
+					<option value={service.id}>
+						{service.data.title[locale]}
+					</option>
+				))}
+				<option value="other">
+					{dictionary.contact.form.serviceOther}
+				</option>
+			</select>
+			<p
+				id="contact-service-error"
+				class="contact-form-error"
+				data-field-error="service"
+			></p>
+		</div>
+		<div>
+			<label for="contact-message" class="contact-form-label">
+				{dictionary.contact.form.message}
+			</label>
+			<textarea
+				rows={5}
+				name="message"
+				id="contact-message"
+				required
+				aria-describedby="contact-message-error"
+				class="contact-form-field resize-y"
+			/>
+			<p
+				id="contact-message-error"
+				class="contact-form-error"
+				data-field-error="message"
+			></p>
 		</div>
 
-		<script
-			type="application/json"
-			data-contact-messages
-			set:html={messagesJson}
-		/>
-		<form
-			method="POST"
-			action={actions.contact}
-			class="group/form grid grid-cols-1 gap-6 p-6 md:p-10"
-			data-field="white"
-			data-contact-form
-			data-reveal
-			novalidate
-		>
-			<div>
-				<label for="contact-name" class="contact-form-label">
-					{dictionary.contact.form.name}
-				</label>
-				<input
-					type="text"
-					name="name"
-					id="contact-name"
-					required
-					aria-describedby="contact-name-error"
-					autocomplete="name"
-					class="contact-form-field"
-				/>
-				<p
-					id="contact-name-error"
-					class="contact-form-error"
-					data-field-error="name"
-				></p>
-			</div>
-			<div>
-				<label for="contact-email" class="contact-form-label">
-					{dictionary.contact.form.email}
-				</label>
-				<input
-					type="email"
-					name="email"
-					id="contact-email"
-					required
-					aria-describedby="contact-email-error"
-					autocomplete="email"
-					class="contact-form-field"
-				/>
-				<p
-					id="contact-email-error"
-					class="contact-form-error"
-					data-field-error="email"
-				></p>
-			</div>
-			<div>
-				<label for="contact-phone" class="contact-form-label">
-					{dictionary.contact.form.phone}{" "}
-					<span class="text-muted font-normal font-stretch-normal">
-						{dictionary.contact.form.optional}
-					</span>
-				</label>
-				<input
-					type="tel"
-					name="phone"
-					id="contact-phone"
-					aria-describedby="contact-phone-error"
-					autocomplete="tel"
-					class="contact-form-field"
-				/>
-				<p
-					id="contact-phone-error"
-					class="contact-form-error"
-					data-field-error="phone"
-				></p>
-			</div>
-			<div>
-				<label for="contact-service" class="contact-form-label">
-					{dictionary.contact.form.service}
-				</label>
-				<select
-					name="service"
-					id="contact-service"
-					required
-					aria-describedby="contact-service-error"
-					class="contact-form-field contact-select"
-				>
-					<option value="">
-						{dictionary.contact.form.servicePlaceholder}
-					</option>
-					{services.map((service) => (
-						<option value={service.id}>
-							{service.data.title[locale]}
-						</option>
-					))}
-					<option value="other">
-						{dictionary.contact.form.serviceOther}
-					</option>
-				</select>
-				<p
-					id="contact-service-error"
-					class="contact-form-error"
-					data-field-error="service"
-				></p>
-			</div>
-			<div>
-				<label for="contact-message" class="contact-form-label">
-					{dictionary.contact.form.message}
-				</label>
-				<textarea
-					rows={6}
-					name="message"
-					id="contact-message"
-					required
-					aria-describedby="contact-message-error"
-					class="contact-form-field resize-y"
-				/>
-				<p
-					id="contact-message-error"
-					class="contact-form-error"
-					data-field-error="message"
-				></p>
-			</div>
-
-			<label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
-				<input
-					type="checkbox"
-					name="wantsDesign"
-					value="yes"
-					data-wants-design
-					class="size-6 shrink-0 accent-accent"
-				/>
-				{dictionary.contact.form.wantsDesign}
-			</label>
-			<div class="hidden grid-cols-1 gap-6 group-has-[[data-wants-design]:checked]/form:grid">
-				{linkFields.map(({ name, id, label }) => (
-					<div>
-						<label for={id} class="contact-form-label">
-							{label}{" "}
-							<span class="text-muted font-normal font-stretch-normal">
-								{dictionary.contact.form.optional}
-							</span>
-						</label>
-						<input
-							type="text"
-							name={name}
-							id={id}
-							maxlength={LINKS_MAX_LENGTH}
-							aria-describedby={`${id}-error`}
-							class="contact-form-field"
-						/>
-						<p
-							id={`${id}-error`}
-							class="contact-form-error"
-							data-field-error={name}
-						></p>
-					</div>
-				))}
-			</div>
-
-			{/* select-none keeps the label out of the text when a visitor copies the whole page. */}
-			<div class="absolute left-[-9999px] select-none" aria-hidden="true">
-				<label for="contact-note">
-					{dictionary.contact.form.honeypot}
-				</label>
-				<input
-					type="text"
-					tabindex="-1"
-					autocomplete="off"
-					name="note"
-					id="contact-note"
-				/>
-			</div>
-
-			<input type="hidden" name="elapsedMs" value="" data-elapsed />
-			{/* One grid item, so empty Turnstile and status containers add no form gap. */}
-			<div class="flex flex-col items-start">
-				<div data-turnstile class="data-interactive:mb-4"></div>
-				{/* Status beside the button from sm up, where the row has room for it. */}
-				<div class="flex flex-col items-start sm:flex-row sm:items-center">
-					<button
-						type="submit"
-						class="button-contrast shrink-0"
-						disabled
-						data-form-submit
-					>
-						{dictionary.contact.form.submit}
-					</button>
+		<label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
+			<input
+				type="checkbox"
+				name="wantsDesign"
+				value="yes"
+				data-wants-design
+				class="size-6 shrink-0 accent-accent"
+			/>
+			{dictionary.contact.form.wantsDesign}
+		</label>
+		<div class="hidden grid-cols-1 gap-6 group-has-[[data-wants-design]:checked]/form:grid">
+			{linkFields.map(({ name, id, label }) => (
+				<div>
+					<label for={id} class="contact-form-label">
+						{label}{" "}
+						<span class="text-muted font-normal font-stretch-normal">
+							{dictionary.contact.form.optional}
+						</span>
+					</label>
+					<input
+						type="text"
+						name={name}
+						id={id}
+						maxlength={LINKS_MAX_LENGTH}
+						aria-describedby={`${id}-error`}
+						class="contact-form-field"
+					/>
 					<p
-						role="status"
-						data-form-status
-						class="not-empty:mt-6 sm:not-empty:ms-6 sm:not-empty:mt-0"
+						id={`${id}-error`}
+						class="contact-form-error"
+						data-field-error={name}
 					></p>
-					<noscript>
-						<p class="mt-6 sm:ms-6 sm:mt-0">
-							{dictionary.contact.form.noScript}{" "}
-							<a href={`mailto:${email}`} class="link-underline">
-								{email}
-							</a>
-						</p>
-					</noscript>
 				</div>
-			</div>
-			<p class="text-muted">
-				{dictionary.contact.form.privacyBefore}
-				<a
-					href={getPath("privacy", locale)}
-					class="link-underline font-medium"
+			))}
+		</div>
+
+		{/* select-none keeps the label out of the text when a visitor copies the whole page. */}
+		<div class="absolute left-[-9999px] select-none" aria-hidden="true">
+			<label for="contact-note">{dictionary.contact.form.honeypot}</label>
+			<input
+				type="text"
+				tabindex="-1"
+				autocomplete="off"
+				name="note"
+				id="contact-note"
+			/>
+		</div>
+
+		<input type="hidden" name="elapsedMs" value="" data-elapsed />
+		{/* One grid item, so empty Turnstile and status containers add no form gap. */}
+		<div class="flex flex-col items-start">
+			<div data-turnstile class="data-interactive:mb-4"></div>
+			{/* Status beside the button from sm up, where the row has room for it. */}
+			<div class="flex flex-col items-start sm:flex-row sm:items-center">
+				<button
+					type="submit"
+					class="button-contrast shrink-0"
+					disabled
+					data-form-submit
 				>
-					{dictionary.contact.form.privacyLink}
-				</a>
-				{dictionary.contact.form.privacyAfter}
-			</p>
-		</form>
-	</div>
+					{dictionary.contact.form.submit}
+				</button>
+				<p
+					role="status"
+					data-form-status
+					class="not-empty:mt-6 sm:not-empty:ms-6 sm:not-empty:mt-0"
+				></p>
+				<noscript>
+					<p class="mt-6 sm:ms-6 sm:mt-0">
+						{dictionary.contact.form.noScript}{" "}
+						<a href={`mailto:${email}`} class="link-underline">
+							{email}
+						</a>
+					</p>
+				</noscript>
+			</div>
+		</div>
+		<p class="text-muted">
+			{dictionary.contact.form.privacyBefore}
+			<a
+				href={getPath("privacy", locale)}
+				class="link-underline font-medium"
+			>
+				{dictionary.contact.form.privacyLink}
+			</a>
+			{dictionary.contact.form.privacyAfter}
+		</p>
+	</form>
 </Section>
 
 <script>

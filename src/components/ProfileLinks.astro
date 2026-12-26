@@ -17,18 +17,17 @@ const icons: Record<ProfileKind, typeof GitHubIcon> = {
 };
 ---
 
-<ul class:list={["flex flex-wrap items-center gap-6", className]}>
+<ul class:list={["flex flex-wrap items-center gap-3", className]}>
 	{siteDetails.profiles.map(({ kind, label, url }) => {
 		const Icon = icons[kind];
 		return (
 			<li>
-				{/* p-3 -m-3: ≥ 44 px touch target, the icon stays in place */}
 				<a
 					href={url}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={label}
-					class="-m-3 block p-3 text-muted hover:text-foreground motion-safe:transition-colors"
+					class="grid size-13 place-items-center rounded-full bg-soft hover:bg-foreground hover:text-background motion-safe:transition-colors"
 				>
 					<Icon size="1.5em" />
 				</a>

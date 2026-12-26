@@ -89,6 +89,7 @@ export const en: Dictionary = {
 			headline: "Furniture to outlive you",
 			text: "Solid wood kitchens, wardrobes and tables. Measured, made and fitted.",
 			cta: "Book a measurement",
+			works: { kitchen: "Oak kitchen", dining: "Dining table" },
 		},
 		electrician: {
 			trade: "Electrician",
@@ -109,7 +110,7 @@ export const en: Dictionary = {
 			description: "Sample café website on a computer and a phone",
 			name: "Your café",
 			tagline: "Fresh coffee from 7:30",
-			menuTitle: "On today",
+			links: ["Menu", "About", "Find us"],
 			menu: [
 				{ item: "Espresso", price: "CZK 55" },
 				{ item: "Cappuccino", price: "CZK 70" },
@@ -152,7 +153,7 @@ export const en: Dictionary = {
 		title: "Services and prices",
 		lead: "The price depends on the scope, and you know it exactly before I start.",
 		priceFrom: "from",
-		featuresTitle: "What it can include",
+		includesTitle: "What it can include",
 		calendarAlt: "The booking calendar in the Nohy v cajku admin app",
 		calculatorCta: "Estimate your price",
 		launchOffer:

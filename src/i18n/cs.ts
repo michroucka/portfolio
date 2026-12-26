@@ -41,7 +41,7 @@ export const cs = {
 			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro firmy a živnostníky z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
 	},
 	hero: {
-		title: "Weby a aplikace pro firmy a živnostníky",
+		title: "Weby a\u00a0aplikace pro\u00a0firmy a\u00a0živnostníky",
 		subtitle:
 			"Aby vás zákazníci našli, objednali se sami a vy měli míň papírování. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
@@ -85,6 +85,7 @@ export const cs = {
 			headline: "Nábytek, který vás přežije",
 			text: "Kuchyně, skříně a stoly z masivu. Zaměřím, vyrobím a namontuji.",
 			cta: "Domluvit zaměření",
+			works: { kitchen: "Dubová kuchyně", dining: "Jídelní stůl" },
 		},
 		electrician: {
 			trade: "Elektrikář",
@@ -105,7 +106,7 @@ export const cs = {
 			description: "Ukázka webu pro kavárnu na počítači a na telefonu",
 			name: "Vaše kavárna",
 			tagline: "Od půl osmé voní káva",
-			menuTitle: "Dnes nabízíme",
+			links: ["Nabídka", "O nás", "Kde jsme"],
 			menu: [
 				{ item: "Espresso", price: "55 Kč" },
 				{ item: "Cappuccino", price: "70 Kč" },
@@ -148,7 +149,7 @@ export const cs = {
 		title: "Služby a\u00a0ceny",
 		lead: "Cena záleží na rozsahu a\u00a0přesně ji znáte dřív, než začnu.",
 		priceFrom: "od",
-		featuresTitle: "Co může zahrnovat",
+		includesTitle: "Co může zahrnovat",
 		calendarAlt: "Kalendář rezervací v administraci Nohou v\u00a0cajku",
 		calculatorCta: "Spočítat přibližnou cenu",
 		launchOffer:

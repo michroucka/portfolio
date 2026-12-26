@@ -19,13 +19,13 @@ const dictionary = getDictionary(locale);
 const titleParts = splitLastWord(dictionary.hero.title);
 ---
 
-<section class="pt-10 md:pt-14">
-	<h1 class="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl">
+<section class="pt-[clamp(1.5rem,4vw,3.5rem)]">
+	<h1 class="text-display">
 		{titleParts.lead} <BrandDot animated>{titleParts.lastWord}</BrandDot>
 	</h1>
 	<div class="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
-		<p class="max-w-[46ch] text-lg">{dictionary.hero.subtitle}</p>
-		<div class="flex flex-wrap gap-4">
+		<p class="max-w-[44ch] text-lead">{dictionary.hero.subtitle}</p>
+		<div class="flex flex-wrap gap-3">
 			<a href={getSectionHref("contact", locale)} class="button-primary">
 				{dictionary.hero.primaryCta}
 			</a>
@@ -45,7 +45,7 @@ const titleParts = splitLastWord(dictionary.hero.title);
 		></div>
 		<a
 			href={getPath("project", locale, { slug: "nohy-v-cajku" })}
-			class="devices relative isolate mx-auto flex max-w-5xl items-end justify-center"
+			class="devices relative isolate mx-auto flex max-w-6xl items-end justify-center"
 		>
 			<div class="w-[82%] md:w-[76%]">
 				<Desktop>
@@ -53,7 +53,7 @@ const titleParts = splitLastWord(dictionary.hero.title);
 						src={webHome}
 						alt={dictionary.hero.desktopAlt}
 						widths={[400, 800, 1200, 1600]}
-						sizes="(min-width: 1072px) 747px, (min-width: 768px) 70vw, calc(79vw - 38px)"
+						sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 71vw"
 						loading="eager"
 						fetchpriority="high"
 					/>
@@ -65,7 +65,7 @@ const titleParts = splitLastWord(dictionary.hero.title);
 						src={bookingTime}
 						alt={dictionary.hero.phoneAlt}
 						widths={[200, 400, 600]}
-						sizes="(min-width: 1072px) 220px, 24vw"
+						sizes="(min-width: 1280px) 250px, 24vw"
 						loading="eager"
 					/>
 				</Phone>

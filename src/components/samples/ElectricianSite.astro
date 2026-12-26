@@ -14,12 +14,23 @@ const { texts, sizes } = Astro.props;
 
 <div class="site">
 	<div class="bar">
+		<svg viewBox="0 0 24 24" fill="currentColor">
+			<path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.4h-6.6z"></path>
+		</svg>
 		<SampleName default={texts.name} />
-		<span>{texts.hours}</span>
+		<span class="hours">{texts.hours}</span>
+		<span class="cta">{texts.cta}</span>
 	</div>
 	<p class="headline">{texts.headline}</p>
 	<span class="cta">{texts.cta}</span>
-	<Image src={electrician} alt="" widths={[300, 600]} sizes={sizes} />
+	<div class="photo">
+		<Image
+			src={electrician}
+			alt=""
+			widths={[300, 600, 1200]}
+			sizes={sizes}
+		/>
+	</div>
 	<div class="services">
 		{texts.services.map(({ title, text }) => (
 			<p>
@@ -34,7 +45,14 @@ const { texts, sizes } = Astro.props;
 	.site {
 		position: absolute;
 		inset: 0;
-		font-size: 1.7cqw;
+		display: grid;
+		grid-template:
+			"bar bar" auto
+			"headline headline" auto
+			"photo services" 1fr / 1.62fr 1fr;
+		gap: 1.5cqw;
+		padding: 2cqw 2.6cqw 2.6cqw;
+		font-size: 1.55cqw;
 		line-height: 1.35;
 		color: #111;
 		background-color: #ffd60a;
@@ -49,117 +67,143 @@ const { texts, sizes } = Astro.props;
 	}
 
 	.bar {
-		position: absolute;
-		inset: 0 0 auto;
+		grid-area: bar;
 		display: flex;
-		gap: 3cqw;
+		gap: 1.2cqw;
 		align-items: center;
-		justify-content: space-between;
-		padding: 1.4cqw 4cqw;
-		color: #fff;
+	}
+
+	.bar > svg {
+		flex: none;
+		width: 4.2cqw;
+		padding: 0.8cqw;
+		color: #ffd60a;
 		background-color: #111;
+		border-radius: 50%;
 	}
 
 	.bar :global(b) {
-		font-size: 2.8cqw;
+		margin-right: auto;
+		font-size: 2.9cqw;
 		line-height: 1.1;
 		overflow-wrap: anywhere;
 	}
 
-	.headline {
-		position: absolute;
-		top: 9cqw;
-		left: 4cqw;
-		width: 60cqw;
-		font-size: 11.5cqw;
-		line-height: 0.86;
-		text-transform: uppercase;
+	.hours {
+		margin-right: 1.5cqw;
+		font-weight: 600;
 	}
 
 	.cta {
-		position: absolute;
-		top: 32cqw;
-		left: 4cqw;
-		padding: 1.5cqw 3cqw;
-		font-size: 3.4cqw;
+		padding: 1cqw 2.2cqw;
+		font-size: 2.3cqw;
 		line-height: 1;
 		white-space: nowrap;
 		color: #ffd60a;
 		background-color: #111;
-		border-radius: 1cqw;
+		border-radius: 99cqw;
 	}
 
-	.site > :global(img) {
-		position: absolute;
-		top: 9cqw;
-		right: 4cqw;
-		width: 33cqw;
-		height: 26cqw;
+	.site > .cta {
+		display: none;
+	}
+
+	.headline {
+		grid-area: headline;
+		font-size: 11.4cqw;
+		line-height: 0.92;
+		letter-spacing: -0.015em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.photo {
+		grid-area: photo;
+		min-height: 0;
+	}
+
+	.photo > :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
-		object-position: 30% 50%;
-		border: 1cqw solid #fff;
-		rotate: 4deg;
+		object-position: 0 62%;
+		border-radius: 2cqw;
 	}
 
 	.services {
-		position: absolute;
-		inset: auto 0 0;
+		grid-area: services;
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 3cqw;
-		padding: 2.2cqw 4cqw;
+		align-content: space-evenly;
+		padding: 1.4cqw 2.6cqw;
 		background-color: #fff;
+		border-radius: 2cqw;
 	}
 
 	strong {
 		display: block;
-		font-size: 3.2cqw;
+		font-size: 3.5cqw;
 		line-height: 1.1;
 	}
 
 	@container (orientation: portrait) {
 		.site {
-			font-size: 4.8cqw;
+			grid-template:
+				"bar" auto
+				"headline" auto
+				"cta" auto
+				"photo" 1fr
+				"services" auto / 1fr;
+			gap: 4cqw;
+			padding: 15cqw 5cqw 7cqw;
+			font-size: 4.2cqw;
 		}
 
 		.bar {
-			padding: 15cqw 7cqw 4cqw;
+			gap: 3cqw;
+		}
+
+		.bar > svg {
+			width: 11cqw;
+			padding: 2.2cqw;
 		}
 
 		.bar :global(b) {
-			font-size: 7.4cqw;
+			font-size: 7.6cqw;
 		}
 
-		.bar > span,
-		.site > :global(img) {
+		.hours,
+		.bar > .cta {
 			display: none;
 		}
 
 		.headline {
-			top: 42cqw;
-			left: 7cqw;
-			width: 86cqw;
-			font-size: 19cqw;
+			font-size: 21cqw;
+			line-height: 0.88;
+			white-space: normal;
 		}
 
-		.cta {
-			top: 86cqw;
-			right: 7cqw;
-			left: 7cqw;
-			padding: 5cqw;
-			font-size: 10cqw;
+		.site > .cta {
+			display: block;
+			grid-area: cta;
+			padding: 4.6cqw;
+			font-size: 8.4cqw;
 			text-align: center;
-			border-radius: 3cqw;
+		}
+
+		.photo > :global(img) {
+			object-position: 22% 50%;
+			border-radius: 6cqw;
 		}
 
 		.services {
-			grid-template-columns: 1fr;
-			gap: 5cqw;
-			padding: 8cqw 7cqw 13cqw;
+			gap: 3cqw;
+			padding: 5cqw 6cqw;
+			border-radius: 6cqw;
 		}
 
 		strong {
-			font-size: 8.4cqw;
+			font-size: 7.6cqw;
 		}
 	}
 </style>

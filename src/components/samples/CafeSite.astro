@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import coffee from "../../assets/samples/coffee.webp";
+import cafe from "../../assets/samples/cafe.webp";
 import type { Dictionary } from "../../i18n/cs";
 import SampleName from "./SampleName.astro";
 
@@ -13,20 +13,24 @@ const { texts, sizes } = Astro.props;
 ---
 
 <div class="site">
-	<Image src={coffee} alt="" widths={[400, 800, 1500]} sizes={sizes} />
+	<Image src={cafe} alt="" widths={[600, 1000, 1800]} sizes={sizes} />
 	<div class="bar">
+		<span class="tagline">{texts.tagline}</span>
+		{texts.links.map((link) => (
+			<span class="link">{link}</span>
+		))}
+		<span class="cta">{texts.cta}</span>
+	</div>
+	<div class="name">
 		<SampleName default={texts.name} />
-		<p>{texts.tagline}</p>
 	</div>
 	<div class="menu">
-		<p class="title">{texts.menuTitle}</p>
 		{texts.menu.map(({ item, price }) => (
-			<p class="item">
+			<p>
 				<span>{item}</span>
 				<span>{price}</span>
 			</p>
 		))}
-		<span class="cta">{texts.cta}</span>
 	</div>
 </div>
 
@@ -34,16 +38,13 @@ const { texts, sizes } = Astro.props;
 	.site {
 		position: absolute;
 		inset: 0;
-		font-size: 1.8cqw;
-		line-height: 1.4;
-		color: #fbf3e4;
-		background-color: #17382f;
-	}
-
-	.site :global(b),
-	.title {
-		font-family: "Young Serif", serif;
-		font-weight: 400;
+		display: flex;
+		flex-direction: column;
+		padding: 2.4cqw 3.4cqw 2.6cqw;
+		font-size: 1.6cqw;
+		line-height: 1.35;
+		color: #ffe9cf;
+		background-color: #2a120b;
 	}
 
 	.site > :global(img) {
@@ -52,99 +53,151 @@ const { texts, sizes } = Astro.props;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 20% 60%;
-		filter: brightness(0.55);
+		object-position: 50% 30%;
+	}
+
+	/* Keeps the text readable without dimming the whole photo. */
+	.site::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			rgb(32 12 6 / 0.72),
+			rgb(32 12 6 / 0) 26% 38%,
+			rgb(32 12 6 / 0.9) 84%
+		);
+	}
+
+	.bar,
+	.name,
+	.menu {
+		position: relative;
+		z-index: 1;
 	}
 
 	.bar {
-		position: absolute;
-		top: 5cqw;
-		left: 4cqw;
-		width: 52cqw;
-	}
-
-	.bar :global(b) {
-		display: block;
-		font-size: 8cqw;
-		line-height: 1;
-		overflow-wrap: anywhere;
-	}
-
-	.bar > p {
-		margin-top: 2cqw;
-		font-size: 2.4cqw;
-	}
-
-	.menu {
-		position: absolute;
-		top: 5cqw;
-		right: 4cqw;
-		bottom: 5cqw;
 		display: flex;
-		flex-direction: column;
-		gap: 1.5cqw;
-		width: 33cqw;
-		padding: 3.5cqw;
-		background-color: #17382f;
+		gap: 3cqw;
+		align-items: center;
+		font-weight: 600;
 	}
 
-	.title {
-		margin-bottom: 1cqw;
-		font-size: 3.1cqw;
-	}
-
-	.item {
-		display: flex;
-		justify-content: space-between;
+	.tagline {
+		margin-right: auto;
+		font-family: "Gloock", serif;
+		font-size: 2.2cqw;
+		font-weight: 400;
 	}
 
 	.cta {
+		padding: 0.9cqw 2cqw;
+		white-space: nowrap;
+		color: #2a120b;
+		background-color: #ffe9cf;
+		border-radius: 99cqw;
+	}
+
+	.name {
 		margin-top: auto;
-		padding: 1.2cqw;
-		font-weight: 700;
-		text-align: center;
-		color: #17382f;
-		background-color: #f2b84b;
-		border-radius: 999px;
+	}
+
+	.name :global(b) {
+		display: block;
+		font-family: "Gloock", serif;
+		font-size: min(19cqw, 176cqw / var(--name-length));
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		white-space: nowrap;
+	}
+
+	.menu {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.2cqw;
+		margin-top: 1.6cqw;
+	}
+
+	.menu > p {
+		display: flex;
+		justify-content: space-between;
+		padding: 1cqw 1.5cqw;
+		background-color: rgb(255 233 207 / 0.16);
+		border-radius: 1cqw;
 	}
 
 	@container (orientation: portrait) {
 		.site {
-			font-size: 5cqw;
+			padding: 17cqw 6cqw 7cqw;
+			font-size: 4.4cqw;
+		}
+
+		/* Between the name and the menu, so a long name never runs over the photo. */
+		.site > :global(img) {
+			position: relative;
+			flex: 1;
+			order: 2;
+			width: calc(100% + 12cqw);
+			max-width: none;
+			min-height: 0;
+			margin: 5cqw -6cqw;
+			object-position: 24% 50%;
+		}
+
+		.site::after {
+			display: none;
 		}
 
 		.bar {
-			top: 22cqw;
-			left: 7cqw;
-			width: 86cqw;
+			display: contents;
 		}
 
-		.bar :global(b) {
-			font-size: 14cqw;
+		.bar > .link {
+			display: none;
 		}
 
-		.bar > p {
-			margin-top: 3cqw;
-			font-size: 5.4cqw;
+		.tagline {
+			position: relative;
+			z-index: 1;
+			order: 1;
+			margin-top: 2.5cqw;
+			font-size: 5.6cqw;
+		}
+
+		.name {
+			margin-top: 0;
+		}
+
+		.name :global(b) {
+			font-size: min(
+				23cqw,
+				158cqw / var(--longest-word),
+				330cqw / var(--name-length)
+			);
+			line-height: 0.95;
+			text-wrap: balance;
+			white-space: normal;
 		}
 
 		.menu {
-			top: auto;
-			right: 0;
-			bottom: 0;
-			left: 0;
-			gap: 3cqw;
-			width: auto;
-			padding: 9cqw 7cqw 13cqw;
+			order: 3;
+			grid-template-columns: 1fr;
+			gap: 1.8cqw;
+			margin-top: 0;
 		}
 
-		.title {
-			font-size: 8.4cqw;
+		.menu > p {
+			padding: 2cqw 4cqw;
+			border-radius: 3cqw;
 		}
 
 		.cta {
-			margin-top: 3cqw;
+			position: relative;
+			z-index: 1;
+			order: 4;
+			margin-top: 4cqw;
 			padding: 3.6cqw;
+			text-align: center;
 		}
 	}
 </style>

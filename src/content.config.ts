@@ -15,7 +15,7 @@ const services = defineCollection({
 		title: localized(z.string()),
 		description: localized(z.string()),
 		priceFrom: z.number().int().positive(),
-		features: localized(z.array(z.string())),
+		includes: localized(z.string()),
 		order: z.number().int(),
 		// The scope of some services is too open for the price calculator.
 		isEstimable: z.boolean().default(true),

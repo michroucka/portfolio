@@ -48,18 +48,18 @@
 /* Only for the sample sites, cut down to Czech; a browser downloads each one when its sample is
    first shown. Source: Fontsource, licences public/fonts/OFL-*.txt. */
 @font-face {
-	font-family: "Zilla Slab";
+	font-family: "Marcellus";
 	font-display: swap;
-	font-weight: 600;
-	src: url("/fonts/zilla-slab-czech-latin-ext.woff2") format("woff2");
+	font-weight: 400;
+	src: url("/fonts/marcellus-czech-latin-ext.woff2") format("woff2");
 	unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-017E;
 }
 
 @font-face {
-	font-family: "Zilla Slab";
+	font-family: "Marcellus";
 	font-display: swap;
-	font-weight: 600;
-	src: url("/fonts/zilla-slab-czech-latin.woff2") format("woff2");
+	font-weight: 400;
+	src: url("/fonts/marcellus-czech-latin.woff2") format("woff2");
 	unicode-range: U+0020-00FF, U+2013-201E;
 }
 
@@ -80,24 +80,28 @@
 }
 
 @font-face {
-	font-family: "Young Serif";
+	font-family: "Gloock";
 	font-display: swap;
 	font-weight: 400;
-	src: url("/fonts/young-serif-czech-latin-ext.woff2") format("woff2");
+	src: url("/fonts/gloock-czech-latin-ext.woff2") format("woff2");
 	unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-017E;
 }
 
 @font-face {
-	font-family: "Young Serif";
+	font-family: "Gloock";
 	font-display: swap;
 	font-weight: 400;
-	src: url("/fonts/young-serif-czech-latin.woff2") format("woff2");
+	src: url("/fonts/gloock-czech-latin.woff2") format("woff2");
 	unicode-range: U+0020-00FF, U+2013-201E;
 }
 
 :root {
 	/* Native UI (scrollbars, form fields, autofill) follows the colours. */
 	color-scheme: dark;
+	--page-margin: clamp(1.25rem, 5vw, 5rem);
+	--section-space: clamp(4.5rem, 8.5vw, 8rem);
+	--card-radius: clamp(0.875rem, 1.8vw, 1.625rem);
+	--field-radius: 0.625rem;
 	--theme-background: #0e0f11;
 	--theme-foreground: #f5f3ee;
 	--theme-surface: #1b1d21;
@@ -106,9 +110,8 @@
 	--theme-accent-hover: #ff7f57;
 	--theme-accent-foreground: #0e0f11;
 	--theme-line: #2a2d32;
+	--theme-soft: #26292e;
 	--theme-input: #a09f99;
-	/* Floating header; dark needs more, a shadow barely shows on Ink and Graphite. */
-	--theme-shadow: rgb(0 0 0 / 0.45);
 }
 
 /* Coloured fields: a section only overrides the tokens, so the components inside need no variants. */
@@ -123,12 +126,14 @@
 	--theme-accent-hover: #9a3412;
 	--theme-accent-foreground: #ffffff;
 	--theme-line: #d9dbdc;
+	--theme-soft: #dfe1e2;
 	--theme-input: #5c5f63;
 }
 
 [data-field="white"] {
 	--theme-background: #ffffff;
 	--theme-surface: #f3f4f4;
+	--theme-soft: #e8eaea;
 }
 
 /* The brand colour of Nohy v cajku; only the section about that project uses it. */
@@ -137,6 +142,7 @@
 	--theme-surface: #49343a;
 	--theme-muted: #c9b9b5;
 	--theme-line: #5d464c;
+	--theme-soft: #523a40;
 	--theme-input: #c9b9b5;
 }
 
@@ -146,6 +152,7 @@
 	--theme-surface: #523466;
 	--theme-muted: #d0c0da;
 	--theme-line: #68487c;
+	--theme-soft: #5a3a6e;
 	--theme-input: #d0c0da;
 }
 
@@ -160,6 +167,7 @@
 	--theme-accent-hover: #ffe4d9;
 	--theme-accent-foreground: #c2410c;
 	--theme-line: #dd8a68;
+	--theme-soft: #a5360a;
 	--theme-input: #ffffff;
 }
 
@@ -175,21 +183,31 @@
 	--color-accent-foreground: var(--theme-accent-foreground);
 	--color-line: var(--theme-line);
 	--color-input: var(--theme-input);
+	--color-soft: var(--theme-soft);
+
+	--radius-card: var(--card-radius);
+	--radius-field: var(--field-radius);
 
 	--font-sans: "Archivo", system-ui, sans-serif;
 
-	/* Type scale 1.25 (brand/README.md § 3): 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76 px.
-	   Tailwind's default sizes are disabled so nothing off-scale can be used by accident.
-	   sm (12.8 px) is one step below the base – only for the language switcher in the header.
-	   nav (18 px) is the one size off the scale: in the header 16 px reads small and 20 px crowded. */
+	/* Fluid sizes by role (brand/README.md § 3); the fixed ones below serve the subpages.
+	   Tailwind's default sizes are disabled so nothing off-scale can be used by accident. */
 	--text-*: initial;
 
-	--text-sm: 0.8rem;
-	--text-sm--line-height: 1.5;
-	--text-nav: 1.125rem;
-	--text-nav--line-height: 1.5;
-	--text-base: 1rem;
-	--text-base--line-height: 1.5;
+	--text-display: clamp(1.9rem, 1rem + 4.3vw, 5rem);
+	--text-display--line-height: 1.04;
+	--text-display--letter-spacing: -0.03em;
+	--text-title: clamp(1.7rem, 1.1rem + 2.5vw, 3.5rem);
+	--text-title--line-height: 1.07;
+	--text-price: clamp(1.7rem, 1.2rem + 1.7vw, 2.75rem);
+	--text-price--line-height: 1.1;
+	--text-heading: clamp(1.3rem, 1.1rem + 0.7vw, 1.8rem);
+	--text-heading--line-height: 1.18;
+	--text-lead: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+	--text-lead--line-height: 1.4;
+	--text-base: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
+	--text-base--line-height: 1.55;
+
 	--text-lg: 1.25rem;
 	--text-lg--line-height: 1.5;
 	--text-xl: 1.5625rem;
@@ -200,10 +218,6 @@
 	--text-3xl--line-height: 1.2;
 	--text-4xl: 3.0625rem;
 	--text-4xl--line-height: 1.1;
-	--text-5xl: 3.8125rem;
-	--text-5xl--line-height: 1.1;
-	--text-6xl: 4.75rem;
-	--text-6xl--line-height: 1.05;
 
 	/* Default duration and easing for all transition-* classes (brand rhythm, brand/README.md § 5). */
 	--default-transition-duration: 280ms;
@@ -286,10 +300,14 @@ body {
 /* Headings use the expanded width, body text the normal one (brand/README.md § 3).
    Sizes stay in the markup – they depend on where the heading sits. */
 @layer base {
+	body {
+		@apply text-base;
+	}
+
 	/* Height of the sticky header row (its min-height in Header.astro): one value for the header,
 	   anchor jumps and anything that has to reach under the header. */
 	:root {
-		--header-height: 4.75rem;
+		--header-height: 4.5rem;
 	}
 
 	html {
@@ -350,7 +368,7 @@ body {
 	h1,
 	h2,
 	h3 {
-		@apply font-extrabold font-stretch-expanded text-balance;
+		@apply font-extrabold font-stretch-expanded text-balance tracking-[-0.02em];
 
 		/* At 200 % text a single expanded word can be wider than a phone. */
 		overflow-wrap: break-word;
@@ -449,7 +467,7 @@ body {
 	}
 
 	& > p > img {
-		@apply border border-line;
+		@apply rounded-card;
 	}
 }
 
@@ -457,19 +475,25 @@ body {
 	@apply font-normal text-muted font-stretch-normal;
 }
 
-/* Shared shape of call-to-action links and buttons; colours come from button-primary / button-secondary.
-   min-h-12 (48 px) keeps the touch target above 44 px but lets the label wrap at 200 % zoom. */
+/* Shared shape of call-to-action links and buttons; colours come from the button-* utilities.
+   A minimum height keeps the touch target but lets the label wrap at 200 % zoom. */
 @utility button {
-	@apply inline-flex min-h-12 items-center justify-center rounded-full border px-6 py-3 text-center font-semibold font-stretch-expanded;
+	@apply inline-flex min-h-13 cursor-pointer items-center justify-center rounded-full px-[1.6rem] py-[0.7rem] text-center leading-[1.2] font-bold text-balance;
+
+	font-stretch: 118%;
 
 	&:focus-visible {
 		@apply outline-2 outline-offset-2 outline-accent;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		transition-property: background-color, border-color, color;
+		transition-property: background-color, color, scale;
 		transition-duration: var(--default-transition-duration);
 		transition-timing-function: var(--default-transition-timing-function);
+
+		&:active:not(:disabled) {
+			scale: 0.97;
+		}
 	}
 
 	&:disabled {
@@ -480,10 +504,10 @@ body {
 /* Accent pair from brand/README.md § 2: Signal + Ink on dark, Signal Deep + Paper on light.
    Hover shifts the shade: Signal Light on dark, Signal Dark on light – the text keeps its colour. */
 @utility button-primary {
-	@apply button border-accent bg-accent text-accent-foreground;
+	@apply button bg-accent text-accent-foreground;
 
 	&:hover:not(:disabled) {
-		@apply border-accent-hover bg-accent-hover;
+		@apply bg-accent-hover;
 	}
 
 	/* The page-wide selection has the colours of this button and would not show on it. */
@@ -494,10 +518,10 @@ body {
 
 /* For places where the accent already fills the surroundings (the form on the orange field). */
 @utility button-contrast {
-	@apply button border-foreground bg-foreground text-background;
+	@apply button bg-foreground text-background;
 
 	&:hover:not(:disabled) {
-		@apply border-muted bg-muted;
+		@apply bg-muted;
 	}
 
 	&:focus-visible {
@@ -505,18 +529,39 @@ body {
 	}
 }
 
-/* Muted (Ash / Slate) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
-@utility button-secondary {
-	@apply button border-muted bg-transparent text-foreground;
+/* The main action on a coloured field, where the accent would not stand out. */
+@utility button-light {
+	@apply button bg-[#ffffff] text-[#0e0f11];
 
 	&:hover:not(:disabled) {
-		@apply border-foreground;
+		@apply bg-[#e6e7e8];
 	}
+
+	&:focus-visible {
+		@apply outline-foreground;
+	}
+}
+
+/* A step away from the background, so it stays quieter than the main action beside it. */
+@utility button-secondary {
+	@apply button bg-soft text-foreground;
+
+	&:hover:not(:disabled) {
+		background-color: color-mix(
+			in srgb,
+			var(--theme-soft),
+			var(--theme-foreground) 14%
+		);
+	}
+}
+
+@utility section-space {
+	padding-block: var(--section-space);
 }
 
 /* Input (Ash / Slate) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
 @utility contact-form-field {
-	@apply w-full border border-input bg-background p-4 text-base font-normal text-foreground;
+	@apply w-full rounded-field border-2 border-input bg-background px-4 py-3 text-base font-normal text-foreground;
 
 	&:focus-visible {
 		@apply outline-2 outline-offset-2 outline-accent;
@@ -528,7 +573,7 @@ body {
 }
 
 @utility contact-form-label {
-	@apply text-base font-semibold text-foreground block mb-2 font-stretch-expanded;
+	@apply mb-1.5 block text-base font-semibold text-foreground;
 }
 
 @utility contact-form-error {
@@ -566,11 +611,11 @@ body {
 		}
 
 		&::picker(select) {
-			@apply mt-1 border border-line bg-surface p-1 text-foreground;
+			@apply mt-1 rounded-field border border-line bg-surface p-1 text-foreground;
 		}
 
 		& option {
-			@apply cursor-pointer px-3 py-2;
+			@apply cursor-pointer rounded-md px-3 py-2;
 		}
 
 		& option::checkmark {

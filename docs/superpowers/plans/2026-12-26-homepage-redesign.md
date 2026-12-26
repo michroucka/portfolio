@@ -135,7 +135,7 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 | 900–1199 | nadpis na 2 řádky | dva sloupce 1 : 2 | vedle sebe, telefon aspoň 220 px |
 | od 1200 | plné rozložení | plné rozložení | plné rozložení |
 
-- Současná hlavička s mobilním menu zůstává. Zjednodušená hlavička z návrhu se nepřebírá.
+- Hlavička je plný tmavý pruh jako v návrhu (původní plovoucí pilulka k novému vzhledu neseděla). Zůstává tečka u aktivní sekce a mobilní menu s velkými odkazy.
 - Velikosti v `rem`, stránka musí obstát při 200 % textu. Kroky spolupráce na 600–1199 px 2 × 2.
 - Nic podstatného se na mobilu neskrývá bez náhrady.
 
@@ -278,6 +278,14 @@ Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text 
 - [x] Hlavní spec: struktura stránky, témata, seznam klientského JavaScriptu. Starší spec označit jako nahrazený.
 - [x] Smazat nepoužité texty, komponenty a obrázky.
 - [x] Poukaz s kontaktem není na úvodní stránce (R3), případová studie se nemění.
+
+### Úkol 8: Dolaďování podle návrhu
+
+- [x] Z návrhu převzaté velikosti textu, tlačítka, zaoblené rohy, nadpis vlevo a úvodní text vpravo, karty služeb, časté otázky a kontakt ve dvou sloupcích.
+- [x] Karty služeb mají místo odrážek jednu větu „Co může zahrnovat“ (`includes` v `services.yaml`).
+- [x] Tři nové ukázkové weby: truhlář (Marcellus, světle šedozelená), elektrikář (Barlow Condensed, žlutá), kavárna (Gloock, fotka přes celou obrazovku).
+  Název kavárny se zvětší podle délky (`getNameFit`), na telefonu fotka leží mezi názvem a nabídkou, aby přes ni dlouhý název nešel.
+- [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), licence nevyžaduje uvedení autora.
 
 ## 5. Hotovo, když
 

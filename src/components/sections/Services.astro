@@ -28,13 +28,13 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 >
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 		<ServiceCard service={mainService} locale={locale} isMain>
-			<div class="overflow-hidden pl-6 md:pl-10 lg:pt-10 lg:pl-0">
+			<div class="self-end overflow-hidden rounded-t-xl">
 				<Image
 					src={calendar}
 					alt={dictionary.services.calendarAlt}
 					widths={[700, 1100, 1600]}
 					sizes="(min-width: 1024px) 800px, 130vw"
-					class="h-64 w-full rounded-tl-xl object-cover object-left-top sm:h-96 lg:h-108"
+					class="h-[clamp(14rem,30vw,27rem)] w-full object-cover object-left-top"
 				/>
 			</div>
 		</ServiceCard>
@@ -44,14 +44,14 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 	</div>
 	<div
 		data-reveal
-		class="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10"
+		class="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-8"
 	>
 		<a
 			href={getPath("calculator", locale)}
-			class="button-secondary md:max-w-1/2"
+			class="button-primary md:max-w-1/2"
 		>
 			{dictionary.services.calculatorCta}
 		</a>
-		<p class="max-w-[60ch] text-muted">{dictionary.services.launchOffer}</p>
+		<p class="max-w-[46ch]">{dictionary.services.launchOffer}</p>
 	</div>
 </Section>

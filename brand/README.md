@@ -56,8 +56,13 @@ na světlém vždy `positive`.
 
 Tlačítko CTA: na tmavém pozadí Signal, text Ink (6,7 : 1); na světlém pozadí Signal Deep, text White (5,2 : 1) – Ink na Signal Deep má jen 3,7 : 1, nepoužívat.
 Hover CTA jen posune odstín akcentu, text zůstává: na tmavém Signal Light (zesvětlí), na světlém Signal Dark (ztmaví).
-Na oranžovém poli (Signal Deep) je text i akcent bílý a hlavní tlačítko tmavé (Ink), další oranžová by na něm nebyla vidět.
+Na oranžovém poli (Signal Deep) je text i akcent bílý a hlavní tlačítko také bílé, další oranžová by na něm nebyla vidět.
 Signal na Paper (2,6 : 1) **nepoužívat** – na světlém vždy Signal Deep.
+
+**Tvar tlačítek:** plná pilulka bez okraje, výška 52 px (v hlavičce 44 px), Archivo 700 v šířce 118. Vedlejší tlačítko má jemnou výplň
+o krok od pozadí, ne obrys. Na barevných polích je hlavní tlačítko bílé, v bílé kartě formuláře tmavé (Ink).
+**Rohy:** karty a fotky 14–26 px podle šířky okna, položky otázek 12 px, formulářová pole 10 px. Hranaté zůstávají jen celé barevné pruhy a papírový diář.
+
 Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a ikony dosažených kroků. Akcentem jsou i odrážky seznamů a označený text
 (stejná dvojice barev jako CTA, na samotném CTA prohozená).
 Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
@@ -67,8 +72,9 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 - **Nadpisy:** Archivo, šířka 125 (Expanded), váha 700–800
 - **Text:** Archivo, šířka 100, váha 400–600
 - Jeden variabilní soubor (osy `wdth`, `wght`), licence SIL Open Font License – volné i pro logo a komerční použití.
-- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76 px (největší jen v hero). Mimo škálu je jen header: menu na širokém
-  desktopu (18 px) a přepínač jazyka (12,8 px, o stupeň pod základem). Fallback `system-ui, sans-serif`.
+- Velikosti plynule rostou se šířkou okna a mají pevné role (px mobil -> široký desktop): hlavní nadpis 32 -> 80, nadpis sekce 28 -> 56,
+  cena 28 -> 44, nadpis karty 21 -> 29, úvodní text 18 -> 24, základ 17 -> 18. Nadpisy mají prostrkání -0,02 až -0,03 em.
+- Fallback `system-ui, sans-serif`.
 - Logo je převedené do křivek – nikdy ho nepsat písmem.
 
 ## 4. Prvek značky: tečka
@@ -94,7 +100,7 @@ s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-redu
 
 ## 6. Pole webu
 
-Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hlavička, hero, podstránky a patička. Na úvodní stránce se s ním
+Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hlavička (plný pruh přes celou šířku), hero, podstránky a patička. Na úvodní stránce se s ním
 střídají barevná pole přes celou šířku okna: Mist, White a jako důraz Signal Deep. Oranžové pole nikdy nesousedí s dalším oranžovým.
 Švestková `#38252A` je barva projektu Nohy v cajku a patří jen k jeho scéně s rezervací, stejně jako rukopisné písmo Caveat v diáři.
 Fialová `#3F2350` patří jen k sekci o CareTrackeru, zelená `#2F5240` a růžová `#F8A3C0` jen ke kartám Umai a Drinky.

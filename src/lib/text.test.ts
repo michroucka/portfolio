@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitLastWord, splitWords } from "./text";
+import { getNameFit, splitLastWord, splitWords } from "./text";
 
 describe("splitLastWord", () => {
 	it("splits a sentence before the last word", () => {
@@ -45,5 +45,21 @@ describe("splitWords", () => {
 
 	it("ignores extra spaces", () => {
 		expect(splitWords("  Časté   otázky ")).toEqual(["Časté", "otázky"]);
+	});
+});
+
+describe("getNameFit", () => {
+	it("measures the whole name and its longest word", () => {
+		expect(getNameFit("Kavárna U Mlýna")).toEqual({
+			"--name-length": 15,
+			"--longest-word": 7,
+		});
+	});
+
+	it("never returns zero, which CSS could not divide by", () => {
+		expect(getNameFit("")).toEqual({
+			"--name-length": 1,
+			"--longest-word": 1,
+		});
 	});
 });

@@ -1,5 +1,5 @@
 ---
-// Custom menu icon: two square-ended bars, the lower one shorter and right-aligned
+// Custom menu icon: two bars, the lower one shorter and right-aligned
 // (matches bold Archivo and echoes the "_" cursor of the logo animation).
 // Decorative: the parent must provide the accessible name.
 // With morphOnDialogOpen the bars fold into a close icon inside an open <dialog>.
@@ -28,8 +28,15 @@ const {
 	data-morph={morphOnDialogOpen || undefined}
 >
 	<!-- 224 × 32 (16–240) and 144 × 32 (96–240), centred at y 80 and 176 -->
-	<rect x="16" y="64" width="224" height="32" data-line="top"></rect>
-	<rect x="96" y="160" width="144" height="32" data-line="bottom"></rect>
+	<rect x="16" y="64" width="224" height="32" rx="16" data-line="top"></rect>
+	<rect
+		x="96"
+		y="160"
+		width="144"
+		height="32"
+		rx="16"
+		data-line="bottom"
+	></rect>
 </svg>
 
 <style>

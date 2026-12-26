@@ -1,4 +1,6 @@
 ---
+import { getNameFit } from "../../lib/text";
+
 // The name typed by the visitor replaces the default one (script in SampleSites.astro).
 interface Props {
 	default: string;
@@ -7,4 +9,6 @@ interface Props {
 const { default: defaultName } = Astro.props;
 ---
 
-<b data-sample-name>{defaultName}</b>
+<b data-sample-name style={getNameFit(defaultName)}>
+	{defaultName}
+</b>

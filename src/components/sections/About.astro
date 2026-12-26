@@ -15,29 +15,29 @@ const { about } = getDictionary(locale);
 	id="about"
 	data-field="mist"
 	aria-labelledby="about-title"
-	class="full-bleed scroll-mt-[calc(-1*var(--header-height))] py-22 md:py-28"
+	class="full-bleed scroll-mt-[calc(-1*var(--header-height))] section-space"
 >
-	<div class="grid grid-cols-1 gap-10 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 lg:gap-20">
+	<div class="grid grid-cols-1 gap-10 md:grid-cols-[4fr_6fr] md:items-center md:gap-[clamp(2rem,6vw,6rem)] lg:grid-cols-[5fr_7fr]">
 		<Image
 			data-reveal
 			src={portrait}
 			alt={about.photoAlt}
 			widths={[400, 800, 1200]}
-			sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, calc(100vw - 48px)"
-			class="aspect-[4/5] w-full object-cover"
+			sizes="(min-width: 1280px) 495px, (min-width: 768px) 38vw, 90vw"
+			class="aspect-square w-full rounded-card object-cover md:aspect-[5/6]"
 		/>
 		<div data-reveal>
-			<h2 id="about-title" class="text-3xl md:text-4xl">
+			<h2 id="about-title" class="text-title">
 				{about.title}
 			</h2>
-			<p class="mt-6 max-w-[45ch] text-lg">{about.text}</p>
-			<dl class="mt-10 grid grid-cols-1 gap-6">
+			<p class="mt-5 max-w-[45ch] text-lead">{about.text}</p>
+			<dl class="mt-8 grid grid-cols-1 gap-5">
 				{about.reasons.map(({ title, text }) => (
 					<div>
-						<dt class="text-xl font-extrabold font-stretch-expanded">
+						<dt class="text-[1.2rem] font-bold font-stretch-[112%]">
 							{title}
 						</dt>
-						<dd class="mt-1">{text}</dd>
+						<dd>{text}</dd>
 					</div>
 				))}
 			</dl>
