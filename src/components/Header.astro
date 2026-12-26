@@ -4,7 +4,6 @@ import { type Page, type RouteParams, getPath } from "../i18n/routes";
 import Logo from "./Logo.astro";
 import { getSectionHref, sections } from "../lib/sections";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
-import MenuIcon from "./icons/MenuIcon.astro";
 import { pageContainer } from "../lib/site";
 
 interface Props {
@@ -18,10 +17,9 @@ const homePath = getPath("home", locale);
 const dictionary = getDictionary(locale);
 // Shared by the header and the mobile menu's top row – the menu and close buttons must line up exactly.
 const headerClasses = `${pageContainer} min-h-(--header-height) flex items-center justify-between`;
-const logoClasses = "w-56 lg:w-60";
+const logoClasses = "w-[min(14rem,52vw)] lg:w-60";
 const menuButtonClasses =
-	"block lg:hidden noscript:hidden p-4 -mr-[calc(1rem+0.16em)]";
-const menuIconSize = "1.75em";
+	"flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-soft px-3.5 font-semibold whitespace-nowrap font-stretch-[112%] lg:hidden noscript:hidden";
 ---
 
 <header class="sticky top-0 z-40 bg-background">
@@ -77,7 +75,8 @@ const menuIconSize = "1.75em";
 			aria-expanded="false"
 			class={menuButtonClasses}
 		>
-			<MenuIcon size={menuIconSize} />
+			<span aria-hidden="true" class="menu-mark"></span>
+			{dictionary.header.menu}
 		</button>
 	</div>
 
@@ -114,7 +113,8 @@ const menuIconSize = "1.75em";
 				aria-label={dictionary.header.menuClose}
 				class={menuButtonClasses}
 			>
-				<MenuIcon size={menuIconSize} morphOnDialogOpen />
+				<span aria-hidden="true" class="menu-mark"></span>
+				{dictionary.header.close}
 			</button>
 		</div>
 		<nav
@@ -192,6 +192,63 @@ const menuIconSize = "1.75em";
 	@media (forced-colors: active) {
 		.section-dot {
 			background-color: CanvasText;
+		}
+	}
+
+	/* The dot of the logo; in the open menu it stretches into a cross. */
+	.menu-mark {
+		position: relative;
+		width: 0.875rem;
+		height: 0.875rem;
+	}
+
+	.menu-mark::before,
+	.menu-mark::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		width: 0.5rem;
+		height: 0.5rem;
+		margin: auto;
+		background-color: var(--theme-accent);
+		border-radius: 1rem;
+	}
+
+	dialog[open] .menu-mark::before,
+	dialog[open] .menu-mark::after {
+		width: 1rem;
+		height: 0.1875rem;
+		rotate: 45deg;
+	}
+
+	dialog[open] .menu-mark::after {
+		rotate: -45deg;
+	}
+
+	@starting-style {
+		dialog[open] .menu-mark::before,
+		dialog[open] .menu-mark::after {
+			width: 0.5rem;
+			height: 0.5rem;
+			rotate: 0deg;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.menu-mark::before,
+		.menu-mark::after {
+			transition-property: width, height, rotate;
+			transition-duration: 300ms;
+			transition-timing-function: var(
+				--default-transition-timing-function
+			);
+		}
+	}
+
+	@media (forced-colors: active) {
+		.menu-mark::before,
+		.menu-mark::after {
+			background-color: ButtonText;
 		}
 	}
 

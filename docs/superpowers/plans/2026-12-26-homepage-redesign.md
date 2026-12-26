@@ -135,7 +135,7 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 | 900–1199 | nadpis na 2 řádky | dva sloupce 1 : 2 | vedle sebe, telefon aspoň 220 px |
 | od 1200 | plné rozložení | plné rozložení | plné rozložení |
 
-- Hlavička je plný tmavý pruh jako v návrhu (původní plovoucí pilulka k novému vzhledu neseděla). Zůstává tečka u aktivní sekce. Mobilní menu je panel, který se vysune z hlavičky přes ztmavenou stránku: odkazy (tečka loga za aktivní sekcí), Kontakt a jazyk. Menu přes celou obrazovku s oranžovou částí se zkusilo a zamítlo.
+- Hlavička je plný tmavý pruh jako v návrhu (původní plovoucí pilulka k novému vzhledu neseděla). Zůstává tečka u aktivní sekce. Mobilní menu otevírá pilulka „Menu“ s oranžovou tečkou, která se rozevře do křížku. Je to panel, který se vysune z hlavičky přes ztmavenou stránku: odkazy (tečka loga za aktivní sekcí), Kontakt a jazyk. Menu přes celou obrazovku s oranžovou částí se zkusilo a zamítlo.
 - Velikosti v `rem`, stránka musí obstát při 200 % textu. Kroky spolupráce na 600–1199 px 2 × 2.
 - Nic podstatného se na mobilu neskrývá bez náhrady.
 
