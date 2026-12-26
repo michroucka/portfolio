@@ -259,7 +259,7 @@ Poznámky k provedení:
 - `SampleSites.astro` a `components/samples/`. Texty jsou ve slovnících, ne v `concepts.yaml`: každá ukázka má jiné rozložení i jiné údaje, takže společné schéma by nic nehlídalo.
 - Obor přepíná CSS (`:has()`), takže funguje i bez JavaScriptu. Skript jen vkládá název a bez něj je skryté jen pole pro název.
 - Na mobilu je telefon a pod ním počítač místo přepínače Telefon / Počítač. O jedno ovládání méně.
-- Fotky jsou pod CC0, takže se autor neuvádí: [skříň s hoblíky](https://wordpress.org/photos/photo/4136662eec/), [rozvaděč](https://wordpress.org/photos/photo/21368448ed/) a káva, vše z WordPress Photo Directory.
+- Fotky jsou pod CC0, takže se autor neuvádí: [hoblík](https://stocksnap.io/photo/woodworking-shavings-1DMG58KRJ8) ze StockSnapu (zesvětlený a oteplený), [rozvaděč](https://wordpress.org/photos/photo/21368448ed/) a káva z WordPress Photo Directory.
 
 ### Úkol 6: Dotazník k návrhu zdarma
 

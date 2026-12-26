@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import tools from "../../assets/samples/tools.webp";
+import plane from "../../assets/samples/plane.webp";
 import type { Dictionary } from "../../i18n/cs";
 import SampleName from "./SampleName.astro";
 
@@ -21,7 +21,7 @@ const { texts, sizes } = Astro.props;
 		))}
 	</div>
 	<p class="headline">{texts.headline}</p>
-	<Image src={tools} alt="" widths={[300, 600, 1000]} sizes={sizes} />
+	<Image src={plane} alt="" widths={[300, 600, 960]} sizes={sizes} />
 	<div class="side">
 		<p>{texts.text}</p>
 		<span class="cta">{texts.cta}</span>
@@ -76,7 +76,7 @@ const { texts, sizes } = Astro.props;
 		width: 66cqw;
 		height: calc(100% - 20cqw);
 		object-fit: cover;
-		object-position: 50% 34%;
+		object-position: 55% 80%;
 	}
 
 	.side {

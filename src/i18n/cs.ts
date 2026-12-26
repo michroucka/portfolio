@@ -265,7 +265,7 @@ export const cs = {
 			},
 			{
 				question: "Jaké technologie používáte?",
-				answer: "Weby stavím v Astru, aplikace v Next.js, Reactu a Javě se Spring Boot, data ukládám do PostgreSQL. AI používám jako nástroj, ale rozhodnutí i výsledný kód vždy projdou mýma rukama a ručím za ně.",
+				answer: "Moderní, hlavně React a TypeScript. AI používám jako nástroj, ale rozhodnutí i výsledný kód vždy projdou mýma rukama a ručím za ně.",
 			},
 		],
 	},

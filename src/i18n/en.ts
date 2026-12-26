@@ -268,7 +268,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "What technologies do you use?",
-				answer: "I build websites in Astro and apps in Next.js, React and Java with Spring Boot, with data in PostgreSQL. I use AI as a tool, but the decisions and the final code always go through my hands, and I stand behind them.",
+				answer: "Modern ones, mainly React and TypeScript. I use AI as a tool, but the decisions and the final code always go through my hands, and I stand behind them.",
 			},
 		],
 	},
