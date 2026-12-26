@@ -577,7 +577,7 @@ body {
 }
 
 /* The native box cannot be rounded, so it is drawn here; forced colors get the native one back. */
-@utility contact-form-checkbox {
+@utility form-checkbox {
 	@apply grid size-6 shrink-0 cursor-pointer appearance-none place-items-center rounded-[0.5rem] border-2 border-input bg-background;
 
 	&::before {
