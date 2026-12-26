@@ -1,8 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import calendar from "../../assets/projects/nohy-v-cajku/screens/admin-calendar-tablet.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
-import { getSectionHref } from "../../lib/sections";
 import ServiceCard from "../cards/ServiceCard.astro";
 import Section from "../Section.astro";
 
@@ -13,45 +14,44 @@ interface Props {
 
 const { services, locale } = Astro.props;
 const dictionary = getDictionary(locale);
+
+const MAIN_SERVICE = "website-with-system";
+const mainService = services.find(({ id }) => id === MAIN_SERVICE);
+if (!mainService) throw new Error(`Service ${MAIN_SERVICE} not found`);
+const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 ---
 
-<Section id="services" title={dictionary.services.title}>
-	<div class="grid gap-4">
-		{services.map((service) => (
+<Section
+	id="services"
+	title={dictionary.services.title}
+	lead={dictionary.services.lead}
+>
+	<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+		<ServiceCard service={mainService} locale={locale} isMain>
+			<div class="overflow-hidden pl-6 md:pl-10 lg:pt-10 lg:pl-0">
+				<Image
+					src={calendar}
+					alt={dictionary.services.calendarAlt}
+					widths={[700, 1100, 1600]}
+					sizes="(min-width: 1024px) 800px, 130vw"
+					class="h-64 w-full rounded-tl-xl object-cover object-left-top sm:h-96 lg:h-108"
+				/>
+			</div>
+		</ServiceCard>
+		{otherServices.map((service) => (
 			<ServiceCard service={service} locale={locale} />
 		))}
 	</div>
-	<div data-reveal class="mt-8">
-		<a href={getPath("calculator", locale)} class="button-secondary">
-			{dictionary.services.calculatorCta}
-		</a>
-	</div>
 	<div
 		data-reveal
-		class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
+		class="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10"
 	>
-		<p class="shrink-0 text-5xl font-semibold whitespace-nowrap text-accent font-stretch-expanded">
-			{dictionary.services.launchOffer.discount}
-		</p>
-		<div>
-			<p class="text-xl font-semibold font-stretch-expanded">
-				{dictionary.services.launchOffer.title}
-			</p>
-			<p class="mt-2 max-w-prose">
-				{dictionary.services.launchOffer.text}
-			</p>
-		</div>
-	</div>
-	<p data-reveal class="mt-8">
-		{dictionary.services.priceNote}
-	</p>
-	<p data-reveal class="mt-4">
-		{dictionary.services.somethingElse}{" "}
 		<a
-			href={getSectionHref("contact", locale)}
-			class="-my-3 inline-block py-3 font-semibold text-accent link-underline"
+			href={getPath("calculator", locale)}
+			class="button-secondary md:max-w-1/2"
 		>
-			{dictionary.services.somethingElseLink}
+			{dictionary.services.calculatorCta}
 		</a>
-	</p>
+		<p class="max-w-[60ch] text-muted">{dictionary.services.launchOffer}</p>
+	</div>
 </Section>

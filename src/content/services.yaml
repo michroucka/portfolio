@@ -3,8 +3,8 @@
       cs: Prezentační web
       en: Business website
   description:
-      cs: Web, na kterém zákazník hned zjistí, co děláte, kde vás najde a jak se vám ozvat. Hodí se pro řemeslníky, salony, kavárny i další firmy, které si lidé hledají na internetu.
-      en: A website where customers see right away what you do, where to find you and how to get in touch. It suits tradespeople, salons, cafés and other businesses people look for online.
+      cs: Co děláte, kde vás najdou a jak se vám ozvat.
+      en: What you do, where to find you and how to get in touch.
   priceFrom: 7900
   features:
       cs:
@@ -30,8 +30,8 @@
       cs: Web s rezervacemi
       en: Website with bookings
   description:
-      cs: Zákazníci si termín vyberou sami, třeba večer z gauče, a vám kvůli každé objednávce nemusí zvonit telefon uprostřed práce. Novou rezervaci hned vidíte v kalendáři.
-      en: Customers pick an appointment themselves, even in the evening from the sofa, and your phone doesn’t have to ring in the middle of work for every booking. You see each new one in your calendar right away.
+      cs: Zákazníci si vyberou termín sami. Vy máte přehledný kalendář a oni připomínku.
+      en: Customers pick an appointment themselves. You get a clear calendar and they get a reminder.
   priceFrom: 19900
   features:
       cs:
@@ -53,8 +53,8 @@
       cs: Aplikace na míru
       en: Custom application
   description:
-      cs: Když vám tabulky a papíry přestávají stačit. Aplikaci postavím podle toho, jak vaše firma funguje, takže se nemusíte přizpůsobovat hotovému programu.
-      en: For when spreadsheets and paper are no longer enough. I build the application around the way your business works, so you don’t have to adapt to off-the-shelf software.
+      cs: Když tabulky a papíry přestávají stačit. Postavím ji podle toho, jak vaše firma funguje.
+      en: For when spreadsheets and paper are no longer enough. Built around the way your business works.
   priceFrom: 39900
   isEstimable: false
   features:

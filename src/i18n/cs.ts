@@ -117,21 +117,45 @@ export const cs = {
 			cta: "Rezervovat stůl",
 		},
 	},
-	services: {
-		title: "Služby",
-		priceFrom: "od",
-		calculatorCta: "Spočítat přibližnou cenu",
-		priceNote: "Přesnou cenu vám řeknu po nezávazné konzultaci.",
-		launchOffer: {
-			title: "Zaváděcí nabídka",
-			discount: "\u221215\u00a0%",
-			text: "První tři klienti získají slevu 15\u00a0% z celkové ceny výměnou za krátkou referenci a souhlas s ukázkou projektu v mém portfoliu.",
+	designOffer: {
+		title: "Nejdřív uvidíte návrh, pak se rozhodnete",
+		text: "Po krátké konzultaci nebo dotazníku vám připravím návrh úvodní stránky zdarma. Nelíbí se? Nic neplatíte.",
+		cta: "Chci návrh zdarma",
+	},
+	careTracker: {
+		title: "Výkaz se vyplní sám",
+		text: "Zapíšete práci v\u00a0mobilu a\u00a0měsíční výkaz vznikne z\u00a0těch samých dat.",
+		note: "CareTracker je moje vlastní aplikace pro pečovatelské služby, zatím ve vývoji.",
+		demoCta: "Vyzkoušet na ukázkových datech",
+		storyCta: "Celý příběh",
+		overviewAlt: "Přehled provedených úkonů v\u00a0CareTrackeru",
+		phoneAlt: "CareTracker v\u00a0telefonu",
+	},
+	ownProjects: {
+		title: "Tohle jsem si postavil pro sebe",
+		lead: "Vlastní projekty, které doma opravdu používáme.",
+		umai: {
+			name: "Umai",
+			text: "Recepty, které se přepočítají podle počtu porcí. S\u00a0nákupním seznamem a\u00a0vařením krok za krokem.",
+			alt: "Umai v\u00a0telefonu: recept s\u00a0přepočtem porcí a\u00a0vaření krok za krokem",
 		},
-		somethingElse: "Potřebujete něco jiného?",
-		somethingElseLink: "Napište mi",
+		drinks: {
+			name: "Drinky",
+			text: "Koktejlové menu do mobilu i\u00a0k\u00a0vytištění. 38\u00a0drinků, vybírá se podle toho, na co máte chuť.",
+			alt: "Koktejlové menu v\u00a0telefonu: výběr podle chuti a\u00a0seznam drinků",
+		},
+	},
+	services: {
+		title: "Služby a\u00a0ceny",
+		lead: "Cena záleží na rozsahu a\u00a0přesně ji znáte dřív, než začnu.",
+		priceFrom: "od",
+		featuresTitle: "Co může zahrnovat",
+		calendarAlt: "Kalendář rezervací v administraci Nohou v\u00a0cajku",
+		calculatorCta: "Spočítat přibližnou cenu",
+		launchOffer:
+			"První tři klienti mají za krátkou referenci a\u00a0ukázku v\u00a0portfoliu slevu 15\u00a0%.",
 	},
 	projects: {
-		title: "Vybrané projekty",
 		types: {
 			web: "Web",
 			"web-app": "Web s aplikací",
@@ -168,103 +192,41 @@ export const cs = {
 		next: "Další obrázek",
 	},
 	process: {
-		title: "Jak spolupráce probíhá",
-		intro: "Nemusíte webům rozumět. Během vývoje se dál věnujete své firmě – většinu věcí zařídím sám a ozvu se, jen když budu potřebovat váš názor. Nakonec vám všechno srozumitelně ukážu, abyste s hotovým webem nebo aplikací uměli v klidu pracovat.",
+		title: "Jak to probíhá",
 		steps: [
 			{
-				title: "Konzultace",
-				description:
-					"Sejdeme se osobně nebo online a projdeme, jak vaše firma funguje, co vás zdržuje a co vám chybí. Poradím, jestli se vám víc vyplatí web, aplikace, nebo obojí. Nezávazně a zdarma.",
+				title: "Probereme to",
+				text: "Osobně nebo online, zdarma. Řeknete mi, co vás zdržuje.",
 			},
 			{
-				title: "Návrh",
-				description:
-					"Sepíšu, co přesně postavím, kolik to bude stát a kdy to bude hotové. Nabídku si v klidu projdete, a co vám nebude sedět, upravíme. Začínám, až ji schválíte.",
+				title: "Uvidíte návrh a\u00a0cenu",
+				text: "Začínám, až obojí schválíte.",
 			},
 			{
-				title: "Podklady",
-				description:
-					"Pošlete mi texty, fotky a logo, pokud je máte. S texty vám rád pomůžu na základě krátkého rozhovoru. Pokud zatím nemáte vůbec nic, dá se po domluvě vyřešit i jednoduché logo nebo základní focení v rozumné vzdálenosti.",
+				title: "Stavím, vy koukáte",
+				text: "Na odkazu vidíte, jak web roste, a\u00a0píšete mi, co chcete jinak.",
 			},
 			{
-				title: "Vývoj",
-				description:
-					"Hned na začátku dostanete odkaz, na kterém uvidíte, jak web nebo aplikace roste. Otevřete si ho na počítači i na mobilu a napíšete mi, co byste chtěli jinak.",
-			},
-			{
-				title: "Spuštění",
-				description:
-					"Pomůžu vám vybrat hosting a koupit doménu, obojí platíte přímo poskytovateli. Pak všechno spustím, nastavím pro vyhledávače a ukážu vám, jak se vším pracovat.",
-			},
-			{
-				title: "Podpora",
-				description:
-					"Po spuštění nezmizím. Když bude potřeba něco opravit, upravit nebo přidat, stačí napsat nebo zavolat a domluvíme se, co a kdy udělám.",
+				title: "Spustím a\u00a0zaučím",
+				text: "Ukážu vám, jak s\u00a0tím pracovat.",
 			},
 		],
 	},
 	about: {
-		title: "O mně",
-		text: [
-			"Jmenuji se Michal Roučka, pocházím z Plzeňska a stavím weby a aplikace pro firmy a živnostníky. Nejvíc mě baví, když po mně zůstane něco, co lidem každý den ulehčuje práci.",
-			"Většinou to začíná papírovým diářem, tabulkou, ve které se už nikdo nevyzná, nebo telefonem, který zvoní uprostřed práce. Hledám, co z toho za vás může převzít web nebo aplikace, a stavím je tak, aby se s nimi dobře pracovalo i lidem, kteří na počítače moc nejsou.",
-			"Kromě programování fotím a okrajově se věnuji i grafice, takže mi záleží nejen na tom, jak web funguje, ale i na tom, jak vypadá a jestli sedí k vaší firmě.",
-			"U každé zakázky chci nejdřív pochopit, jak vaše firma funguje, a teprve potom navrhuji řešení. Sejdeme se osobně nebo online, takže nezáleží na tom, odkud z republiky jste.",
-		],
-		cta: "Chcete probrat svůj projekt?",
-		ctaLink: "Napište mi",
-		whyMe: {
-			title: "Proč já",
-			intro: "Web dnes s pomocí AI vygeneruje za pár minut kdokoli. Rozdíl poznáte ve chvíli, kdy má něco opravdu umět, něco se pokazí nebo je potřeba ho změnit.",
-			reasons: [
-				{
-					title: "AI používám jako nástroj",
-					description:
-						"Jako skoro každému vývojáři dnes mi AI pomáhá pracovat rychleji a ověřit víc řešení v kratším čase. Rozhodnutí, architektura i finální kód ale vždy prochází mýma rukama. Když se pak něco pokazí nebo je potřeba změna, vím přesně, kam sáhnout. Výsledku vždy rozumím a ručím za něj.",
-				},
-				{
-					title: "Vzdělání v oboru",
-					description:
-						"Vystudoval jsem softwarové inženýrství na Západočeské univerzitě a nyní pokračuji v magisterském studiu. Díky tomu nedělám věci jen „aby na první pohled fungovaly“ – stavím je tak, aby byly spolehlivé a daly se do budoucna bezbolestně rozšiřovat.",
-				},
-				{
-					title: "Weby i větší systémy",
-					description:
-						"Postavím jednoduchý web i aplikaci pro každodenní provoz: rezervace s připomínkami, online platby, různá oprávnění pro zaměstnance nebo automatické měsíční výkazy.",
-					demo: {
-						before: "Práci s oprávněními i výkazy si můžete rovnou vyzkoušet v ",
-						link: "živém demu",
-						after: " mojí aplikace CareTracker.",
-					},
-				},
-				{
-					title: "Jednáte přímo se mnou",
-					description:
-						"Web i aplikaci osobně navrhnu, naprogramuji a spustím. Mluvíte tak rovnou s tím, kdo na projektu pracuje – bez tiché pošty přes obchodníka nebo projekťáka. A když budete něco potřebovat i po spuštění, víte, komu zavolat.",
-				},
-			],
-		},
-		valuesTitle: "Na čem si zakládám",
-		values: [
+		title: "Jednáte přímo se mnou",
+		text: "Jsem Michal Roučka z\u00a0Plzeňska. Web nebo aplikaci navrhnu, naprogramuji i\u00a0spustím sám.",
+		reasons: [
 			{
-				title: "Odpověď do dvou pracovních dnů",
-				description:
-					"Na zprávu se ozvu nejpozději do dvou pracovních dnů. Všechno probereme jasně a srozumitelně.",
+				title: "Vystudoval jsem to",
+				text: "Softwarové inženýrství na Západočeské univerzitě.",
 			},
 			{
 				title: "Žádné překvapení na faktuře",
-				description:
-					"Zaplatíte přesně tolik, na kolika se předem domluvíme. Pokud budete chtít něco navíc, nejdřív se domluvíme na ceně a termínu.",
+				text: "Něco navíc? Nejdřív se domluvíme na ceně.",
 			},
 			{
 				title: "Všechno patří vám",
-				description:
-					"Doména i hosting jsou na vaše jméno a hotový web nebo aplikace patří vám. Kdybyste někdy chtěli pokračovat s někým jiným, nic vás u mě nedrží.",
-			},
-			{
-				title: "Průběžně vidíte, na čem pracuji",
-				description:
-					"Na výsledek se můžete podívat dávno před dokončením a rovnou ho připomínkovat. Spouštíme až ve chvíli, kdy oba víme, že je to ono.",
+				text: "Doména i\u00a0hosting jsou na vaše jméno.",
 			},
 		],
 		photoAlt: "Portrét Michala Roučky",
@@ -301,6 +263,10 @@ export const cs = {
 				question:
 					"Co když něco nebude fungovat nebo se mi nebude líbit?",
 				answer: "Funkční chyby opravuji 6 měsíců od předání zdarma. První měsíc máte navíc až 5 hodin úprav v ceně, pokud nejdou nad domluvený rozsah.",
+			},
+			{
+				question: "Používáte AI?",
+				answer: "Ano, jako nástroj. Rozhodnutí i výsledný kód ale vždy projdou mýma rukama a ručím za ně.",
 			},
 		],
 	},
@@ -341,12 +307,8 @@ export const cs = {
 		},
 	},
 	contact: {
-		title: "Kontakt",
-		intro: "Napište mi přes formulář, pošlete e-mail nebo rovnou zavolejte. Ozvu se do dvou pracovních dnů a domluvíme si nezávaznou konzultaci.",
-		launchOffer: {
-			text: "První tři klienti získají slevu 15\u00a0%.",
-			link: "Víc o nabídce",
-		},
+		title: "Napište, co vaše firma potřebuje",
+		lead: "Ozvu se do dvou pracovních dnů. Konzultace je zdarma.",
 		calculatorHint: {
 			before: "Nevíte, kolik by web stál? Naklikejte si ho v ",
 			link: "kalkulačce",
@@ -358,11 +320,14 @@ export const cs = {
 			name: "Jméno",
 			email: "E-mail",
 			phone: "Telefon",
-			phoneOptional: "(volitelné)",
+			optional: "(volitelné)",
 			service: "Služba",
 			servicePlaceholder: "Vyberte službu…",
 			serviceOther: "Něco jiného",
 			message: "Zpráva",
+			wantsDesign: "Chci návrh úvodní stránky zdarma",
+			currentWebsite: "Odkaz na web nebo sociální sítě",
+			likedWebsites: "Weby, které se vám líbí",
 			honeypot: "Toto pole nevyplňujte",
 			submit: "Odeslat",
 			sending: "Odesílám…",
@@ -392,12 +357,12 @@ export const cs = {
 		title: "Ochrana osobních údajů",
 		description:
 			"Jaké osobní údaje zpracovávám, když mi napíšete, proč, jak dlouho a jaká máte práva.",
-		updated: "Platné od 28. 10. 2026",
+		updated: "Platné od 26. 12. 2026",
 		controllerTitle: "Kdo údaje zpracovává",
 		controllerText: "Správcem osobních údajů jsem já:",
 		dataTitle: "Jaké údaje a proč",
 		dataText:
-			"Když mi napíšete přes formulář nebo e-mailem, zpracovávám vaše jméno, e-mail, telefon (pokud ho uvedete) a text zprávy. Použiju je jen k tomu, abych vám odpověděl a případně připravil nabídku.",
+			"Když mi napíšete přes formulář nebo e-mailem, zpracovávám vaše jméno, e-mail, telefon (pokud ho uvedete), text zprávy a odkazy, které k ní přidáte. Použiju je jen k tomu, abych vám odpověděl a případně připravil nabídku.",
 		legalBasisText:
 			"Právním základem je můj oprávněný zájem odpovědět na váš dotaz (čl. 6 odst. 1 písm. f GDPR). Pokud se domluvíme na spolupráci, jde o jednání o smlouvě a její plnění (čl. 6 odst. 1 písm. b GDPR).",
 		retentionTitle: "Jak dlouho",

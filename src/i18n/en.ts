@@ -121,21 +121,45 @@ export const en: Dictionary = {
 			cta: "Book a table",
 		},
 	},
-	services: {
-		title: "Services",
-		priceFrom: "from",
-		calculatorCta: "Estimate your price",
-		launchOffer: {
-			title: "Launch offer",
-			discount: "\u221215%",
-			text: "The first three clients get 15% off the total price in exchange for a short testimonial and permission to show the project in my portfolio.",
+	designOffer: {
+		title: "See the design first, then decide",
+		text: "After a short consultation or questionnaire, I’ll design your homepage for free. Don’t like it? You pay nothing.",
+		cta: "Get a free design",
+	},
+	careTracker: {
+		title: "Reports that fill themselves in",
+		text: "Log the work on your phone and the monthly report comes from the same data.",
+		note: "CareTracker is my own app for home care services, still in development.",
+		demoCta: "Try it with sample data",
+		storyCta: "Full story",
+		overviewAlt: "Overview of completed care tasks in CareTracker",
+		phoneAlt: "CareTracker on a phone",
+	},
+	ownProjects: {
+		title: "I built these for myself",
+		lead: "My own projects that we really use at home.",
+		umai: {
+			name: "Umai",
+			text: "Recipes that adjust to the number of servings. With a shopping list and step-by-step cooking.",
+			alt: "Umai on a phone: a recipe with adjustable servings and step-by-step cooking",
 		},
-		priceNote: "I will give you an exact price after a free consultation.",
-		somethingElse: "Need something else?",
-		somethingElseLink: "Get in touch",
+		drinks: {
+			name: "Drinks",
+			text: "A cocktail menu for your phone or for print. 38 drinks to pick by what you’re in the mood for.",
+			alt: "Cocktail menu on a phone: choosing by taste and a list of drinks",
+		},
+	},
+	services: {
+		title: "Services and prices",
+		lead: "The price depends on the scope, and you know it exactly before I start.",
+		priceFrom: "from",
+		featuresTitle: "What it can include",
+		calendarAlt: "The booking calendar in the Nohy v cajku admin app",
+		calculatorCta: "Estimate your price",
+		launchOffer:
+			"The first three clients get 15% off for a short testimonial and a place in my portfolio.",
 	},
 	projects: {
-		title: "Selected projects",
 		types: {
 			web: "Website",
 			"web-app": "Website and app",
@@ -172,103 +196,41 @@ export const en: Dictionary = {
 		next: "Next image",
 	},
 	process: {
-		title: "How we work together",
-		intro: "You don’t need to know anything about websites. During development you keep running your business – I handle most things myself and only get in touch when I need your opinion. At the end I show you everything in plain words, so you can work with the finished website or app with ease.",
+		title: "How it works",
 		steps: [
 			{
-				title: "Consultation",
-				description:
-					"We meet in person or online and go through how your business works, what slows you down and what you’re missing. I advise whether a website, an app or both would pay off more for you. Free and with no obligation.",
+				title: "We talk it through",
+				text: "In person or online, for free. You tell me what slows you down.",
 			},
 			{
-				title: "Proposal",
-				description:
-					"I write down exactly what I’ll build, how much it will cost and when it will be done. You go through the proposal at your own pace and we change whatever doesn’t suit you. I start once you approve it.",
+				title: "You see a design and a price",
+				text: "I start once you approve both.",
 			},
 			{
-				title: "Materials",
-				description:
-					"Send me your texts, photos and logo if you have them. I’m happy to help you with the texts based on a short chat. If you don’t have anything yet, we can also arrange a simple logo or a basic photo shoot within a reasonable distance.",
+				title: "I build, you watch",
+				text: "You follow the progress at a link and tell me what to change.",
 			},
 			{
-				title: "Development",
-				description:
-					"Right at the start you get a link where you can watch the website or app grow. Open it on your computer or phone and write to me about anything you’d like to be different.",
-			},
-			{
-				title: "Launch",
-				description:
-					"I help you choose hosting and buy a domain, and you pay the providers directly for both. Then I launch everything, set it up for search engines and show you how to work with it all.",
-			},
-			{
-				title: "Support",
-				description:
-					"I don’t disappear after launch. When something needs fixing, changing or adding, just write or call and we agree on what I’ll do and when.",
+				title: "I launch it and show you around",
+				text: "You learn how to work with it.",
 			},
 		],
 	},
 	about: {
-		title: "About me",
-		text: [
-			"My name is Michal Roučka, I come from the Pilsen Region and I build websites and apps for businesses and sole traders. What I enjoy most is leaving behind something that makes people’s work easier every day.",
-			"It usually starts with a paper diary, a spreadsheet nobody can find their way around any more, or a phone that rings in the middle of work. I look for what a website or an app can take over for you, and I build them to be easy to use even for people who aren’t good with computers.",
-			"Besides programming, I take photos and do a little graphic design, so I care not only about how a website works, but also about how it looks and whether it suits your business.",
-			"On every project I first want to understand how your business works, and only then do I design a solution. We can meet in person or online, so it doesn’t matter where in the country you are.",
-		],
-		cta: "Want to talk about your project?",
-		ctaLink: "Get in touch",
-		whyMe: {
-			title: "Why me",
-			intro: "With AI, anyone can generate a website in a few minutes today. You notice the difference when it really has to do something, when something breaks or when it needs to change.",
-			reasons: [
-				{
-					title: "I use AI as a tool",
-					description:
-						"Like almost every developer today, I use AI to work faster and try out more solutions in less time. But the decisions, the architecture and the final code always go through my hands. So when something breaks or needs to change, I know exactly where to look. I always understand the result and stand behind it.",
-				},
-				{
-					title: "A degree in the field",
-					description:
-						"I have a bachelor’s degree in software engineering from the University of West Bohemia and I’m now continuing with a master’s. That’s why I don’t make things that just “seem to work at first glance” – I build them to be reliable and painless to extend in the future.",
-				},
-				{
-					title: "Websites and larger systems",
-					description:
-						"I build simple websites as well as apps for daily operations: bookings with reminders, online payments, different permissions for employees or automatic monthly reports.",
-					demo: {
-						before: "You can try working with permissions and reports right away in the ",
-						link: "live demo",
-						after: " of my own app, CareTracker.",
-					},
-				},
-				{
-					title: "You deal directly with me",
-					description:
-						"I personally design, code and launch the website or app. You talk straight to the person working on the project – no game of telephone through a salesperson or a project manager. And if you need something after launch, you know who to call.",
-				},
-			],
-		},
-		valuesTitle: "What I stand for",
-		values: [
+		title: "You deal directly with me",
+		text: "I’m Michal Roučka from the Pilsen Region. I design, code and launch your website or app myself.",
+		reasons: [
 			{
-				title: "A reply within two working days",
-				description:
-					"I get back to you within two working days at the latest. We go through everything clearly and in plain language.",
+				title: "I studied this",
+				text: "Software engineering at the University of West Bohemia.",
 			},
 			{
 				title: "No surprises on the invoice",
-				description:
-					"You pay exactly what we agree on up front. If you want something extra, we first agree on the price and the deadline.",
+				text: "Something extra? We agree on the price first.",
 			},
 			{
 				title: "Everything is yours",
-				description:
-					"The domain and hosting are in your name, and the finished website or app belongs to you. If you ever want to continue with someone else, nothing ties you to me.",
-			},
-			{
-				title: "You see what I’m working on",
-				description:
-					"You can look at the result long before it’s finished and give feedback right away. We only launch once we both know it’s right.",
+				text: "The domain and hosting are in your name.",
 			},
 		],
 		photoAlt: "Portrait of Michal Roučka",
@@ -304,6 +266,10 @@ export const en: Dictionary = {
 			{
 				question: "What if something doesn’t work or I don’t like it?",
 				answer: "I fix functional errors for free for 6 months after handover. In the first month you also get up to 5 hours of changes included in the price, as long as they stay within the agreed scope.",
+			},
+			{
+				question: "Do you use AI?",
+				answer: "Yes, as a tool. The decisions and the final code always go through my hands, and I stand behind them.",
 			},
 		],
 	},
@@ -344,12 +310,8 @@ export const en: Dictionary = {
 		},
 	},
 	contact: {
-		title: "Contact",
-		intro: "Write to me using the form, send an email or just give me a call. I’ll get back to you within two working days and we’ll set up a free consultation.",
-		launchOffer: {
-			text: "The first three clients get 15% off.",
-			link: "About the offer",
-		},
+		title: "Tell me what your business needs",
+		lead: "I’ll get back to you within two working days. The consultation is free.",
 		calculatorHint: {
 			before: "Not sure what a website would cost? Put it together in the ",
 			link: "calculator",
@@ -361,11 +323,14 @@ export const en: Dictionary = {
 			name: "Name",
 			email: "Email",
 			phone: "Phone",
-			phoneOptional: "(optional)",
+			optional: "(optional)",
 			service: "Service",
 			servicePlaceholder: "Select a service…",
 			serviceOther: "Something else",
 			message: "Message",
+			wantsDesign: "I’d like a free homepage design",
+			currentWebsite: "Link to your website or social media",
+			likedWebsites: "Websites you like",
 			honeypot: "Don’t fill in this field",
 			submit: "Send",
 			sending: "Sending…",
@@ -396,12 +361,12 @@ export const en: Dictionary = {
 		title: "Privacy policy",
 		description:
 			"What personal data I process when you contact me, why, for how long and what your rights are.",
-		updated: "Effective as of 28 October 2026",
+		updated: "Effective as of 26 December 2026",
 		controllerTitle: "Who processes your data",
 		controllerText: "I am the controller of your personal data:",
 		dataTitle: "What data and why",
 		dataText:
-			"When you contact me through the form or by e-mail, I process your name, e-mail, phone number (if you provide it) and the text of your message. I use them only to reply to you and, if relevant, to prepare an offer.",
+			"When you contact me through the form or by e-mail, I process your name, e-mail, phone number (if you provide it), the text of your message and any links you add to it. I use them only to reply to you and, if relevant, to prepare an offer.",
 		legalBasisText:
 			"The legal basis is my legitimate interest in answering your enquiry (Art. 6(1)(f) GDPR). If we agree to work together, it is entering into and performing a contract (Art. 6(1)(b) GDPR).",
 		retentionTitle: "For how long",

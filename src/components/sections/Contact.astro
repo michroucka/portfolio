@@ -3,9 +3,11 @@ import type { CollectionEntry } from "astro:content";
 import { actions } from "astro:actions";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
-import { getSectionHref } from "../../lib/sections";
 import { contactFormMessages, toInlineJson } from "../../lib/contact/messages";
-import { findServiceMismatch } from "../../lib/contact/schema";
+import {
+	findServiceMismatch,
+	LINKS_MAX_LENGTH,
+} from "../../lib/contact/schema";
 import { siteDetails, telHref } from "../../lib/site";
 import CalculatorHint from "../CalculatorHint.astro";
 import Section from "../Section.astro";
@@ -28,33 +30,32 @@ if (serviceMismatch.length > 0) {
 		`Services collection and contactServices differ: ${serviceMismatch.join(", ")}`,
 	);
 }
+const linkFields = [
+	{
+		name: "currentWebsite",
+		id: "contact-current-website",
+		label: dictionary.contact.form.currentWebsite,
+	},
+	{
+		name: "likedWebsites",
+		id: "contact-liked-websites",
+		label: dictionary.contact.form.likedWebsites,
+	},
+];
 const messagesJson = toInlineJson(
 	contactFormMessages(dictionary.contact.form, email),
 );
 ---
 
-<Section id="contact" title={dictionary.contact.title} field="orange">
-	<div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+<Section
+	id="contact"
+	title={dictionary.contact.title}
+	lead={dictionary.contact.lead}
+	field="orange"
+>
+	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.2fr]">
 		<div data-reveal>
-			<p class="max-w-[60ch] text-lg">{dictionary.contact.intro}</p>
-			<p class="mt-4 max-w-[60ch]">
-				{dictionary.contact.launchOffer.text}{" "}
-				<a
-					href={getSectionHref("services", locale)}
-					class="-my-3 inline-block py-3 font-semibold whitespace-nowrap text-accent link-underline"
-				>
-					{dictionary.contact.launchOffer.link}
-				</a>
-			</p>
-			{showsCalculatorHint && (
-				<p class="mt-4 max-w-[60ch]">
-					<CalculatorHint
-						hint={dictionary.contact.calculatorHint}
-						locale={locale}
-					/>
-				</p>
-			)}
-			<dl class="mt-8 grid gap-4">
+			<dl class="grid gap-4">
 				<div>
 					<dt class="text-muted">{dictionary.contact.emailLabel}</dt>
 					<dd class="text-xl">
@@ -83,6 +84,14 @@ const messagesJson = toInlineJson(
 					</div>
 				)}
 			</dl>
+			{showsCalculatorHint && (
+				<p class="mt-8 max-w-[60ch]">
+					<CalculatorHint
+						hint={dictionary.contact.calculatorHint}
+						locale={locale}
+					/>
+				</p>
+			)}
 		</div>
 
 		<script
@@ -93,7 +102,7 @@ const messagesJson = toInlineJson(
 		<form
 			method="POST"
 			action={actions.contact}
-			class="grid gap-6 p-6 md:p-10"
+			class="group/form grid grid-cols-1 gap-6 p-6 md:p-10"
 			data-field="white"
 			data-contact-form
 			data-reveal
@@ -141,7 +150,7 @@ const messagesJson = toInlineJson(
 				<label for="contact-phone" class="contact-form-label">
 					{dictionary.contact.form.phone}{" "}
 					<span class="text-muted font-normal font-stretch-normal">
-						{dictionary.contact.form.phoneOptional}
+						{dictionary.contact.form.optional}
 					</span>
 				</label>
 				<input
@@ -204,6 +213,42 @@ const messagesJson = toInlineJson(
 					class="contact-form-error"
 					data-field-error="message"
 				></p>
+			</div>
+
+			<label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
+				<input
+					type="checkbox"
+					name="wantsDesign"
+					value="yes"
+					data-wants-design
+					class="size-6 shrink-0 accent-accent"
+				/>
+				{dictionary.contact.form.wantsDesign}
+			</label>
+			<div class="hidden grid-cols-1 gap-6 group-has-[[data-wants-design]:checked]/form:grid">
+				{linkFields.map(({ name, id, label }) => (
+					<div>
+						<label for={id} class="contact-form-label">
+							{label}{" "}
+							<span class="text-muted font-normal font-stretch-normal">
+								{dictionary.contact.form.optional}
+							</span>
+						</label>
+						<input
+							type="text"
+							name={name}
+							id={id}
+							maxlength={LINKS_MAX_LENGTH}
+							aria-describedby={`${id}-error`}
+							class="contact-form-field"
+						/>
+						<p
+							id={`${id}-error`}
+							class="contact-form-error"
+							data-field-error={name}
+						></p>
+					</div>
+				))}
 			</div>
 
 			{/* select-none keeps the label out of the text when a visitor copies the whole page. */}
@@ -558,6 +603,14 @@ const messagesJson = toInlineJson(
 	);
 
 	nearViewport.observe(form);
+
+	const wantsDesign = requireElement("[data-wants-design]", HTMLInputElement);
+	for (const link of document.querySelectorAll("[data-request-design]")) {
+		link.addEventListener("click", () => {
+			wantsDesign.checked = true;
+		});
+	}
+
 	form.addEventListener("input", clearFieldError);
 	form.addEventListener("submit", handleSubmit);
 	submitButton.disabled = false;

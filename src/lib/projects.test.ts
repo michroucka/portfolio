@@ -85,7 +85,6 @@ const baseData: SharedData = {
 	demoUrl: "https://demo.example.com",
 	repoUrl: "https://github.com/example/repo",
 	status: "live",
-	featured: true,
 	order: 1,
 };
 
@@ -128,7 +127,6 @@ describe("findMismatchedFields", () => {
 		demoUrl: "https://demo.example.org",
 		repoUrl: "https://github.com/example/other",
 		status: "in-development",
-		featured: false,
 		order: 2,
 	};
 
@@ -234,13 +232,12 @@ describe("assertProjectTranslations", () => {
 		const message = getErrorMessage(() =>
 			assertProjectTranslations([
 				buildEntry("cs/alpha"),
-				buildEntry("en/alpha", { order: 2, featured: false }),
+				buildEntry("en/alpha", { order: 2 }),
 			]),
 		);
 
 		expect(message).toContain("alpha");
 		expect(message).toContain("order");
-		expect(message).toContain("featured");
 	});
 
 	it("missing and mismatched at once → lists both", () => {
@@ -263,15 +260,15 @@ describe("getProjectsForLocale", () => {
 		expect(
 			getProjectsForLocale(
 				[
-					{ id: "en/a", data: { order: 1, featured: false } },
-					{ id: "cs/a", data: { order: 1, featured: true } },
-					{ id: "cs/b", data: { order: 2, featured: false } },
+					{ id: "en/a", data: { order: 1 } },
+					{ id: "cs/a", data: { order: 1 } },
+					{ id: "cs/b", data: { order: 2 } },
 				],
 				"cs",
 			),
 		).toEqual([
-			{ id: "cs/a", data: { order: 1, featured: true } },
-			{ id: "cs/b", data: { order: 2, featured: false } },
+			{ id: "cs/a", data: { order: 1 } },
+			{ id: "cs/b", data: { order: 2 } },
 		]);
 	});
 
@@ -279,14 +276,14 @@ describe("getProjectsForLocale", () => {
 		expect(
 			getProjectsForLocale(
 				[
-					{ id: "cs/a", data: { order: 2, featured: true } },
-					{ id: "cs/b", data: { order: 1, featured: false } },
+					{ id: "cs/a", data: { order: 2 } },
+					{ id: "cs/b", data: { order: 1 } },
 				],
 				"cs",
 			),
 		).toEqual([
-			{ id: "cs/b", data: { order: 1, featured: false } },
-			{ id: "cs/a", data: { order: 2, featured: true } },
+			{ id: "cs/b", data: { order: 1 } },
+			{ id: "cs/a", data: { order: 2 } },
 		]);
 	});
 
@@ -294,41 +291,27 @@ describe("getProjectsForLocale", () => {
 		expect(
 			getProjectsForLocale(
 				[
-					{ id: "cs/b", data: { order: 1, featured: true } },
-					{ id: "cs/a", data: { order: 1, featured: false } },
+					{ id: "cs/b", data: { order: 1 } },
+					{ id: "cs/a", data: { order: 1 } },
 				],
 				"cs",
 			),
 		).toEqual([
-			{ id: "cs/a", data: { order: 1, featured: false } },
-			{ id: "cs/b", data: { order: 1, featured: true } },
+			{ id: "cs/a", data: { order: 1 } },
+			{ id: "cs/b", data: { order: 1 } },
 		]);
 	});
 
 	it("does not mutate the input array", () => {
 		const entries = [
-			{ id: "cs/a", data: { order: 2, featured: false } },
-			{ id: "cs/b", data: { order: 1, featured: false } },
+			{ id: "cs/a", data: { order: 2 } },
+			{ id: "cs/b", data: { order: 1 } },
 		];
 		const snapshot = structuredClone(entries);
 
 		getProjectsForLocale(entries, "cs");
 
 		expect(entries).toEqual(snapshot);
-	});
-
-	it("featuredOnly returns only featured entries", () => {
-		expect(
-			getProjectsForLocale(
-				[
-					{ id: "en/a", data: { order: 1, featured: true } },
-					{ id: "cs/a", data: { order: 2, featured: true } },
-					{ id: "cs/b", data: { order: 1, featured: false } },
-				],
-				"cs",
-				{ featuredOnly: true },
-			),
-		).toEqual([{ id: "cs/a", data: { order: 2, featured: true } }]);
 	});
 });
 

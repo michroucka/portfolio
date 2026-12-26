@@ -140,6 +140,15 @@
 	--theme-input: #c9b9b5;
 }
 
+/* The brand colour of CareTracker; only the section about that project uses it. */
+[data-field="violet"] {
+	--theme-background: #3f2350;
+	--theme-surface: #523466;
+	--theme-muted: #d0c0da;
+	--theme-line: #68487c;
+	--theme-input: #d0c0da;
+}
+
 /* Signal Deep. The accent turns white, as no shade of orange would show on it. */
 [data-field="orange"] {
 	color-scheme: light;
@@ -342,6 +351,9 @@ body {
 	h2,
 	h3 {
 		@apply font-extrabold font-stretch-expanded text-balance;
+
+		/* At 200 % text a single expanded word can be wider than a phone. */
+		overflow-wrap: break-word;
 	}
 
 	/* pretty avoids a single word on the last line; browsers without support simply wrap as usual. */

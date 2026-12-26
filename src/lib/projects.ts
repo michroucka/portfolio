@@ -9,7 +9,6 @@ export type ProjectEntry = {
 	id: string;
 	data: {
 		order: number;
-		featured: boolean;
 	};
 };
 
@@ -43,16 +42,12 @@ function slugOf(entry: ProjectEntry): string {
 export function getProjectsForLocale<T extends ProjectEntry>(
 	entries: T[],
 	locale: Locale,
-	options?: { featuredOnly?: boolean },
 ): T[] {
 	const entriesOfLocale = entries.filter(
 		(entry) => parseProjectId(entry.id).locale === locale,
 	);
-	const selectedEntries = options?.featuredOnly
-		? entriesOfLocale.filter((entry) => entry.data.featured)
-		: entriesOfLocale;
 
-	return selectedEntries.toSorted(
+	return entriesOfLocale.toSorted(
 		(a, b) =>
 			a.data.order - b.data.order ||
 			slugOf(a).localeCompare(slugOf(b), "en"),
@@ -91,7 +86,6 @@ export const sharedProjectFields = [
 	"demoUrl",
 	"repoUrl",
 	"status",
-	"featured",
 	"order",
 ] as const;
 

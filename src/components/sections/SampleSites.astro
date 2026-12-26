@@ -50,9 +50,9 @@ const trades: { id: Trade; photo?: Photo }[] = [
 			data-reveal
 			class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
 		>
-			<fieldset>
+			<fieldset class="min-w-0">
 				<legend class="contact-form-label">{samples.tradeLabel}</legend>
-				<div class="flex rounded-full bg-line p-1">
+				<div class="flex flex-wrap rounded-3xl bg-line p-1">
 					{trades.map(({ id }, index) => (
 						<label class="trade">
 							<input

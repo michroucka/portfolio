@@ -53,6 +53,44 @@ describe("buildContactEmail", () => {
 	);
 });
 
+describe("buildContactEmail with a free design", () => {
+	const links = {
+		currentWebsite: "facebook.com/truhlarstvi",
+		likedWebsites: "example.cz",
+	};
+
+	it("lists the request and the links", () => {
+		const { text } = buildContactEmail(
+			{ ...inquiry, ...links, wantsDesign: "yes" },
+			"Prezentační web",
+			addresses,
+		);
+		expect(text).toContain("Chce návrh úvodní stránky zdarma");
+		expect(text).toContain("Současný web: facebook.com/truhlarstvi");
+		expect(text).toContain("Líbí se: example.cz");
+	});
+
+	it("leaves out links that were not filled in", () => {
+		const { text } = buildContactEmail(
+			{ ...inquiry, currentWebsite: "", wantsDesign: "yes" },
+			"Prezentační web",
+			addresses,
+		);
+		expect(text).not.toContain("Současný web");
+		expect(text).not.toContain("Líbí se");
+	});
+
+	it("leaves out the links when the design is not requested", () => {
+		const { text } = buildContactEmail(
+			{ ...inquiry, ...links },
+			"Prezentační web",
+			addresses,
+		);
+		expect(text).not.toContain("návrh");
+		expect(text).not.toContain("facebook.com");
+	});
+});
+
 describe("sendContactEmail", () => {
 	const email = buildContactEmail(inquiry, "Prezentační web", addresses);
 	const errorDetail = "API key is invalid: re_secret";
