@@ -173,6 +173,12 @@ const menuButtonClasses =
 		}
 	}
 
+	/* The links inherit the colour while the header fades it. With a fade of their own on top
+	   they would finish long after the rest of the header. */
+	.nav-link {
+		transition-property: background-size;
+	}
+
 	/* The full stop of the logo marks the section the visitor is reading. The negative margin
 	   takes back its width, so that the links never move. */
 	.nav-link::after {
@@ -193,8 +199,11 @@ const menuButtonClasses =
 
 	@media (prefers-reduced-motion: no-preference) {
 		.nav-link::after {
-			transition: scale var(--default-transition-duration)
-				var(--default-transition-timing-function);
+			transition-property: scale, background-color;
+			transition-duration: var(--default-transition-duration);
+			transition-timing-function: var(
+				--default-transition-timing-function
+			);
 		}
 	}
 
