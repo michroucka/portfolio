@@ -44,12 +44,11 @@ export const en: Dictionary = {
 	hero: {
 		title: "Websites and apps for businesses and sole traders",
 		subtitle:
-			"They bring you clients and save you time. All custom-built, no templates. Customers find you easily and book online, while your own app replaces paper and spreadsheets. Based in the Pilsen Region, working across Czechia.",
+			"So customers find you, book on their own, and you have less paperwork. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
-		careTrackerAlt:
-			"CareTracker on a laptop: monthly overview of a home care service",
-		nohyVCajkuAlt: "Nohy v cajku on a phone: the website’s home page",
+		desktopAlt: "Nohy v cajku on a computer: the website’s home page",
+		phoneAlt: "Nohy v cajku on a phone: choosing a booking time",
 	},
 	services: {
 		title: "Services",

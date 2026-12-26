@@ -1,13 +1,13 @@
 ---
 import { Image } from "astro:assets";
-import careTrackerDashboard from "../../assets/projects/caretracker/screens/dashboard.png";
-import nohyVCajkuHome from "../../assets/projects/nohy-v-cajku/screens/web-home-phone.png";
+import bookingTime from "../../assets/projects/nohy-v-cajku/screens/booking-time.png";
+import webHome from "../../assets/projects/nohy-v-cajku/screens/web-home.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import { getSectionHref } from "../../lib/sections";
 import { splitLastWord } from "../../lib/text";
 import BrandDot from "../BrandDot.astro";
-import Laptop from "../devices/Laptop.astro";
+import Desktop from "../devices/Desktop.astro";
 import Phone from "../devices/Phone.astro";
 
 interface Props {
@@ -19,14 +19,13 @@ const dictionary = getDictionary(locale);
 const titleParts = splitLastWord(dictionary.hero.title);
 ---
 
-<section class="grid gap-12 pt-16 pb-10 md:pt-24 md:pb-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:pt-32 lg:pb-20">
-	<div>
-		<h1 class="text-2xl sm:text-4xl xl:text-5xl">
-			{titleParts.lead}{" "}
-			<BrandDot animated>{titleParts.lastWord}</BrandDot>
-		</h1>
-		<p class="mt-6 max-w-[42ch] text-lg">{dictionary.hero.subtitle}</p>
-		<div class="mt-8 flex flex-wrap gap-4">
+<section class="pt-10 md:pt-14">
+	<h1 class="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl">
+		{titleParts.lead} <BrandDot animated>{titleParts.lastWord}</BrandDot>
+	</h1>
+	<div class="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+		<p class="max-w-[46ch] text-lg">{dictionary.hero.subtitle}</p>
+		<div class="flex flex-wrap gap-4">
 			<a href={getSectionHref("contact", locale)} class="button-primary">
 				{dictionary.hero.primaryCta}
 			</a>
@@ -38,52 +37,46 @@ const titleParts = splitLastWord(dictionary.hero.title);
 			</a>
 		</div>
 	</div>
-	<div class="relative max-w-2xl pb-[7%]">
-		<a
-			href={getPath("project", locale, { slug: "caretracker" })}
-			class="device-link mr-[6%] block"
-		>
-			<Laptop>
-				<Image
-					src={careTrackerDashboard}
-					alt={dictionary.hero.careTrackerAlt}
-					widths={[400, 800, 1200]}
-					sizes="(min-width: 1280px) 460px, (min-width: 1024px) 36vw, (min-width: 768px) 560px, 82vw"
-					loading="eager"
-				/>
-			</Laptop>
-		</a>
+	<div class="relative isolate mt-12 pb-10 md:mt-14 md:pb-14">
+		<div
+			aria-hidden="true"
+			data-field="orange"
+			class="full-bleed absolute inset-x-0 top-[38%] bottom-0 -z-10"
+		></div>
 		<a
 			href={getPath("project", locale, { slug: "nohy-v-cajku" })}
-			class="device-link absolute right-0 bottom-0 block w-[27%]"
+			class="devices relative isolate mx-auto flex max-w-5xl items-end justify-center"
 		>
-			<Phone screenColor="#38252a">
-				<Image
-					src={nohyVCajkuHome}
-					alt={dictionary.hero.nohyVCajkuAlt}
-					widths={[200, 400]}
-					sizes="(min-width: 640px) 180px, 25vw"
-					loading="eager"
-				/>
-			</Phone>
+			<div class="w-[82%] md:w-[76%]">
+				<Desktop>
+					<Image
+						src={webHome}
+						alt={dictionary.hero.desktopAlt}
+						widths={[400, 800, 1200, 1600]}
+						sizes="(min-width: 1072px) 747px, (min-width: 768px) 70vw, calc(79vw - 38px)"
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</Desktop>
+			</div>
+			<div class="relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]">
+				<Phone screenColor="#38252a">
+					<Image
+						src={bookingTime}
+						alt={dictionary.hero.phoneAlt}
+						widths={[200, 400, 600]}
+						sizes="(min-width: 1072px) 220px, 24vw"
+						loading="eager"
+					/>
+				</Phone>
+			</div>
 		</a>
 	</div>
 </section>
 
 <style>
-	.device-link:focus-visible {
-		outline: 2px solid var(--theme-accent);
-		outline-offset: 4px;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.device-link {
-			transition: translate var(--default-transition-duration)
-				var(--default-transition-timing-function);
-		}
-
-		.device-link:hover {
-			translate: 0 -0.375rem;
-		}
+	.devices:focus-visible {
+		outline: 2px solid var(--theme-foreground);
+		outline-offset: 0.5rem;
 	}
 </style>

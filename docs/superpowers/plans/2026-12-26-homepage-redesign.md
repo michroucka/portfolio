@@ -82,7 +82,7 @@ CareTracker se představí obecněji („zapíšete v terénu, výkaz se vyplní
 - Vlastní kresba v SVG: stolní počítač ve stylu iMacu (tenký rámeček, brada, stojan) a telefon s výřezem ve tvaru pilulky.
   Bez loga, názvu výrobku a cizích obrázků. Vzhled jen připomíná, nekopíruje: [pravidla Applu](https://developer.apple.com/app-store/marketing/guidelines/)
   jsou k napodobeninám výrobků přísná.
-- Jedna komponenta rámečku pro hero, ukázkové weby, rezervaci i vlastní projekty. Bez naklánění a bez skriptu.
+- Komponenty `Desktop.astro` a `Phone.astro` společné pro hero, ukázkové weby, rezervaci i vlastní projekty. Bez naklánění a bez skriptu.
 
 ### Návrh zdarma
 
@@ -209,10 +209,11 @@ Poznámky k provedení:
 **Soubory:** `HomePage.astro`, `sections/*`, `sections.ts`, `structured-data.ts` (jen kontrola), slovníky
 
 - [ ] Nové pořadí, pole a texty podle oddílu 3. Diář zatím ve statické podobě, web se jménem firmy se přidá až v úkolu 5.
-- [ ] Hero, CareTracker, O mně, postup a kontakt podle tabulky polí. Svislé mezery zhruba o třetinu menší než v návrhu.
+- [x] Hero: velký nadpis, pod ním podtitul s tlačítky, zařízení stojí na oranžovém pruhu.
+- [ ] CareTracker, O mně, postup a kontakt podle tabulky polí. Svislé mezery zhruba o třetinu menší než v návrhu.
 - [ ] Pořadí v menu odpovídá pořadí na stránce, kotvy a tečka v menu fungují.
 - [ ] Odkazy na případové studie a kalkulačku zůstávají.
-- [ ] Komponenta `DeviceFrame.astro` (počítač a telefon v SVG) podle oddílu „Zařízení kolem snímků“.
+- [x] Komponenty `Desktop.astro` a `Phone.astro` podle oddílu „Zařízení kolem snímků“. Kreslené v CSS, protože obsah obrazovky je HTML a zaoblení se škáluje s šířkou.
 - [ ] Obrázky přes `astro:assets` se `sizes`, přednostně se načítá jen hlavní obrázek v hero.
 
 ### Úkol 4: Scéna s diářem

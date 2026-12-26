@@ -67,7 +67,7 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 - **Nadpisy:** Archivo, šířka 125 (Expanded), váha 700–800
 - **Text:** Archivo, šířka 100, váha 400–600
 - Jeden variabilní soubor (osy `wdth`, `wght`), licence SIL Open Font License – volné i pro logo a komerční použití.
-- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 px. Mimo škálu je jen header: menu na širokém
+- Škála 1,25: 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76 px (největší jen v hero). Mimo škálu je jen header: menu na širokém
   desktopu (18 px) a přepínač jazyka (12,8 px, o stupeň pod základem). Fallback `system-ui, sans-serif`.
 - Logo je převedené do křivek – nikdy ho nepsat písmem.
 

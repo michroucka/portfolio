@@ -42,10 +42,6 @@
 	--theme-input: #a09f99;
 	/* Floating header; dark needs more, a shadow barely shows on Ink and Graphite. */
 	--theme-shadow: rgb(0 0 0 / 0.45);
-	/* Laptop and phone mock-ups (components/devices). */
-	--theme-device: #050506;
-	--theme-device-edge: #4a4e56;
-	--theme-device-body: #7d828a;
 }
 
 /* Coloured fields: a section only overrides the tokens, so the components inside need no variants. */
@@ -61,9 +57,6 @@
 	--theme-accent-foreground: #ffffff;
 	--theme-line: #d9dbdc;
 	--theme-input: #5c5f63;
-	--theme-device: #0e0f11;
-	--theme-device-edge: #8b9097;
-	--theme-device-body: #c3c7cc;
 }
 
 [data-field="white"] {
@@ -100,7 +93,7 @@
 
 	--font-sans: "Archivo", system-ui, sans-serif;
 
-	/* Type scale 1.25 (brand/README.md § 3): 16 · 20 · 25 · 31 · 39 · 49 · 61 px.
+	/* Type scale 1.25 (brand/README.md § 3): 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76 px.
 	   Tailwind's default sizes are disabled so nothing off-scale can be used by accident.
 	   sm (12.8 px) is one step below the base – only for the language switcher in the header.
 	   nav (18 px) is the one size off the scale: in the header 16 px reads small and 20 px crowded. */
@@ -124,6 +117,8 @@
 	--text-4xl--line-height: 1.1;
 	--text-5xl: 3.8125rem;
 	--text-5xl--line-height: 1.1;
+	--text-6xl: 4.75rem;
+	--text-6xl--line-height: 1.05;
 
 	/* Default duration and easing for all transition-* classes (brand rhythm, brand/README.md § 5). */
 	--default-transition-duration: 280ms;
