@@ -206,7 +206,7 @@ export const en: Dictionary = {
 				text: "I start once you approve both.",
 			},
 			{
-				title: "You work, I build",
+				title: "You keep working, I build",
 				text: "You run your business and I take care of the website. You can follow the progress at a link any time.",
 			},
 			{

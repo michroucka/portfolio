@@ -202,7 +202,7 @@ export const cs = {
 				text: "Začínám, až obojí schválíte.",
 			},
 			{
-				title: "Vy pracujete, já stavím",
+				title: "Vy dál pracujete, já stavím",
 				text: "Věnujete se své firmě, o\u00a0web se starám já. Průběh můžete kdykoli sledovat na odkazu.",
 			},
 			{
