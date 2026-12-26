@@ -41,8 +41,8 @@ const hasLeadBeside = lead && !isSplit;
 	data-field={field}
 	aria-labelledby={titleId}
 	class:list={[
-		"full-bleed section-space scroll-mt-[calc(-1*var(--header-height))]",
-		continuesField && "pt-0",
+		"full-bleed section-space",
+		continuesField ? "scroll-mt-8 pt-0" : "section-target",
 		isSplit &&
 			"lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-[clamp(2rem,6vw,6rem)]",
 	]}

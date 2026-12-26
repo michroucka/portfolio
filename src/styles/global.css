@@ -559,6 +559,15 @@ body {
 	padding-block: var(--section-space);
 }
 
+/* Links to a section hide a part of its padding under the header, but always leave 2rem above
+   the title: on phones the padding is only as high as the header. */
+@utility section-target {
+	scroll-margin-top: max(
+		-1 * var(--header-height),
+		2rem - var(--section-space)
+	);
+}
+
 /* Input (Ash / Slate) border: Line is ~1.4 : 1 on Ink, below the 3 : 1 needed for a control outline. */
 @utility contact-form-field {
 	@apply w-full rounded-field border-2 border-input bg-background px-4 py-3 text-base font-normal text-foreground;
