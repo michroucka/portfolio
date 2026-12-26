@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import { getDictionary, type Locale } from "../i18n";
 import type { Page, RouteParams } from "../i18n/routes";
-import ThemeScript from "../components/ThemeScript.astro";
 import Seo from "../components/Seo.astro";
 import LogoSprite from "../components/LogoSprite.astro";
 import Header from "../components/Header.astro";
@@ -42,9 +41,8 @@ const dictionary = getDictionary(locale);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<!-- Before ThemeScript, which updates it to the active theme (dark = no-JS default). -->
+		<!-- Ink, the page background from global.css. -->
 		<meta name="theme-color" content="#0E0F11" />
-		<ThemeScript />
 		<!-- Both subsets: Czech headings above the fold need letters from latin-ext too. -->
 		{["latin", "latin-ext"].map((subset) => (
 			<link

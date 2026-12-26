@@ -20,7 +20,6 @@ export const cs = {
 		region: "Plzeňsko · celá ČR",
 		writeMessage: "Napište mi",
 		profilesHeading: "Profily",
-		lightThemeToggle: "Světlé téma",
 		privacy: "Ochrana osobních údajů",
 		companyId: "IČO",
 		registeredOffice: "Sídlo",
@@ -356,7 +355,7 @@ export const cs = {
 			"Tyto služby mohou údaje zpracovávat i v USA, a to na základě rámce EU–USA pro ochranu osobních údajů nebo standardních smluvních doložek EU.",
 		cookiesTitle: "Cookies",
 		cookiesText:
-			"Web nepoužívá cookies ke sledování ani k reklamě. Návštěvnost měřím anonymně bez cookies. Volbu světlého nebo tmavého vzhledu si pamatuje jen váš prohlížeč.",
+			"Web nepoužívá cookies ke sledování ani k reklamě. Návštěvnost měřím anonymně bez cookies.",
 		rightsTitle: "Vaše práva",
 		rightsText:
 			"Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování a přenositelnost a můžete vznést námitku proti zpracování. Stačí mi napsat na",

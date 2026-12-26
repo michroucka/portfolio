@@ -3,15 +3,21 @@ import { bindSingleLetterWords } from "../lib/czech-typography";
 import type { Section } from "../lib/sections";
 import { splitWords } from "../lib/text";
 
+/** Background colours are defined in global.css; without a field the section stays on Ink. */
+type Field = "mist" | "white" | "orange";
+
 interface Props {
 	/** The FAQ is not in the navigation, so it is not one of the navigable sections. */
 	id: Section | "faq";
 	title: string;
 	/** From lg the intro stands in its own column beside the content. */
 	intro?: string;
+	field?: Field;
+	/** The section above has the same colour, so the two share a single gap. */
+	continuesField?: boolean;
 }
 
-const { id, title, intro } = Astro.props;
+const { id, title, intro, field, continuesField = false } = Astro.props;
 // aria-labelledby turns the section into a named region landmark for screen readers.
 const titleId = `${id}-title`;
 // The middleware binds one-letter words only within one text node, and here every word gets its own.
@@ -22,9 +28,11 @@ const titleWords = splitWords(
 
 <section
 	id={id}
+	data-field={field}
 	aria-labelledby={titleId}
 	class:list={[
-		"py-16 md:py-24",
+		"full-bleed scroll-mt-[calc(-1*var(--header-height))] pb-22 md:pb-28",
+		!continuesField && "pt-22 md:pt-28",
 		intro && "lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12",
 	]}
 >

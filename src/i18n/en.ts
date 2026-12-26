@@ -21,7 +21,6 @@ export const en: Dictionary = {
 		region: "Pilsen Region · all of Czechia",
 		writeMessage: "Get in touch",
 		profilesHeading: "Profiles",
-		lightThemeToggle: "Light theme",
 		privacy: "Privacy policy",
 		companyId: "Company ID",
 		registeredOffice: "Registered office",
@@ -357,7 +356,7 @@ export const en: Dictionary = {
 			"These services may also process data in the USA, under the EU–US Data Privacy Framework or the EU Standard Contractual Clauses.",
 		cookiesTitle: "Cookies",
 		cookiesText:
-			"This website does not use cookies for tracking or advertising. Visits are measured anonymously without cookies. Your light or dark theme choice is remembered only by your browser.",
+			"This website does not use cookies for tracking or advertising. Visits are measured anonymously without cookies.",
 		rightsTitle: "Your rights",
 		rightsText:
 			"You have the right to access your data, have it corrected or erased, restrict its processing, receive it in a portable format and object to its processing. Just contact me at",

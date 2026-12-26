@@ -160,7 +160,7 @@ const menuIconSize = "1.75em";
 		border-radius: 999px;
 		background-color: color-mix(
 			in srgb,
-			var(--theme-surface) 82%,
+			var(--theme-surface) 92%,
 			transparent
 		);
 		backdrop-filter: blur(12px);
@@ -201,8 +201,7 @@ const menuIconSize = "1.75em";
 		opacity: 1;
 	}
 
-	/* A dark screenshot under the light pill (or a light one under the dark pill) shows through and
-	   takes the muted colour of the other language below 4.5 : 1. */
+	/* A light section shows through the pill and lowers the contrast of the muted other language. */
 	[data-floating]
 		.header-row
 		:global(a[hreflang]:not([aria-current], :hover)) {

@@ -1,17 +1,16 @@
 ---
-import { logoSymbols } from "../lib/logo-symbols";
+import { logoSymbol, logoSymbolId } from "../lib/logo-symbols";
 
 interface Props {
 	class?: string;
 }
 
 const { class: className } = Astro.props;
+const { width, height } = logoSymbol;
 ---
 
 <div class={className} role="img" aria-label="Michal Roučka">
-	{logoSymbols.map(({ id, width, height, class: themeClass }) => (
-		<svg viewBox={`0 0 ${width} ${height}`} class={themeClass}>
-			<use href={`#${id}`} />
-		</svg>
-	))}
+	<svg viewBox={`0 0 ${width} ${height}`}>
+		<use href={`#${logoSymbolId}`} />
+	</svg>
 </div>

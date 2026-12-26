@@ -33,7 +33,7 @@ const messagesJson = toInlineJson(
 );
 ---
 
-<Section id="contact" title={dictionary.contact.title}>
+<Section id="contact" title={dictionary.contact.title} field="orange">
 	<div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
 		<div data-reveal>
 			<p class="max-w-[60ch] text-lg">{dictionary.contact.intro}</p>
@@ -93,7 +93,8 @@ const messagesJson = toInlineJson(
 		<form
 			method="POST"
 			action={actions.contact}
-			class="grid gap-6"
+			class="grid gap-6 p-6 md:p-10"
+			data-field="white"
 			data-contact-form
 			data-reveal
 			novalidate
@@ -227,7 +228,7 @@ const messagesJson = toInlineJson(
 				<div class="flex flex-col items-start sm:flex-row sm:items-center">
 					<button
 						type="submit"
-						class="button-primary shrink-0"
+						class="button-contrast shrink-0"
 						disabled
 						data-form-submit
 					>
@@ -503,8 +504,7 @@ const messagesJson = toInlineJson(
 		widgetId = window.turnstile.render(turnstileContainer, {
 			sitekey: PUBLIC_TURNSTILE_SITE_KEY,
 			appearance: "interaction-only",
-			// Read once at render: the widget keeps its theme if the visitor toggles it later.
-			theme: root.dataset.theme === "light" ? "light" : "dark",
+			theme: "light",
 			language: root.lang,
 			"refresh-expired": "auto",
 			callback: () => {

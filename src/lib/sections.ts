@@ -3,8 +3,8 @@ import type { Dictionary } from "../i18n/cs";
 import { getPath } from "../i18n/routes";
 
 export const sections = [
-	"services",
 	"projects",
+	"services",
 	"about",
 	"collaboration",
 	"contact",

@@ -15,7 +15,7 @@ const dictionary = getDictionary(locale);
 const careTracker = await getEntry("projects", `${locale}/caretracker`);
 ---
 
-<Section id="about" title={dictionary.about.title}>
+<Section id="about" title={dictionary.about.title} field="mist">
 	<div class="grid items-start gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
 		<Image
 			data-reveal

@@ -14,7 +14,7 @@ hotovo“. Tečka je vepsaná pod rameno r se stejnou mezerou ke kmeni.
 
 | Soubor | Použití |
 |---|---|
-| `logo/mr-symbol-negative.svg` | symbol na tmavém pozadí (výchozí web) |
+| `logo/mr-symbol-negative.svg` | symbol na tmavém pozadí (web) |
 | `logo/mr-symbol-positive.svg` | symbol na světlém pozadí, tisk |
 | `logo/mr-horizontal-*.svg` | hlavička webu, e-mailový podpis |
 | `logo/mr-stacked-*.svg` | čtvercové formáty, vizitka, sociální sítě |
@@ -35,27 +35,28 @@ na světlém vždy `positive`.
 
 | Název | HEX | RGB | Role | Kontrast |
 |---|---|---|---|---|
-| Ink | `#0E0F11` | 14 15 17 | pozadí tmavého tématu, text světlého | 17,3 : 1 s Paper |
+| Ink | `#0E0F11` | 14 15 17 | základ webu, text na světlém poli | 17,3 : 1 s Paper |
 | Graphite | `#1B1D21` | 27 29 33 | plochy a karty na tmavém | Paper na ní 15,2 : 1 |
-| Paper | `#F5F3EE` | 245 243 238 | světlá v logu a tisku, text tmavého tématu | 17,3 : 1 s Ink |
+| Paper | `#F5F3EE` | 245 243 238 | světlá v logu a tisku, text na tmavém | 17,3 : 1 s Ink |
 | Ash | `#A09F99` | 160 159 153 | vedlejší text na tmavém | 7,2 : 1 na Ink |
 | Ash Deep | `#64635E` | 100 99 94 | vedlejší text na Paper v tisku | 5,4 : 1 na Paper |
 | Signal | `#FF6A3D` | 255 106 61 | akcent na tmavém: tečka, CTA, odkazy, ceny | 6,7 : 1 na Ink |
-| Signal Deep | `#C2410C` | 194 65 12 | akcent na světlém | 4,7 : 1 na Paper |
+| Signal Deep | `#C2410C` | 194 65 12 | akcent na světlém, oranžové pole webu | 4,7 : 1 na Paper · White na ní 5,2 : 1 |
 | Signal Light | `#FF7F57` | 255 127 87 | hover akcentu na tmavém (CTA) | Ink na ní 7,7 : 1 |
 | Signal Dark | `#9A3412` | 154 52 18 | hover akcentu na světlém (CTA) | White na ní 7,3 : 1 |
-| Mist | `#F3F4F4` | 243 244 244 | pozadí světlého tématu webu | Ink 17,4 : 1 · Slate 5,8 : 1 · Signal Deep 4,7 : 1 |
-| White | `#FFFFFF` | 255 255 255 | plochy ve světlém tématu webu, text CTA | Ink 19,2 : 1 · Slate 6,4 : 1 · Signal Deep 5,2 : 1 |
-| Slate | `#5C5F63` | 92 95 99 | vedlejší text na světlém tématu webu | 5,8 : 1 na Mist |
-| Line | `#2A2D32` | 42 45 50 | oddělovače a okraje karet v tmavém | dekorativní |
-| Line Light | `#D9DBDC` | 217 219 220 | oddělovače a okraje karet ve světlém | dekorativní |
+| Mist | `#F3F4F4` | 243 244 244 | světlé pole webu | Ink 17,4 : 1 · Slate 5,8 : 1 · Signal Deep 4,7 : 1 |
+| White | `#FFFFFF` | 255 255 255 | bílé pole webu, plochy na Mist, text na oranžové | Ink 19,2 : 1 · Slate 6,4 : 1 · Signal Deep 5,2 : 1 |
+| Slate | `#5C5F63` | 92 95 99 | vedlejší text na světlých polích webu | 5,8 : 1 na Mist |
+| Line | `#2A2D32` | 42 45 50 | oddělovače a okraje karet na tmavém | dekorativní |
+| Line Light | `#D9DBDC` | 217 219 220 | oddělovače a okraje karet na světlém | dekorativní |
 
-**Plochy:** v obou tématech platí totéž pravidlo – karta je o krok blíž ke světlu než pozadí (Ink -> Graphite, Mist -> White). Odlišuje ji jen odstín, okraj nemá.
-**Web a tisk:** světlé téma webu má neutrální pozadí Mist místo teplého Paper. Paper zůstává v logu a v tisku.
-**Okraje formulářových polí** musí mít kontrast ≥ 3 : 1 (WCAG 1.4.11) – použij Ash (tmavé) / Slate (světlé), ne Line.
+**Plochy:** karta je o krok blíž ke světlu než pozadí (Ink -> Graphite, Mist -> White). Odlišuje ji jen odstín, okraj nemá.
+**Web a tisk:** světlá pole webu mají neutrální Mist místo teplého Paper. Paper zůstává v logu a v tisku.
+**Okraje formulářových polí** musí mít kontrast ≥ 3 : 1 (WCAG 1.4.11) – použij Ash (na tmavém) / Slate (na světlém), ne Line.
 
 Tlačítko CTA: na tmavém pozadí Signal, text Ink (6,7 : 1); na světlém pozadí Signal Deep, text White (5,2 : 1) – Ink na Signal Deep má jen 3,7 : 1, nepoužívat.
 Hover CTA jen posune odstín akcentu, text zůstává: na tmavém Signal Light (zesvětlí), na světlém Signal Dark (ztmaví).
+Na oranžovém poli (Signal Deep) je text i akcent bílý a hlavní tlačítko tmavé (Ink), další oranžová by na něm nebyla vidět.
 Signal na Paper (2,6 : 1) **nepoužívat** – na světlém vždy Signal Deep.
 Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a ikony dosažených kroků. Akcentem jsou i odrážky seznamů a označený text
 (stejná dvojice barev jako CTA, na samotném CTA prohozená).
@@ -72,7 +73,7 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 
 ## 4. Prvek značky: tečka
 
-Kulatá tečka v barvě Signal (Signal Deep ve světlém tématu) na konci hlavních nadpisů („Weby a aplikace pro firmy a živnostníky.“).
+Kulatá tečka v barvě Signal (Signal Deep na světlém) na konci hlavních nadpisů („Weby a aplikace pro firmy a živnostníky.“).
 Ne znak `.` z písma (ten je v Archivu hranatý), ale samostatný kulatý prvek o průměru ~0,23 em sedící na účaří. Jen u nadpisů,
 které jsou celou větou, a nejvýš jednou na obrazovku.
 
@@ -91,9 +92,11 @@ Druhé místo tečky je navigace: malá tečka (6 px) před odkazem označuje se
 **Obsah při scrollu:** bloky přijedou o 28 px za 800 ms, nadpisy sekcí vyjíždějí po slovech s rozestupem 60 ms, obojí
 s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-reduced-motion: reduce` je vše hned na místě.
 
-## 6. Téma webu
+## 6. Pole webu
 
-Výchozí tmavé, světlé podle `prefers-color-scheme`, ruční přepínač v patičce.
+Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hlavička, hero, podstránky a patička. Na úvodní stránce se s ním
+střídají barevná pole přes celou šířku okna: Mist, White a jako důraz Signal Deep. Oranžové pole nikdy nesousedí s dalším oranžovým.
+Hlavička je tmavá nad všemi poli.
 
 ## 7. Nedělat
 

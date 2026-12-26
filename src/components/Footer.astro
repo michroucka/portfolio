@@ -7,7 +7,6 @@ import Arrow from "./icons/Arrow.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
 import ProfileLinks from "./ProfileLinks.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
 	locale: Locale;
@@ -87,11 +86,11 @@ const columnHeadingClasses = "project-fact-label";
 			</div>
 		</div>
 
-		<!-- Mobile: settings first (controls), then ©, privacy and the legal details.
+		<!-- Mobile: language first, then ©, privacy and the legal details.
 		     md: identification on the left – © and privacy on one row, legal details below –
-		     and the settings on the right. -->
+		     and the language on the right. -->
 		<div class="mt-12 flex flex-col gap-6 text-muted md:flex-row md:items-start md:justify-between">
-			<div class="flex items-center gap-6 md:order-last">
+			<div class="md:order-last">
 				<!-- Negative margins cancel the switcher links' padding, so "CS" starts at the content edge. -->
 				{page && (
 					<LanguageSwitcher
@@ -102,12 +101,6 @@ const columnHeadingClasses = "project-fact-label";
 						landmark={false}
 					/>
 				)}
-				<!-- p-3 -m-3: ≥ 44 px touch target, the icon stays put (at the content edge on desktop) -->
-				<ThemeToggle
-					label={dictionary.footer.lightThemeToggle}
-					class="p-3 -m-3 noscript:hidden hover:text-foreground motion-safe:transition-colors"
-					size="2em"
-				/>
 			</div>
 
 			<div class="flex flex-col items-start gap-4">
