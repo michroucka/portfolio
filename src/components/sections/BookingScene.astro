@@ -701,6 +701,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			);
 			--phone-width: calc(var(--phone-height) * 0.476);
 			--story: 31%;
+			--docked-scale: 0.56;
 			--phone-left: calc(
 				var(--story) + (100% - var(--story) - var(--phone-width)) / 2
 			);
@@ -717,11 +718,17 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			margin-top: 0;
 		}
 
-		/* At the top from the start, so that the phone finds room below them at the end. */
+		/* The words stand in the middle. At the end they move up only as far as the phone needs:
+		   to the middle of the space that is left above it. */
 		.words {
 			grid-area: 1 / 1;
-			align-self: start;
+			align-self: center;
 			padding-right: 1.5rem;
+			transition: translate 900ms var(--move);
+		}
+
+		.scene:is([data-step="booked"], [data-step="notified"]) .words {
+			translate: 0 calc(var(--phone-height) * var(--docked-scale) / -2);
 		}
 
 		.phone-place {
@@ -754,7 +761,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		.scene:is([data-step="booked"], [data-step="notified"]) .phone-place {
 			/* Percentages in translate refer to the phone itself, hence the container units. */
 			translate: calc(-1 * (31cqw + (69cqw - var(--phone-width)) / 2)) 0;
-			scale: 0.56;
+			scale: var(--docked-scale);
 		}
 
 		.screens {

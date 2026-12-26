@@ -7,8 +7,8 @@ import { splitWords } from "../lib/text";
 type Field = "mist" | "white" | "orange";
 
 interface Props {
-	/** The last three have no link in the navigation, so they are not among the navigable sections. */
-	id: Section | "faq" | "samples" | "own-projects";
+	/** The named ones have no link of their own in the navigation. */
+	id: Section | "process" | "faq" | "samples" | "own-projects";
 	title: string;
 	/** One or two sentences; from lg they stand on the right, beside the title. */
 	lead?: string;

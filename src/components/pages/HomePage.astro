@@ -49,7 +49,10 @@ const structuredData = buildProfessionalService(locale, Astro.site);
 	</div>
 	<Services services={services} locale={locale} />
 	<About locale={locale} />
-	<Process locale={locale} />
-	<Faq services={services} locale={locale} />
+	<!-- The questions belong to the "Collaboration" link too, so its dot stays on. -->
+	<div id="collaboration" class="scroll-mt-[calc(-1*var(--header-height))]">
+		<Process locale={locale} />
+		<Faq services={services} locale={locale} />
+	</div>
 	<Contact services={services} locale={locale} showsCalculatorHint />
 </BaseLayout>
