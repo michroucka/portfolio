@@ -26,15 +26,15 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 	title={dictionary.services.title}
 	lead={dictionary.services.lead}
 >
-	<div class="cards grid grid-cols-1 gap-4 md:grid-cols-2">
+	<div data-service-cards class="cards grid grid-cols-1 gap-4 md:grid-cols-2">
 		<ServiceCard service={mainService} locale={locale} isWide>
-			<div class="self-end overflow-hidden max-md:-mx-6 md:rounded-t-xl">
+			<div class="self-end overflow-hidden max-md:-mx-6 max-md:mt-7 md:rounded-t-xl">
 				<Image
 					src={calendar}
 					alt={dictionary.services.calendarAlt}
 					widths={[700, 1100, 1600]}
 					sizes="(min-width: 1024px) 800px, 130vw"
-					class="h-[clamp(14rem,30vw,27rem)] max-md:h-[clamp(7rem,100svh-37.5rem,14rem)] w-full object-cover object-left-top"
+					class="h-[clamp(14rem,30vw,27rem)] w-full object-cover object-left-top"
 				/>
 			</div>
 		</ServiceCard>
@@ -57,9 +57,9 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 </Section>
 
 <style>
-	/* On a phone each card stops once it has been read to the end, stands still for a while and then
-	   the next one slides over it from below. The timeline does the stopping instead of position: sticky, which would cut off
-	   the end of a card taller than the screen. */
+	/* On a phone each card stops below the header. If it is taller than the screen, its title and
+	   price stay and the rest scrolls under them. Then it stands still for a while and the next one
+	   slides over it from below. Everything follows the scroll of the page, nothing scrolls inside. */
 	@supports (animation-timeline: view()) {
 		@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
 			.cards {
@@ -76,21 +76,62 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 
 			.cards > :global(article) {
 				position: relative;
-				box-shadow: 0 -1rem 2.5rem rgb(0 0 0 / 0.5);
-			}
-
-			.cards > :global(article:not(:last-child)) {
 				view-timeline-name: --card;
 				view-timeline-inset: var(--stop-top) var(--stop-bottom);
-				animation-name: stay, fade-under;
+				animation-name: read;
 				animation-duration: auto;
 				animation-timing-function: linear;
 				animation-fill-mode: both;
 				animation-timeline: --card;
+				animation-range: contain 0% contain 100%;
+			}
+
+			.cards :global([data-card-head]) {
+				position: relative;
+				z-index: 1;
+				margin: -1.5rem -1.5rem -0.75rem;
+				padding: 1.5rem 1.5rem 0.75rem;
+				background: linear-gradient(
+					var(--theme-surface) calc(100% - 0.75rem),
+					transparent
+				);
+				animation-name: hold-head;
+				animation-duration: auto;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --card;
+				animation-range: contain 0% contain 100%;
+			}
+
+			.cards > :global(article:not(:last-child)) {
+				animation-name: read, stay, fade-under;
 				animation-range:
+					contain 0% contain 100%,
 					exit 0% exit calc(var(--room) + var(--pause)),
 					exit var(--pause) exit calc(var(--room) + var(--pause));
 			}
+		}
+	}
+
+	/* A window as high as the screen moves down the card at the speed of the page. */
+	@keyframes read {
+		from {
+			clip-path: inset(
+				0 0 max(0px, 100% - var(--room)) 0 round var(--card-radius)
+			);
+		}
+
+		to {
+			clip-path: inset(
+				max(0px, 100% - var(--room)) 0 0 0 round var(--card-radius)
+			);
+		}
+	}
+
+	/* Sticky positioning ignores the transform of a stopped card, so the head would slide down it. */
+	@keyframes hold-head {
+		to {
+			translate: 0 max(0px, var(--card-height, 0px) - var(--room));
 		}
 	}
 
@@ -112,3 +153,21 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 		}
 	}
 </style>
+
+<script>
+	// CSS cannot tell the head how tall its card is.
+	const observer = new ResizeObserver((entries) => {
+		for (const { target, borderBoxSize } of entries) {
+			(target as HTMLElement).style.setProperty(
+				"--card-height",
+				`${borderBoxSize[0].blockSize}px`,
+			);
+		}
+	});
+
+	for (const card of document.querySelectorAll(
+		"[data-service-cards] > article",
+	)) {
+		observer.observe(card);
+	}
+</script>
