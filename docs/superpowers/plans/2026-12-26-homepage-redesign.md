@@ -1,0 +1,273 @@
+# Přestavba úvodní stránky – plán
+
+**Stav:** směr schválený, detaily se ladí rovnou na webu. Hotový je úkol 2 na větvi `feat/homepage-redesign`.
+
+**Cíl:** Návštěvník do pár sekund vidí, co Michal umí, místo aby o tom četl. Méně textu, velké ukázky, barevné sekce
+a poctivá responzivita.
+
+**Předloha:** [klikací návrh, verze 3](https://claude.ai/artifact/KTo3yuA6C8uCBwijJXC9q5) (soukromý). Schválený je směr,
+ne každý detail. Co se proti němu mění, je níže.
+
+**Nahrazuje:** oddíl „zůstává jedno pozadí“ v `specs/2026-12-24-contrast-bands-design.md` a oddíl Témata ve
+`specs/2026-10-16-portfolio-design.md`. Barevné sekce i oranžový pás byly 24. 12. zamítnuté, 26. 12. Michal směr změnil.
+
+## 1. Co řekli kritici
+
+Návrh nezávisle posoudilo šest agentů v různých rolích. „Zákazníci“ srovnávali naslepo tři weby: konkurenci
+(digitalomnidesign.cz), současný web a návrh. Jsou to smyšlené persony, ne data, a návrh měl víc snímků z mobilu než ostatní.
+
+| Role | Verdikt |
+|---|---|
+| Truhlář, 54 let | Volal by konkurenci, hned druhému návrhu, současnému webu vůbec. Nejlepší je web se jménem firmy, ale je moc daleko. |
+| Jednatelka, 18 lidí | Pořadí konkurence, návrh, současný web. Návrh chápe nejrychleji, chybí jí ukázka pro firmu s lidmi v terénu. |
+| Art director | Nápad 8, typografie 7, kompozice 6, řemeslo 6, barva 5 z 10. Barvy nemají systém, druhá půlka je bez obrazu. |
+| Motion designer | Diář je srozumitelný hned, proměna je jen nečitelné prolnutí a chybí v ní zákazník. |
+| Copywriter | Texty jsou výrazně lepší než dnes, ale dál škrtat. Rozpory v ceně a nabídce. |
+| Responzivita a přístupnost | „Jen desktop“ platí zhruba z poloviny: tablet je natažený mobil a na výšku okna se nemyslelo. |
+
+**Na čem se shodlo víc kritiků:**
+
+- Diář je správný nápad, prolínání rukopisu a karet působí jako chyba (art director, motion designer).
+- Web se jménem firmy je silný moment (truhlář, art director). Jednatelce naopak zabírá místo.
+- „Živé demo“, „koncepty“ a „CareTracker“ laikovi nic neřeknou (truhlář, copywriter).
+- Dva stejné telefony a velký poukaz u Nohou v cajku nic nepřidávají (truhlář, art director, motion designer).
+- „První tři klienti“ prozrazují začátečníka (truhlář, jednatelka). Truhláře ale návrh zdarma zároveň nejvíc láká.
+- Oba „zákazníci“ si na poukazu všimli e-mailu `rouckova@` a došlo jim, že jde o rodinu.
+
+**Co nepřebírám:** telefon v hero a referenci od Nohou v cajku (Michal dřív odmítl), vlastní fotku skutečného diáře jako
+podmínku (hezčí, ale zdrží to; může přijít později) a scénu, kde si návštěvník rezervuje sám (možné rozšíření).
+
+## 2. Rozhodnutí (Michal, 26. 12. 2026)
+
+| # | Rozhodnutí | Dopad |
+|---|---|---|
+| R1 | Body na kartách služeb jsou to, co do služby patří a co umí zařídit, ne obsah základní ceny. Zůstávají, cena je „od“. | Chybí to jen říct: přidat nad body popisek a k ceně větu, že rozsah určuje cenu. Přesné znění schválí Michal. |
+| R2 | Návrh úvodní stránky zdarma **pro všechny**, po konzultaci nebo krátkém dotazníku. | Mizí omezení na první tři klienty. Je potřeba dotazník a jasné hranice nabídky (oddíl 3). |
+| R3 | Rodinný vztah k Nohám v cajku se na webu **nezmiňuje**. Michal se jím netají, ale větu o něm na webu nechce. | Případová studie zůstává čistě ukázkou projektu, bez reference a čísel. Poukaz s kontaktem na úvodní stránce není. |
+| R4 | Přepínač tématu zrušit. | Základ webu je **tmavý** (Ink): hlavička, hero, podstránky a patička. Odpovídá značce i vizitkám. |
+
+Světlá a barevná pole jsou úseky na úvodní stránce, podstránky zůstanou skoro beze změny. Riziko je podobnost s konkurencí,
+která je taky tmavá, odlišit se musí oranžovou, světlými sekcemi a ukázkami.
+
+**Vlastní projekty:** Umai (recepty) a Drinky (koktejlové menu) na webu budou, i s větou „Vlastní projekty, které doma opravdu používáme.“
+Interní Dokumenty (nabídky a smlouvy) by dobře ukázaly aplikaci na míru, ale chtěly by snímky s vymyšlenými daty.
+Weby pro jiné organizace a nabídky klientům se bez jejich souhlasu neukazují.
+
+## 3. Cílová podoba
+
+### Pořadí a barvy
+
+Pole se střídají světlé a tmavé, oranžová je na začátku, uprostřed a na konci. Krémové a levandulové pole mizí.
+
+| # | Sekce | Pole | Co je vidět |
+|---|---|---|---|
+| 1 | Hero | Ink, dole Signal Deep | Stolní počítač a telefon, plošná kresba |
+| 2 | Diář a kalendář | švestková `#38252A` | Hlavní scéna, na konci výsledek a odkaz na web a celý příběh |
+| 3 | Web se jménem firmy | Mist | Tři obory, název firmy, náhled na počítači i telefonu |
+| 4 | Nabídka | Signal Deep | Návrh zdarma a odkaz na dotazník |
+| 5 | CareTracker | tmavě fialová `#3F2350` | Zápis úkonu v mobilu vedle hotového výkazu, ne celá nástěnka |
+| 6 | Vlastní projekty | Mist | Umai a Drinky, každý ve své barvě |
+| 7 | Služby a ceny | Ink | Tři služby, web s rezervacemi má největší váhu |
+| 8 | O mně | Mist | Portrét a tři krátké body |
+| 9 | Postup a otázky | White | Čtyři kroky, všech sedm otázek |
+| 10 | Kontakt | Signal Deep | Bílý formulář, tmavé tlačítko |
+| 11 | Patička | Ink | Logo v negativu |
+
+Proti návrhu je web se jménem firmy hned za diářem, protože truhlář by k němu na mobilu nedojel.
+CareTracker se představí obecněji („zapíšete v terénu, výkaz se vyplní sám“), aby se v něm poznala i servisní firma.
+
+### Zařízení kolem snímků
+
+- **2D místo 3D** (potvrzeno). 3D z verze 3 je propracované, ale k plochým barvám webu nesedí a odvádí pozornost od ukázek.
+- Vlastní kresba v SVG: stolní počítač ve stylu iMacu (tenký rámeček, brada, stojan) a telefon s výřezem ve tvaru pilulky.
+  Bez loga, názvu výrobku a cizích obrázků. Vzhled jen připomíná, nekopíruje: [pravidla Applu](https://developer.apple.com/app-store/marketing/guidelines/)
+  jsou k napodobeninám výrobků přísná.
+- Jedna komponenta rámečku pro hero, ukázkové weby, rezervaci i vlastní projekty. Bez naklánění a bez skriptu.
+
+### Návrh zdarma
+
+1. Zájemce projde konzultací, nebo vyplní krátký dotazník: co firma dělá, co má web přinést, odkaz na současný web nebo sociální sítě, co se mu líbí.
+2. Michal připraví návrh úvodní stránky. Když se nelíbí, nic se neplatí.
+3. Teprve pak přijde nabídka s cenou, záloha a vývoj.
+
+Aby se nabídka dala dlouhodobě plnit, doporučuju tyto hranice (potvrdí Michal):
+
+- jen vzhled úvodní stránky, jedna varianta, bez kódu a bez podstránek
+- bez připomínkových kol, úpravy až po objednání
+- u aplikací místo návrhu rozbor jednoho postupu ve firmě
+- na webu žádný termín, dokud nebude vyzkoušené, kolik práce návrh zabere
+
+Sleva 15 % pro první tři klienty je samostatná nabídka. Zůstane menším písmem u služeb, ne v oranžovém pruhu.
+
+### Scéna s diářem
+
+List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se neprolíná, takže je čitelný každý mezistav.
+
+1. **Dřív:** list s kroužkovou vazbou, předtištěné dny, zápisy na linkách, škrtance, „tel.?“.
+2. **Dnes:** list se při scrollu zvedne od spodní hrany a překlopí nahoru. Pod ním jsou ti samí lidé v kalendáři podle skutečné aplikace.
+3. **Zákazník se objednává:** kalendář ustoupí a ztmavne, velký telefon je hlavní. Je vidět výběr 17:00, klepnutí a „Rezervace potvrzena“.
+4. **Kalendář:** telefon se zmenší a odsune, hlavní je zase kalendář. Naskočí v něm nová karta a s ní oznámení „Nová rezervace“,
+   které aplikace při rezervaci opravdu posílá (web push).
+   Data podle skutečného snímku: Lenka Dvořáková, pátek 17:00–17:45.
+
+| Parametr (k odladění) | Desktop | Telefon |
+|---|---|---|
+| Výška scény | 220vh | 180svh |
+| Otočení listu | 12–55 % | 8–55 % |
+| Start rezervace | 68 % | 65 % |
+
+- Otočení i kroky 3 a 4 řídí scroll, aby se objednání nedalo přehlédnout. Uvnitř kroku běží krátké animace v čase. Výšku scény z tabulky bude potřeba zvětšit.
+- Na mobilu a tabletu je potvrzení v panelu (z verze 3 vyhovuje), na mobilu jen jeden den. Oznámení se tam přidá, pokud nezakryje novou kartu.
+- Každá karta ukazuje jméno a službu na všech šířkách. V úzkém sloupci se vynechá čas, ne služba.
+- Statická podoba (list nad kalendářem) platí bez JavaScriptu, při `prefers-reduced-motion`, bez podpory scroll timeline
+  a v nízkém okně (hranice kolem 700 px, doladit).
+- Když se otáčení na levném Androidu trhá, list místo toho vyjede nahoru.
+- Text slibuje jen to, co je vidět. Větu „místo i kontakt“ vypustit.
+
+### Responzivita
+
+| Šířka | Hero | Diář | Web se jménem firmy |
+|---|---|---|---|
+| do 599 | nadpis na 3 řádky, web a telefon pod textem | text nahoře, jeden den | telefon na šířku, přepínač Telefon / Počítač |
+| 600–899 | tlačítka vedle sebe | text nad kalendářem, 5 dní | počítač přes šířku, telefon v rohu |
+| 900–1199 | nadpis na 2 řádky | dva sloupce 1 : 2 | vedle sebe, telefon aspoň 220 px |
+| od 1200 | plné rozložení | plné rozložení | plné rozložení |
+
+- Současná hlavička s mobilním menu zůstává. Zjednodušená hlavička z návrhu se nepřebírá.
+- Velikosti v `rem`, stránka musí obstát při 200 % textu. Kroky spolupráce na 600–1199 px 2 × 2.
+- Nic podstatného se na mobilu neskrývá bez náhrady.
+
+### Texty
+
+Výchozí bod, konečné znění schvaluje Michal v úkolu 3.
+
+| Místo | Text |
+|---|---|
+| Hero, nadpis | Weby a aplikace pro firmy a živnostníky |
+| Hero, podtitul | Aby vás zákazníci našli, objednali se sami a vy měli míň papírování. Z Plzeňska pro celou ČR. |
+| Diář, nadpis | Zákazníci se objednají sami |
+| Diář, věty | Dřív: diář, škrtance a chybějící čísla. / Dnes: každý termín na svém místě. / Zákazník se objedná třeba večer z gauče. |
+| Web se jménem firmy | Jak by vypadal váš web? Vyberte obor a napište název firmy. Jsou to ukázky, ne skutečné zakázky. |
+| Nabídka | Nejdřív uvidíte návrh, pak se rozhodnete. Po krátké konzultaci nebo dotazníku vám připravím návrh úvodní stránky zdarma. Nelíbí se? Nic neplatíte. |
+| CareTracker | Výkaz se vyplní sám. Zapíšete práci v mobilu, měsíční výkaz vznikne sám. Moje vlastní aplikace, zatím ve vývoji. |
+| O mně | Jednáte přímo se mnou. Web nebo aplikaci navrhnu, naprogramuji i spustím sám. |
+| Kroky | Probereme to / Uvidíte návrh a cenu / Stavím, vy koukáte / Spustím a zaučím |
+
+- Každá sekce mimo otázky: nadpis, nejvýš dvě krátké věty a obraz.
+- Do otázek přidat „Co když onemocníte nebo skončíte?“ (odpověď musí dodat Michal) a krátkou větu o AI.
+- Nevypustit podmínky: souhlas s ukázkou u slevy 15 %, cena víceprací, hosting aplikací vychází dráž, úpravy v ceně jen v domluveném rozsahu.
+- První místo na Googlu před spuštěním znovu ověřit.
+
+## 4. Úkoly
+
+Potvrzeno: úkoly 2 až 5 a 7 na jedné větvi `feat/homepage-redesign`, úpravy se ladí na lokálním náhledu a do `main` jde jeden PR,
+až bude celek hotový. Živý web tak nebude napůl předělaný. Úkoly 1 a 6 můžou jít samostatně z aktuálního `main`.
+Texty vždy v `cs.ts` i `en.ts`.
+
+### Úkol 0: Klikací návrh
+
+- [x] Hero a jedna podstránka v tmavé i světlé verzi, aby šlo rozhodnout R4.
+- [x] Upravit klikací návrh podle oddílu 3: nové pořadí a barvy, scéna s otočením listu, čtyři rozložení, nové texty.
+- [x] Verze 3: služby v kalendáři, nové potvrzení rezervace, tři odlišné ukázkové weby, 3D zařízení.
+- [x] Snímky v Chromiu: 320, 390, 600, 768, 1024, 1280 × 650, 1440, 1920, 844 × 390.
+- [ ] Otáčení vyzkoušet na skutečném telefonu, ideálně i na levnějším Androidu.
+- [x] Michal schválil směr. Další úpravy se dělají na webu, ne v klikacím návrhu.
+- [ ] Doporučeno: ukázat návrh a konkurenci 3–5 lidem mimo obor. „Co ten člověk nabízí? Komu byste zavolali a proč?“
+
+### Úkol 1: Vysvětlit ceny na kartách
+
+**Soubory:** `ServiceCard.astro`, `src/i18n/cs.ts`, `src/i18n/en.ts`
+
+- [ ] Nad body popisek, např. „Co může zahrnovat“, a věta „Cena záleží na rozsahu, základ a příplatky ukáže kalkulačka.“
+- [ ] Body, ceny ani kalkulačka se nemění.
+
+Drobnost, může jít hned a nezávisle na přestavbě.
+
+### Úkol 2: Jedno téma a barevná pole
+
+**Smazat:** `ThemeScript.astro`, `ThemeToggle.astro`, `src/lib/theme.ts` a test, `scripts/verify-theme-script.mjs`
+
+**Upravit:** `global.css`, `BaseLayout.astro`, `Footer.astro`, `Section.astro`, `logo-symbols.ts`, `Logo.astro`, `Contact.astro`
+(Turnstile), `package.json` (`verify:dist`), slovníky (popisek přepínače, zmínka v ochraně údajů)
+
+- [x] Výchozí jsou dnešní tmavé hodnoty. Tokeny `--theme-*` zůstávají a pole je jen přepíše přes `data-field="mist | white | orange"`, takže se komponenty uvnitř nemění.
+- [x] Pole jde přes celou šířku okna, obsah drží osu stránky, žádný vodorovný posuvník.
+- [x] Barva focusu podle pole, kontrast aspoň 3 : 1 (v návrhu na světlém vyšlo jen 2,1–2,9).
+- [x] Logo v negativu na tmavém poli, plovoucí hlavička čitelná nad všemi poli.
+- [x] Ověřit podstránky, 404, galerii a `theme-color`. Kontrola CSP po odebrání skriptu projde.
+- [x] `brand/README.md`: § 2 (oranžová jako pole), § 6 (jedno téma). Švestková a fialová se doplní s jejich sekcemi.
+
+Poznámky k provedení:
+
+- Základ (Ink) nemá atribut, pole ho jen přepisují. Švestková a fialová přibudou až se sekcemi, které je použijí (úkoly 3 a 4).
+- Pole přes celou šířku dělá utilita `full-bleed` (stín a `clip-path`), takže obsah zůstal v kontejneru stránky.
+- Pořadí sekcí i menu je už nové: projekty jsou před službami. Oranžové pole kontaktu je i na stránce kalkulačky.
+- Patička zůstává Graphite, na podstránkách by na Ink splynula s obsahem.
+
+### Úkol 3: Skladba a texty
+
+**Soubory:** `HomePage.astro`, `sections/*`, `sections.ts`, `structured-data.ts` (jen kontrola), slovníky
+
+- [ ] Nové pořadí, pole a texty podle oddílu 3. Diář zatím ve statické podobě, web se jménem firmy se přidá až v úkolu 5.
+- [ ] Hero, CareTracker, O mně, postup a kontakt podle tabulky polí. Svislé mezery zhruba o třetinu menší než v návrhu.
+- [ ] Pořadí v menu odpovídá pořadí na stránce, kotvy a tečka v menu fungují.
+- [ ] Odkazy na případové studie a kalkulačku zůstávají.
+- [ ] Komponenta `DeviceFrame.astro` (počítač a telefon v SVG) podle oddílu „Zařízení kolem snímků“.
+- [ ] Obrázky přes `astro:assets` se `sizes`, přednostně se načítá jen hlavní obrázek v hero.
+
+### Úkol 4: Scéna s diářem
+
+**Nové soubory:** `sections/DiaryScene.astro`, `src/lib/diary.ts` a `diary.test.ts`
+
+- [ ] Data termínů a výpočet pozic v `diary.ts`. Testy: pozice podle času, termíny se nepřekrývají, nová rezervace padne do volného místa.
+- [ ] Diář i kalendář se vykreslí při buildu. Čtečce se scéna popíše jednou větou, vnitřek je skrytý.
+- [ ] Otočení přes scroll timeline uvnitř `@supports`, zapsané bez zkratky `animation` (hlídá `verify-scroll-timelines`).
+- [ ] Objednání: velký telefon, potvrzení, přesun pozornosti na kalendář, nová karta a oznámení. Animuje se jen `transform` a `opacity`.
+- [ ] Jména v kartách nejsou nikdy uříznutá a oznámení nezakrývá novou kartu.
+- [ ] Rukopisné písmo hostované u nás, jen potřebné znaky, s licencí.
+
+### Úkol 5: Web se jménem firmy
+
+**Nové soubory:** `sections/ConceptPreview.astro`, `src/content/concepts.yaml` a schéma
+
+- [ ] Tři obory s **různým rozložením**, ne jen barvami: truhlář (velký nadpis a fotka práce), elektrikář (výzva k zavolání a přehled služeb), kavárna (název podniku přes celou fotku a lístek s cenami, **bez oblouku**, obyčejný obdélníkový lístek).
+- [ ] Všechny se vykreslí při buildu, JavaScript jen přepíná a vkládá název jako text (`textContent`). Bez JavaScriptu je vidět první obor a ovládání se skryje.
+- [ ] Název se nikam neposílá ani neukládá. Dlouhý název se zalomí.
+- [ ] Truhlář dostane světlou fotku hotového nábytku a text na plné ploše. Přednost mají Michalovy vlastní fotky, jinak volná licence s uvedením autora.
+- [ ] Fotky a písma se načtou, až když jsou potřeba.
+
+### Úkol 6: Dotazník k návrhu zdarma
+
+**Soubory:** `sections/Contact.astro`, `src/actions/`, `src/lib/contact/`, slovníky včetně ochrany údajů
+
+- [ ] Rozšířit současný formulář, ne stavět druhý: při zájmu o návrh se ukážou dvě až tři nepovinné otázky navíc.
+- [ ] Nejdřív testy validace a obsahu e-mailu. Funguje stejná ochrana proti spamu.
+- [ ] Oranžový pruh vede do formuláře s předvybraným návrhem zdarma.
+
+Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text dotazník nezmiňuje.
+
+### Úkol 7: Dokončení
+
+- [ ] Hlavní spec: struktura stránky, témata, seznam klientského JavaScriptu. Starší spec označit jako nahrazený.
+- [ ] Smazat nepoužité texty, komponenty a obrázky.
+- [ ] Poukaz s kontaktem není na úvodní stránce (R3), případová studie se nemění.
+
+## 5. Hotovo, když
+
+- `check`, `lint`, `format:check`, `test`, `build` a `verify:dist` projdou.
+- Žádný vodorovný posuvník ani uříznutý text od 320 do 1920 px, při výšce 390 px a při 200 % textu.
+- Celou stránku lze projít klávesnicí s viditelným focusem.
+- Bez JavaScriptu a s omezeným pohybem je vidět všechen obsah.
+- Chrome, Safari a Firefox, z toho Safari na skutečném iPhonu.
+- Lighthouse na mobilu aspoň 95 ve všech kategoriích. Návrh ho změřený nemá, jen LCP 2,0 s a CLS 0,02 v emulaci.
+- Česká i anglická verze mají stejný obsah.
+
+## 6. Rizika
+
+| Riziko | Co s tím |
+|---|---|
+| Otáčení listu se na slabším telefonu trhá | Ověřit v úkolu 0, náhradou je vysunutí nahoru |
+| Přibydou fotky, písma a skript a klesne rychlost | Měřit po každém PR |
+| Ukázky se jménem firmy vypadají jako skutečné zakázky | Popisek přímo u ukázky, ne jen v patičce |
+| Návrhy zdarma zaberou moc času | Hranice nabídky z oddílu 3, po prvních pěti vyhodnotit |
+| Dlouhá větev se rozejde s `main` | Průběžně rebase, menší úpravy mimo přestavbu držet bokem |
