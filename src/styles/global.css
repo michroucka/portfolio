@@ -45,6 +45,56 @@
 	unicode-range: U+0020-00FF, U+2013;
 }
 
+/* Only for the sample sites, cut down to Czech; a browser downloads each one when its sample is
+   first shown. Source: Fontsource, licences public/fonts/OFL-*.txt. */
+@font-face {
+	font-family: "Zilla Slab";
+	font-display: swap;
+	font-weight: 600;
+	src: url("/fonts/zilla-slab-czech-latin-ext.woff2") format("woff2");
+	unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-017E;
+}
+
+@font-face {
+	font-family: "Zilla Slab";
+	font-display: swap;
+	font-weight: 600;
+	src: url("/fonts/zilla-slab-czech-latin.woff2") format("woff2");
+	unicode-range: U+0020-00FF, U+2013-201E;
+}
+
+@font-face {
+	font-family: "Barlow Condensed";
+	font-display: swap;
+	font-weight: 700;
+	src: url("/fonts/barlow-condensed-czech-latin-ext.woff2") format("woff2");
+	unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-017E;
+}
+
+@font-face {
+	font-family: "Barlow Condensed";
+	font-display: swap;
+	font-weight: 700;
+	src: url("/fonts/barlow-condensed-czech-latin.woff2") format("woff2");
+	unicode-range: U+0020-00FF, U+2013-201E;
+}
+
+@font-face {
+	font-family: "Young Serif";
+	font-display: swap;
+	font-weight: 400;
+	src: url("/fonts/young-serif-czech-latin-ext.woff2") format("woff2");
+	unicode-range: U+010C-010F, U+011A-011B, U+0147-0148, U+0158-017E;
+}
+
+@font-face {
+	font-family: "Young Serif";
+	font-display: swap;
+	font-weight: 400;
+	src: url("/fonts/young-serif-czech-latin.woff2") format("woff2");
+	unicode-range: U+0020-00FF, U+2013-201E;
+}
+
 :root {
 	/* Native UI (scrollbars, form fields, autofill) follows the colours. */
 	color-scheme: dark;

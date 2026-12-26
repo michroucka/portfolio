@@ -1,0 +1,144 @@
+---
+import { Image } from "astro:assets";
+import chairs from "../../assets/samples/chairs.webp";
+import type { Dictionary } from "../../i18n/cs";
+import SampleName from "./SampleName.astro";
+
+interface Props {
+	texts: Dictionary["samples"]["carpenter"];
+	sizes: string;
+}
+
+const { texts, sizes } = Astro.props;
+// Sizes are in cqw, so the site scales with the device that shows it. Tall container = phone.
+---
+
+<div class="site">
+	<div class="bar">
+		<SampleName default={texts.name} />
+		{texts.menu.map((item) => (
+			<span>{item}</span>
+		))}
+	</div>
+	<p class="headline">{texts.headline}</p>
+	<Image src={chairs} alt="" widths={[300, 600, 1000]} sizes={sizes} />
+	<div class="side">
+		<p>{texts.text}</p>
+		<span class="cta">{texts.cta}</span>
+	</div>
+</div>
+
+<style>
+	.site {
+		position: absolute;
+		inset: 0;
+		font-size: 1.75cqw;
+		line-height: 1.4;
+		color: #1f2a24;
+		background-color: #e9ecea;
+	}
+
+	.site :global(b),
+	.headline {
+		font-family: "Zilla Slab", serif;
+		font-weight: 600;
+	}
+
+	.bar {
+		position: absolute;
+		inset: 3cqw 4cqw auto;
+		display: flex;
+		gap: 3.5cqw;
+		align-items: baseline;
+	}
+
+	.bar :global(b) {
+		margin-right: auto;
+		font-size: 2.6cqw;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+
+	.headline {
+		position: absolute;
+		top: 9cqw;
+		left: 4cqw;
+		font-size: 7.4cqw;
+		line-height: 0.95;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+	}
+
+	.site > :global(img) {
+		position: absolute;
+		top: 20cqw;
+		left: 0;
+		width: 66cqw;
+		height: calc(100% - 20cqw);
+		object-fit: cover;
+		object-position: 50% 34%;
+	}
+
+	.side {
+		position: absolute;
+		right: 4cqw;
+		bottom: 4cqw;
+		left: 70cqw;
+	}
+
+	.cta {
+		display: inline-block;
+		margin-top: 2.4cqw;
+		padding: 1.3cqw 2.2cqw;
+		font-weight: 700;
+		white-space: nowrap;
+		color: #fff;
+		background-color: #8a4b16;
+	}
+
+	@container (orientation: portrait) {
+		.site {
+			font-size: 5cqw;
+		}
+
+		.bar {
+			inset: 17cqw 7cqw auto;
+		}
+
+		.bar :global(b) {
+			font-size: 6cqw;
+		}
+
+		.bar > span,
+		.side > p {
+			display: none;
+		}
+
+		.headline {
+			top: 36cqw;
+			right: 7cqw;
+			left: 7cqw;
+			font-size: 14cqw;
+			white-space: normal;
+		}
+
+		.site > :global(img) {
+			top: auto;
+			bottom: 0;
+			width: 100%;
+			height: 98cqw;
+		}
+
+		.side {
+			right: 7cqw;
+			bottom: auto;
+			left: 7cqw;
+			top: 92cqw;
+		}
+
+		.cta {
+			margin: 0;
+			padding: 3.6cqw 6cqw;
+		}
+	}
+</style>

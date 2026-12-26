@@ -1,0 +1,10 @@
+---
+// The name typed by the visitor replaces the default one (script in SampleSites.astro).
+interface Props {
+	default: string;
+}
+
+const { default: defaultName } = Astro.props;
+---
+
+<b data-sample-name>{defaultName}</b>

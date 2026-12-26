@@ -1,0 +1,165 @@
+---
+import { Image } from "astro:assets";
+import fuseBox from "../../assets/samples/fuse-box.webp";
+import type { Dictionary } from "../../i18n/cs";
+import SampleName from "./SampleName.astro";
+
+interface Props {
+	texts: Dictionary["samples"]["electrician"];
+	sizes: string;
+}
+
+const { texts, sizes } = Astro.props;
+---
+
+<div class="site">
+	<div class="bar">
+		<SampleName default={texts.name} />
+		<span>{texts.hours}</span>
+	</div>
+	<p class="headline">{texts.headline}</p>
+	<span class="cta">{texts.cta}</span>
+	<Image src={fuseBox} alt="" widths={[300, 600]} sizes={sizes} />
+	<div class="services">
+		{texts.services.map(({ title, text }) => (
+			<p>
+				<strong>{title}</strong>
+				{text}
+			</p>
+		))}
+	</div>
+</div>
+
+<style>
+	.site {
+		position: absolute;
+		inset: 0;
+		font-size: 1.7cqw;
+		line-height: 1.35;
+		color: #111;
+		background-color: #ffd60a;
+	}
+
+	.site :global(b),
+	.headline,
+	.cta,
+	strong {
+		font-family: "Barlow Condensed", sans-serif;
+		font-weight: 700;
+	}
+
+	.bar {
+		position: absolute;
+		inset: 0 0 auto;
+		display: flex;
+		gap: 3cqw;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.4cqw 4cqw;
+		color: #fff;
+		background-color: #111;
+	}
+
+	.bar :global(b) {
+		font-size: 2.8cqw;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+
+	.headline {
+		position: absolute;
+		top: 9cqw;
+		left: 4cqw;
+		width: 60cqw;
+		font-size: 11.5cqw;
+		line-height: 0.86;
+		text-transform: uppercase;
+	}
+
+	.cta {
+		position: absolute;
+		top: 32cqw;
+		left: 4cqw;
+		padding: 1.5cqw 3cqw;
+		font-size: 3.4cqw;
+		line-height: 1;
+		white-space: nowrap;
+		color: #ffd60a;
+		background-color: #111;
+		border-radius: 1cqw;
+	}
+
+	.site > :global(img) {
+		position: absolute;
+		top: 9cqw;
+		right: 4cqw;
+		width: 25cqw;
+		height: 27cqw;
+		object-fit: cover;
+		object-position: 45% 50%;
+		border: 1cqw solid #fff;
+		rotate: 4deg;
+	}
+
+	.services {
+		position: absolute;
+		inset: auto 0 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 3cqw;
+		padding: 2.2cqw 4cqw;
+		background-color: #fff;
+	}
+
+	strong {
+		display: block;
+		font-size: 3.2cqw;
+		line-height: 1.1;
+	}
+
+	@container (orientation: portrait) {
+		.site {
+			font-size: 4.8cqw;
+		}
+
+		.bar {
+			padding: 15cqw 7cqw 4cqw;
+		}
+
+		.bar :global(b) {
+			font-size: 7.4cqw;
+		}
+
+		.bar > span,
+		.site > :global(img) {
+			display: none;
+		}
+
+		.headline {
+			top: 42cqw;
+			left: 7cqw;
+			width: 86cqw;
+			font-size: 19cqw;
+		}
+
+		.cta {
+			top: 86cqw;
+			right: 7cqw;
+			left: 7cqw;
+			padding: 5cqw;
+			font-size: 10cqw;
+			text-align: center;
+			border-radius: 3cqw;
+		}
+
+		.services {
+			grid-template-columns: 1fr;
+			gap: 5cqw;
+			padding: 8cqw 7cqw 13cqw;
+		}
+
+		strong {
+			font-size: 8.4cqw;
+		}
+	}
+</style>

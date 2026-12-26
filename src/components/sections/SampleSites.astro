@@ -1,0 +1,225 @@
+---
+import { getDictionary, type Locale } from "../../i18n";
+import Desktop from "../devices/Desktop.astro";
+import Phone from "../devices/Phone.astro";
+import SampleSite, { type Trade } from "../samples/SampleSite.astro";
+import Section from "../Section.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { samples } = getDictionary(locale);
+
+const commons = "https://commons.wikimedia.org/w/index.php?curid=";
+interface Photo {
+	author: string;
+	source: string;
+	license: string;
+	licenseUrl: string;
+}
+
+// The café photo is CC0, so it needs no credit.
+const trades: { id: Trade; photo?: Photo }[] = [
+	{
+		id: "carpenter",
+		photo: {
+			author: "Nenad Stojković (Shixart1985)",
+			source: `${commons}196835413`,
+			license: "CC BY 2.0",
+			licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+		},
+	},
+	{
+		id: "electrician",
+		photo: {
+			author: "Dmitry G",
+			source: `${commons}11768173`,
+			license: "CC BY-SA 3.0",
+			licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+		},
+	},
+	{ id: "cafe" },
+];
+---
+
+<Section id="samples" title={samples.title} lead={samples.lead} field="mist">
+	<div data-samples class="samples">
+		<div
+			data-reveal
+			class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+		>
+			<fieldset>
+				<legend class="contact-form-label">{samples.tradeLabel}</legend>
+				<div class="flex rounded-full bg-line p-1">
+					{trades.map(({ id }, index) => (
+						<label class="trade">
+							<input
+								type="radio"
+								name="sample-trade"
+								value={id}
+								checked={index === 0}
+								class="sr-only"
+							/>
+							{samples[id].trade}
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<div class="name-field lg:w-80">
+				<label for="sample-name" class="contact-form-label">
+					{samples.nameLabel}
+				</label>
+				<input
+					type="text"
+					id="sample-name"
+					maxlength="28"
+					autocomplete="off"
+					placeholder={samples.namePlaceholder}
+					data-sample-input
+					class="contact-form-field"
+				/>
+			</div>
+		</div>
+
+		{trades.map(({ id, photo }) => (
+			<div data-sample={id} class="sample mt-10">
+				<div
+					role="img"
+					aria-label={samples[id].description}
+					class="grid items-end gap-8 md:grid-cols-[1fr_24%] lg:gap-12"
+				>
+					<div aria-hidden="true" class="order-last md:order-none">
+						<Desktop>
+							<div class="desktop-screen">
+								<SampleSite
+									trade={id}
+									samples={samples}
+									sizes="(min-width: 768px) 60vw, 90vw"
+								/>
+							</div>
+						</Desktop>
+					</div>
+					<div
+						aria-hidden="true"
+						class="mx-auto w-[70%] max-w-72 md:w-full md:max-w-none"
+					>
+						<Phone screenColor="#111">
+							<div class="phone-screen">
+								<SampleSite
+									trade={id}
+									samples={samples}
+									sizes="288px"
+								/>
+							</div>
+						</Phone>
+					</div>
+				</div>
+				{photo && (
+					<p class="mt-8 text-sm text-muted">
+						{samples.photoBy}{" "}
+						<a href={photo.source} class="underline">
+							{photo.author}
+						</a>
+						,{" "}
+						<a href={photo.licenseUrl} class="underline">
+							{photo.license}
+						</a>
+						, {samples.photoCropped}
+					</p>
+				)}
+			</div>
+		))}
+	</div>
+</Section>
+
+<style>
+	.trade {
+		display: grid;
+		flex: 1;
+		place-items: center;
+		min-height: 2.75rem;
+		padding-inline: 0.75rem;
+		font-weight: 600;
+		cursor: pointer;
+		border-radius: 999px;
+
+		@media (width >= 40rem) {
+			padding-inline: 1.75rem;
+		}
+	}
+
+	.trade:has(:checked) {
+		color: var(--theme-background);
+		background-color: var(--theme-foreground);
+	}
+
+	.trade:has(:focus-visible) {
+		outline: 2px solid var(--theme-accent);
+		outline-offset: 2px;
+	}
+
+	/* The choice works without a script; only the name needs one. */
+	.sample:not([data-sample="carpenter"]) {
+		display: none;
+	}
+
+	.samples:has([value="electrician"]:checked) > .sample,
+	.samples:has([value="cafe"]:checked) > .sample {
+		display: none;
+	}
+
+	.samples:has([value="electrician"]:checked)
+		> .sample[data-sample="electrician"],
+	.samples:has([value="cafe"]:checked) > .sample[data-sample="cafe"] {
+		display: block;
+	}
+
+	@media (scripting: none) {
+		.name-field {
+			display: none;
+		}
+	}
+
+	.desktop-screen,
+	.phone-screen {
+		overflow: hidden;
+		container-type: size;
+	}
+
+	.desktop-screen {
+		position: relative;
+		aspect-ratio: 16 / 9;
+	}
+
+	.phone-screen {
+		position: absolute;
+		inset: 0;
+	}
+</style>
+
+<script>
+	// The name stays in the page: it is neither sent nor stored.
+	const samples = document.querySelector<HTMLElement>("[data-samples]");
+	const input = samples?.querySelector<HTMLInputElement>(
+		"[data-sample-input]",
+	);
+
+	if (!samples || !input) throw new Error("Sample sites not found");
+
+	const names = [
+		...samples.querySelectorAll<HTMLElement>("[data-sample-name]"),
+	].map((element) => ({ element, defaultName: element.textContent }));
+
+	const showName = (): void => {
+		const typedName = input.value.trim();
+		for (const { element, defaultName } of names) {
+			element.textContent = typedName || defaultName;
+		}
+	};
+
+	input.addEventListener("input", showName);
+	// Browsers restore the typed text when the visitor returns to the page.
+	showName();
+</script>
