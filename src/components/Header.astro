@@ -5,7 +5,7 @@ import Logo from "./Logo.astro";
 import { getSectionHref, sections } from "../lib/sections";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import MenuIcon from "./icons/MenuIcon.astro";
-import { pageContainer } from "../lib/site";
+import { pageContainer, siteDetails, telHref } from "../lib/site";
 
 interface Props {
 	locale: Locale;
@@ -22,6 +22,8 @@ const logoClasses = "w-56 lg:w-60";
 const menuButtonClasses =
 	"block lg:hidden noscript:hidden p-4 -mr-[calc(1rem+0.16em)]";
 const menuIconSize = "1.75em";
+const contactClasses =
+	"inline-block py-2 text-lead font-semibold font-stretch-[112%] link-underline";
 ---
 
 <header class="sticky top-0 z-40 bg-background">
@@ -102,7 +104,7 @@ const menuIconSize = "1.75em";
 		data-menu
 		tabindex="-1"
 		aria-label={dictionary.header.menu}
-		class="fixed inset-0 outline-none open:flex flex-col w-full h-dvh bg-background text-foreground border-0 p-0 m-0 max-w-none max-h-none"
+		class="fixed inset-0 overflow-y-auto outline-none open:flex flex-col w-full h-dvh bg-background text-foreground border-0 p-0 m-0 max-w-none max-h-none"
 	>
 		<div class={headerClasses}>
 			<a href={homePath} class="py-2.5">
@@ -119,30 +121,63 @@ const menuIconSize = "1.75em";
 		</div>
 		<nav
 			aria-label={dictionary.header.navigation}
-			class:list={["flex flex-col items-start pt-4", pageContainer]}
+			class="flex flex-1 flex-col"
 		>
-			{sections.map((section, index) => (
-				<a
-					href={getSectionHref(section, locale)}
-					style={{ "--index": index }}
-					class={
-						section === "contact"
-							? "button-primary mt-6"
-							: "py-3 text-title font-extrabold tracking-[-0.02em] font-stretch-expanded"
-					}
-				>
-					{dictionary.nav[section]}
-				</a>
-			))}
+			<div
+				class:list={[
+					"flex flex-1 flex-col items-start justify-evenly py-4",
+					pageContainer,
+				]}
+			>
+				{sections
+					.filter((section) => section !== "contact")
+					.map((section, index) => (
+						<a
+							href={getSectionHref(section, locale)}
+							data-menu-link={section}
+							style={{ "--index": index }}
+							class="menu-link py-2 leading-none whitespace-nowrap font-extrabold tracking-[-0.02em] font-stretch-expanded"
+						>
+							{dictionary.nav[section]}
+						</a>
+					))}
+			</div>
+			<!-- The same horizon as in the hero: dark above, the orange field below. -->
+			<div data-field="orange" class="menu-contact">
+				<div class:list={["pt-6 pb-5", pageContainer]}>
+					<a
+						href={getSectionHref("contact", locale)}
+						class="button-light w-full text-lead sm:w-80"
+					>
+						{dictionary.nav.contact}
+					</a>
+					<div class="mt-4 flex items-center justify-between gap-4">
+						<a
+							href={telHref(siteDetails.phone)}
+							class={contactClasses}
+						>
+							{siteDetails.phone}
+						</a>
+						{page && (
+							<LanguageSwitcher
+								locale={locale}
+								page={page}
+								params={params}
+								otherOnly
+								landmark={false}
+								class="-mr-3 shrink-0 text-lead font-semibold font-stretch-[112%]"
+							/>
+						)}
+					</div>
+					<a
+						href={`mailto:${siteDetails.email}`}
+						class:list={[contactClasses, "wrap-anywhere"]}
+					>
+						{siteDetails.email}
+					</a>
+				</div>
+			</div>
 		</nav>
-		{page && (
-			<LanguageSwitcher
-				locale={locale}
-				page={page}
-				params={params}
-				class="mt-auto px-[calc(var(--page-margin)-0.75rem)] pb-8 text-lead font-semibold font-stretch-expanded"
-			/>
-		)}
 	</dialog>
 </header>
 
@@ -188,9 +223,37 @@ const menuIconSize = "1.75em";
 		overflow: hidden;
 	}
 
-	/* h-dvh ends above Safari's floating toolbar on iOS, but the page still renders beneath it,
-	   so the page would show through the strip below the dialog. The backdrop covers the whole
-	   viewport and hides it; it fades with the dialog so the opening transition stays the same. */
+	/* Limited by the height too, so that everything fits a low screen. */
+	.menu-link {
+		font-size: min(clamp(2rem, 11vw, 4rem), 8svh);
+	}
+
+	/* The full stop of the logo marks the section the visitor is reading. */
+	.menu-link[aria-current]::after {
+		content: "";
+		display: inline-block;
+		width: 0.23em;
+		height: 0.23em;
+		margin-left: 0.065em;
+		background-color: var(--theme-accent);
+		border-radius: 50%;
+	}
+
+	.menu-contact {
+		color: var(--theme-foreground);
+		background-color: var(--theme-background);
+	}
+
+	/* h-dvh ends above Safari's floating toolbar on iOS, but the page still renders beneath it.
+	   Hiding the page and colouring the canvas lets the orange field run on under the toolbar. */
+	:global(html:has(dialog[data-menu][open])) {
+		background-color: #c2410c;
+	}
+
+	:global(html:has(dialog[data-menu][open]) :is(main, body > footer)) {
+		visibility: hidden;
+	}
+
 	dialog[data-menu]::backdrop {
 		background-color: var(--theme-background);
 	}
@@ -245,7 +308,7 @@ const menuIconSize = "1.75em";
 			);
 		}
 		dialog[data-menu][open] nav a {
-			transition-delay: calc(var(--index) * 40ms);
+			transition-delay: calc(var(--index, 4) * 40ms);
 		}
 	}
 </style>
@@ -314,6 +377,10 @@ const menuIconSize = "1.75em";
 		if (section) links.set(section, link);
 	}
 
+	function getMenuLink(section: Element): Element | null {
+		return document.querySelector(`[data-menu-link="${section.id}"]`);
+	}
+
 	function placeDot(): void {
 		const link = currentSection && links.get(currentSection);
 		if (link) dot?.style.setProperty("--dot-x", `${link.offsetLeft}px`);
@@ -323,10 +390,12 @@ const menuIconSize = "1.75em";
 		if (section === currentSection) return;
 		if (currentSection) {
 			links.get(currentSection)?.removeAttribute("aria-current");
+			getMenuLink(currentSection)?.removeAttribute("aria-current");
 		}
 		currentSection = section;
 		if (section) {
 			links.get(section)?.setAttribute("aria-current", "location");
+			getMenuLink(section)?.setAttribute("aria-current", "location");
 		}
 		placeDot();
 		dot?.toggleAttribute("data-visible", section !== null);
