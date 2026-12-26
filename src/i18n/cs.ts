@@ -49,6 +49,11 @@ export const cs = {
 		desktopAlt:
 			"Případová studie Nohy v cajku: úvodní stránka webu na počítači",
 		phoneAlt: "Případová studie CareTracker: přehled úkonů v telefonu",
+		swappedDesktopAlt:
+			"Případová studie CareTracker: nástěnka aplikace na počítači",
+		swappedPhoneAlt:
+			"Případová studie Nohy v cajku: výběr času rezervace v telefonu",
+		swap: "Prohodit",
 	},
 	booking: {
 		title: "Zákazníci se objednají sami",

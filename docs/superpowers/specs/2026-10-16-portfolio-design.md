@@ -206,7 +206,7 @@ components/
 
 - Komponenty jsou `.astro`. Žádný React ani UI knihovna.
 - JavaScript na klientu pouze: kontaktní formulář (odeslání + Turnstile), mobilní menu, tečka v menu, galerie
-  (lightbox), scéna s diářem, název firmy v ukázkách a odhalování obsahu při scrollu. Časté otázky jsou nativní `<details>`.
+  (lightbox), scéna s diářem, prohození ukázek v hero, název firmy v ukázkách a odhalování obsahu při scrollu. Časté otázky jsou nativní `<details>`.
 - **Česká typografie:** `src/middleware.ts` při buildu nahradí na českých stránkách mezeru za jednopísmennými slovy
   nezlomitelnou (`src/lib/czech-typography.ts`), takže předložka nezůstane na konci řádku.
 - Přepínač jazyka jsou obyčejné odkazy (0 JS).
