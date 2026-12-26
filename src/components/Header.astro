@@ -37,7 +37,12 @@ const menuButtonClasses =
 			aria-label={dictionary.header.navigation}
 			class="col-span-2 hidden grid-cols-subgrid items-center font-semibold whitespace-nowrap font-stretch-[112%] lg:grid"
 		>
-			<div class="flex gap-5 xl:gap-10">
+			<div class="relative flex gap-5 xl:gap-10">
+				<span
+					aria-hidden="true"
+					data-section-dot
+					class="section-dot"
+				></span>
 				{sections
 					.filter((section) => section !== "contact")
 					.map((section) => (
@@ -179,36 +184,48 @@ const menuButtonClasses =
 		transition-property: background-size;
 	}
 
-	/* The full stop of the logo marks the section the visitor is reading. The negative margin
-	   takes back its width, so that the links never move. */
-	.nav-link::after {
+	/* The full stop of the logo marks the section the visitor is reading. The script moves it with
+	   --dot-x to the end of the link. The span is a line of text like the links next to it, so
+	   the dot inside stands on their baseline. */
+	.section-dot {
+		position: absolute;
+		top: 0;
+		left: 0;
+		translate: calc(var(--dot-x, 0px) + 0.08em) 0;
+		opacity: 0;
+	}
+
+	.section-dot::after {
 		content: "";
 		display: inline-block;
 		width: 0.3em;
 		height: 0.3em;
-		margin-right: -0.38em;
-		margin-left: 0.08em;
 		background-color: var(--theme-accent);
 		border-radius: 50%;
-		scale: 0;
 	}
 
-	.nav-link[aria-current]::after {
-		scale: 1;
+	.section-dot[data-visible] {
+		opacity: 1;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.nav-link::after {
-			transition-property: scale, background-color;
+		.section-dot,
+		.section-dot::after {
+			transition-property: opacity, background-color;
 			transition-duration: var(--default-transition-duration);
 			transition-timing-function: var(
 				--default-transition-timing-function
 			);
 		}
+
+		/* Only a visible dot slides, a hidden one appears right at its link. */
+		.section-dot[data-visible] {
+			transition-property: opacity, translate;
+		}
 	}
 
 	@media (forced-colors: active) {
-		.nav-link::after {
+		.section-dot::after {
 			background-color: CanvasText;
 		}
 	}
@@ -458,7 +475,8 @@ const menuButtonClasses =
 </script>
 
 <script>
-	// Marks the navigation link of the section in the middle of the viewport.
+	// Marks the navigation link of the section in the middle of the viewport with the brand dot.
+	const dot = document.querySelector<HTMLElement>("[data-section-dot]");
 	const links = new Map<Element, HTMLElement>();
 	let currentSection: Element | null = null;
 
@@ -473,6 +491,24 @@ const menuButtonClasses =
 		return document.querySelector(`[data-menu-link="${section.id}"]`);
 	}
 
+	function placeDot(): void {
+		const link = currentSection && links.get(currentSection);
+		// The contact link is a button, the dot marks only plain links.
+		const isMarked =
+			link instanceof HTMLElement && link.matches(".nav-link");
+
+		if (!dot) return;
+		if (isMarked) {
+			dot.style.setProperty(
+				"--dot-x",
+				`${link.offsetLeft + link.offsetWidth}px`,
+			);
+			// Applies the position before the dot shows, otherwise it would slide in from the last one.
+			dot.getBoundingClientRect();
+		}
+		dot.toggleAttribute("data-visible", isMarked);
+	}
+
 	function setCurrentSection(section: Element | null): void {
 		if (section === currentSection) return;
 		if (currentSection) {
@@ -484,6 +520,7 @@ const menuButtonClasses =
 			links.get(section)?.setAttribute("aria-current", "location");
 			getMenuLink(section)?.setAttribute("aria-current", "location");
 		}
+		placeDot();
 	}
 
 	// The margins shrink the viewport to its middle line.
@@ -501,6 +538,9 @@ const menuButtonClasses =
 	);
 
 	for (const section of links.keys()) sectionObserver.observe(section);
+	window.addEventListener("resize", placeDot);
+	// The web font changes the link widths once it loads.
+	void document.fonts.ready.then(placeDot);
 </script>
 
 <script>
