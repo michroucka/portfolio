@@ -17,9 +17,9 @@ const homePath = getPath("home", locale);
 const dictionary = getDictionary(locale);
 // Shared by the header and the mobile menu's top row – the menu and close buttons must line up exactly.
 const headerClasses = `${pageContainer} min-h-(--header-height) flex items-center justify-between`;
-const logoClasses = "w-[min(14rem,52vw)] lg:w-60";
+const logoClasses = "w-56 lg:w-60";
 const menuButtonClasses =
-	"flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-soft px-3.5 font-semibold whitespace-nowrap font-stretch-[112%] lg:hidden noscript:hidden";
+	"-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full lg:hidden noscript:hidden";
 ---
 
 <header class="sticky top-0 z-40 bg-background">
@@ -75,8 +75,9 @@ const menuButtonClasses =
 			aria-expanded="false"
 			class={menuButtonClasses}
 		>
-			<span aria-hidden="true" class="menu-mark"></span>
-			{dictionary.header.menu}
+			<span aria-hidden="true" class="menu-mark">
+				<span></span>
+			</span>
 		</button>
 	</div>
 
@@ -113,8 +114,9 @@ const menuButtonClasses =
 				aria-label={dictionary.header.menuClose}
 				class={menuButtonClasses}
 			>
-				<span aria-hidden="true" class="menu-mark"></span>
-				{dictionary.header.close}
+				<span aria-hidden="true" class="menu-mark">
+					<span></span>
+				</span>
 			</button>
 		</div>
 		<nav
@@ -195,30 +197,50 @@ const menuButtonClasses =
 		}
 	}
 
-	/* The dot of the logo; in the open menu it stretches into a cross. */
+	/* Three dots, the last one from the logo. In the open menu the outer two meet in a cross. */
 	.menu-mark {
 		position: relative;
-		width: 0.875rem;
-		height: 0.875rem;
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	.menu-mark > span,
+	.menu-mark::before,
+	.menu-mark::after {
+		position: absolute;
+		inset: 0;
+		width: 0.4rem;
+		height: 0.4rem;
+		margin: auto;
+		background-color: var(--theme-foreground);
+		border-radius: 1rem;
 	}
 
 	.menu-mark::before,
 	.menu-mark::after {
 		content: "";
-		position: absolute;
-		inset: 0;
-		width: 0.5rem;
-		height: 0.5rem;
-		margin: auto;
+	}
+
+	.menu-mark::before {
+		translate: -0.625rem 0;
+	}
+
+	.menu-mark::after {
+		translate: 0.625rem 0;
 		background-color: var(--theme-accent);
-		border-radius: 1rem;
+	}
+
+	dialog[open] .menu-mark > span {
+		scale: 0;
 	}
 
 	dialog[open] .menu-mark::before,
 	dialog[open] .menu-mark::after {
-		width: 1rem;
-		height: 0.1875rem;
+		width: 1.5rem;
+		height: 0.2rem;
+		translate: 0 0;
 		rotate: 45deg;
+		background-color: var(--theme-foreground);
 	}
 
 	dialog[open] .menu-mark::after {
@@ -226,18 +248,33 @@ const menuButtonClasses =
 	}
 
 	@starting-style {
+		dialog[open] .menu-mark > span {
+			scale: 1;
+		}
+
 		dialog[open] .menu-mark::before,
 		dialog[open] .menu-mark::after {
-			width: 0.5rem;
-			height: 0.5rem;
+			width: 0.4rem;
+			height: 0.4rem;
 			rotate: 0deg;
+		}
+
+		dialog[open] .menu-mark::before {
+			translate: -0.625rem 0;
+		}
+
+		dialog[open] .menu-mark::after {
+			translate: 0.625rem 0;
+			background-color: var(--theme-accent);
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		.menu-mark > span,
 		.menu-mark::before,
 		.menu-mark::after {
-			transition-property: width, height, rotate;
+			transition-property:
+				width, height, translate, rotate, scale, background-color;
 			transition-duration: 300ms;
 			transition-timing-function: var(
 				--default-transition-timing-function
@@ -246,8 +283,11 @@ const menuButtonClasses =
 	}
 
 	@media (forced-colors: active) {
+		.menu-mark > span,
 		.menu-mark::before,
-		.menu-mark::after {
+		.menu-mark::after,
+		dialog[open] .menu-mark::before,
+		dialog[open] .menu-mark::after {
 			background-color: ButtonText;
 		}
 	}

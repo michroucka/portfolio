@@ -13,7 +13,6 @@ export const en: Dictionary = {
 		menuClose: "Close menu",
 		navigation: "Main navigation",
 		menu: "Menu",
-		close: "Close",
 	},
 	footer: {
 		tagline:

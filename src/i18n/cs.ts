@@ -12,7 +12,6 @@ export const cs = {
 		menuClose: "Zavřít menu",
 		navigation: "Hlavní navigace",
 		menu: "Menu",
-		close: "Zavřít",
 	},
 	footer: {
 		tagline:
