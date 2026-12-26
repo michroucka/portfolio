@@ -1,5 +1,7 @@
 # Plovoucí header a výraznější scroll – návrh
 
+> **Nahrazeno** přestavbou úvodní stránky ([plán](../plans/2026-12-26-homepage-redesign.md)). Platí už jen plovoucí hlavička a odhalování obsahu.
+
 Stav: schváleno a implementováno. Inspirace: gedeondrapak.com (styl, ne kopie).
 
 ## Proč

@@ -180,10 +180,12 @@ Texty vždy v `cs.ts` i `en.ts`.
 
 **Soubory:** `ServiceCard.astro`, `src/i18n/cs.ts`, `src/i18n/en.ts`
 
-- [ ] Nad body popisek, např. „Co může zahrnovat“, a věta „Cena záleží na rozsahu, základ a příplatky ukáže kalkulačka.“
-- [ ] Body, ceny ani kalkulačka se nemění.
+- [x] Nad body popisek, např. „Co může zahrnovat“, a věta „Cena záleží na rozsahu, základ a příplatky ukáže kalkulačka.“
+- [x] Body, ceny ani kalkulačka se nemění.
 
 Drobnost, může jít hned a nezávisle na přestavbě.
+
+**Poznámky k provedení:** nad body je „Co může zahrnovat“, věta pod nadpisem sekce je „Cena záleží na rozsahu a přesně ji znáte dřív, než začnu.“ Popisy služeb jsou zkrácené, body a ceny beze změny.
 
 ### Úkol 2: Jedno téma a barevná pole
 
@@ -210,13 +212,19 @@ Poznámky k provedení:
 
 **Soubory:** `HomePage.astro`, `sections/*`, `sections.ts`, `structured-data.ts` (jen kontrola), slovníky
 
-- [ ] Nové pořadí, pole a texty podle oddílu 3. Diář zatím ve statické podobě, web se jménem firmy se přidá až v úkolu 5.
+- [x] Nové pořadí, pole a texty podle oddílu 3. Diář zatím ve statické podobě, web se jménem firmy se přidá až v úkolu 5.
 - [x] Hero: velký nadpis, pod ním podtitul s tlačítky, zařízení stojí na oranžovém pruhu.
-- [ ] CareTracker, O mně, postup a kontakt podle tabulky polí. Svislé mezery zhruba o třetinu menší než v návrhu.
-- [ ] Pořadí v menu odpovídá pořadí na stránce, kotvy a tečka v menu fungují.
-- [ ] Odkazy na případové studie a kalkulačku zůstávají.
+- [x] CareTracker, O mně, postup a kontakt podle tabulky polí. Svislé mezery zhruba o třetinu menší než v návrhu.
+- [x] Pořadí v menu odpovídá pořadí na stránce, kotvy a tečka v menu fungují.
+- [x] Odkazy na případové studie a kalkulačku zůstávají.
 - [x] Komponenty `Desktop.astro` a `Phone.astro` podle oddílu „Zařízení kolem snímků“. Kreslené v CSS, protože obsah obrazovky je HTML a zaoblení se škáluje s šířkou.
-- [ ] Obrázky přes `astro:assets` se `sizes`, přednostně se načítá jen hlavní obrázek v hero.
+- [x] Obrázky přes `astro:assets` se `sizes`, přednostně se načítá jen hlavní obrázek v hero.
+
+**Poznámky k provedení:**
+
+- Odkaz „Projekty“ vede na obal kolem částí 2 až 6 (`#projects` v `HomePage.astro`), takže začíná diářem a tečka v menu svítí po celou dobu.
+- Zmizely karty projektů, časová osa spolupráce, „Proč já“ a „Na čem si zakládám“. S kartami i příznak `featured`.
+- O AI je krátká otázka. „Co když onemocníte nebo skončíte?“ čeká na Michalovu odpověď.
 
 ### Úkol 4: Scéna s diářem
 
@@ -240,27 +248,36 @@ Poznámky k provedení:
 
 **Nové soubory:** `sections/ConceptPreview.astro`, `src/content/concepts.yaml` a schéma
 
-- [ ] Tři obory s **různým rozložením**, ne jen barvami: truhlář (velký nadpis a fotka práce), elektrikář (výzva k zavolání a přehled služeb), kavárna (název podniku přes celou fotku a lístek s cenami, **bez oblouku**, obyčejný obdélníkový lístek).
-- [ ] Všechny se vykreslí při buildu, JavaScript jen přepíná a vkládá název jako text (`textContent`). Bez JavaScriptu je vidět první obor a ovládání se skryje.
-- [ ] Název se nikam neposílá ani neukládá. Dlouhý název se zalomí.
-- [ ] Truhlář dostane světlou fotku hotového nábytku a text na plné ploše. Přednost mají Michalovy vlastní fotky, jinak volná licence s uvedením autora.
-- [ ] Fotky a písma se načtou, až když jsou potřeba.
+- [x] Tři obory s **různým rozložením**, ne jen barvami: truhlář (velký nadpis a fotka práce), elektrikář (výzva k zavolání a přehled služeb), kavárna (název podniku přes celou fotku a lístek s cenami, **bez oblouku**, obyčejný obdélníkový lístek).
+- [x] Všechny se vykreslí při buildu, JavaScript jen přepíná a vkládá název jako text (`textContent`). Bez JavaScriptu je vidět první obor a ovládání se skryje.
+- [x] Název se nikam neposílá ani neukládá. Dlouhý název se zalomí.
+- [x] Truhlář dostane světlou fotku hotového nábytku a text na plné ploše. Přednost mají Michalovy vlastní fotky, jinak volná licence s uvedením autora.
+- [x] Fotky a písma se načtou, až když jsou potřeba.
+
+**Poznámky k provedení:**
+
+- `SampleSites.astro` a `components/samples/`. Texty jsou ve slovnících, ne v `concepts.yaml`: každá ukázka má jiné rozložení i jiné údaje, takže společné schéma by nic nehlídalo.
+- Obor přepíná CSS (`:has()`), takže funguje i bez JavaScriptu. Skript jen vkládá název a bez něj je skryté jen pole pro název.
+- Na mobilu je telefon a pod ním počítač místo přepínače Telefon / Počítač. O jedno ovládání méně.
+- Fotka u truhláře je z volné licence (židle v dílně). Vlastní fotka by byla lepší.
 
 ### Úkol 6: Dotazník k návrhu zdarma
 
 **Soubory:** `sections/Contact.astro`, `src/actions/`, `src/lib/contact/`, slovníky včetně ochrany údajů
 
-- [ ] Rozšířit současný formulář, ne stavět druhý: při zájmu o návrh se ukážou dvě až tři nepovinné otázky navíc.
-- [ ] Nejdřív testy validace a obsahu e-mailu. Funguje stejná ochrana proti spamu.
-- [ ] Oranžový pruh vede do formuláře s předvybraným návrhem zdarma.
+- [x] Rozšířit současný formulář, ne stavět druhý: při zájmu o návrh se ukážou dvě až tři nepovinné otázky navíc.
+- [x] Nejdřív testy validace a obsahu e-mailu. Funguje stejná ochrana proti spamu.
+- [x] Oranžový pruh vede do formuláře s předvybraným návrhem zdarma.
 
 Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text dotazník nezmiňuje.
 
+**Poznámky k provedení:** zaškrtávací pole a dva volitelné odkazy. Co firma dělá a co má web přinést, patří do zprávy. Odkazy se do e-mailu dostanou jen se zaškrtnutým návrhem.
+
 ### Úkol 7: Dokončení
 
-- [ ] Hlavní spec: struktura stránky, témata, seznam klientského JavaScriptu. Starší spec označit jako nahrazený.
-- [ ] Smazat nepoužité texty, komponenty a obrázky.
-- [ ] Poukaz s kontaktem není na úvodní stránce (R3), případová studie se nemění.
+- [x] Hlavní spec: struktura stránky, témata, seznam klientského JavaScriptu. Starší spec označit jako nahrazený.
+- [x] Smazat nepoužité texty, komponenty a obrázky.
+- [x] Poukaz s kontaktem není na úvodní stránce (R3), případová studie se nemění.
 
 ## 5. Hotovo, když
 
