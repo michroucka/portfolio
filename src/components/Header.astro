@@ -191,15 +191,16 @@ const menuButtonClasses =
 		position: absolute;
 		top: 0;
 		left: 0;
-		translate: calc(var(--dot-x, 0px) + 0.08em) 0;
+		translate: calc(var(--dot-x, 0px) + var(--dot-gap, 0.15em)) 0;
 		opacity: 0;
 	}
 
 	.section-dot::after {
 		content: "";
 		display: inline-block;
-		width: 0.3em;
-		height: 0.3em;
+		/* Whole pixels, a fraction would be rounded to an oval at some positions. */
+		width: 0.3125rem;
+		height: 0.3125rem;
 		background-color: var(--theme-accent);
 		border-radius: 50%;
 	}
@@ -502,6 +503,11 @@ const menuButtonClasses =
 			dot.style.setProperty(
 				"--dot-x",
 				`${link.offsetLeft + link.offsetWidth}px`,
+			);
+			// The slanted stroke of a final "y" leaves a gap of its own.
+			dot.style.setProperty(
+				"--dot-gap",
+				link.textContent.trim().endsWith("y") ? "0.08em" : "0.15em",
 			);
 			// Applies the position before the dot shows, otherwise it would slide in from the last one.
 			dot.getBoundingClientRect();
