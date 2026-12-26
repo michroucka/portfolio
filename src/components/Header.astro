@@ -23,49 +23,52 @@ const menuButtonClasses =
 ---
 
 <header data-header class="sticky top-0 z-40 bg-background">
-	<div class={headerClasses}>
-		<a href={homePath} class="py-2.5">
+	<div
+		class:list={[
+			headerClasses,
+			"lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8",
+		]}
+	>
+		<a href={homePath} class="justify-self-start py-2.5">
 			<Logo class={logoClasses} />
 		</a>
 
-		<div class="hidden lg:block">
-			<nav
-				aria-label={dictionary.header.navigation}
-				class="nav-links relative flex items-center gap-5 font-semibold whitespace-nowrap xl:gap-9"
-			>
-				<span
-					aria-hidden="true"
-					data-section-dot
-					class="section-dot bg-accent"
-				></span>
-				{sections.map((section) => (
-					<>
-						{/* Contact stays last, as the main action of the header. */}
-						{section === "contact" && page && (
-							<LanguageSwitcher
-								locale={locale}
-								page={page}
-								params={params}
-								otherOnly
-								landmark={false}
-								class="-mx-2"
-							/>
-						)}
+		<nav
+			aria-label={dictionary.header.navigation}
+			class="col-span-2 hidden grid-cols-subgrid items-center font-semibold whitespace-nowrap font-stretch-[112%] lg:grid"
+		>
+			<div class="flex gap-5 xl:gap-10">
+				{sections
+					.filter((section) => section !== "contact")
+					.map((section) => (
 						<a
 							href={getSectionHref(section, locale)}
 							data-section-link={section}
-							class={
-								section === "contact"
-									? "button-primary min-h-11 px-5.5 py-1.5"
-									: "link-underline"
-							}
+							class="nav-link link-underline"
 						>
 							{dictionary.nav[section]}
 						</a>
-					</>
-				))}
-			</nav>
-		</div>
+					))}
+			</div>
+			<div class="flex items-center gap-3 justify-self-end xl:gap-5">
+				{page && (
+					<LanguageSwitcher
+						locale={locale}
+						page={page}
+						params={params}
+						otherOnly
+						landmark={false}
+					/>
+				)}
+				<a
+					href={getSectionHref("contact", locale)}
+					data-section-link="contact"
+					class="button-primary min-h-11 px-5.5 py-1.5"
+				>
+					{dictionary.nav.contact}
+				</a>
+			</div>
+		</nav>
 
 		<button
 			type="button"
@@ -160,41 +163,9 @@ const menuButtonClasses =
 </header>
 
 <style>
-	[data-header][data-over-light-field] {
-		box-shadow: 0 0.375rem 1.5rem rgb(0 0 0 / 0.28);
-	}
-
 	@media (prefers-reduced-motion: no-preference) {
 		[data-header] {
-			transition: box-shadow var(--default-transition-duration)
-				var(--default-transition-timing-function);
-		}
-	}
-
-	/* Between the normal and the expanded width, so the links stay quieter than the headings. */
-	.nav-links {
-		font-stretch: 112%;
-	}
-
-	/* Sits in the gap before the link; the script moves it with --dot-x. */
-	.section-dot {
-		position: absolute;
-		top: calc(50% - 0.1875rem);
-		left: 0;
-		width: 0.375rem;
-		height: 0.375rem;
-		border-radius: 50%;
-		translate: calc(var(--dot-x, 0px) - 0.8125rem) 0;
-		opacity: 0;
-	}
-
-	.section-dot[data-visible] {
-		opacity: 1;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.section-dot {
-			transition-property: opacity, translate;
+			transition-property: background-color, color;
 			transition-duration: var(--default-transition-duration);
 			transition-timing-function: var(
 				--default-transition-timing-function
@@ -202,8 +173,33 @@ const menuButtonClasses =
 		}
 	}
 
+	/* The full stop of the logo marks the section the visitor is reading. The negative margin
+	   takes back its width, so that the links never move. */
+	.nav-link::after {
+		content: "";
+		display: inline-block;
+		width: 0.3em;
+		height: 0.3em;
+		margin-right: -0.38em;
+		margin-left: 0.08em;
+		background-color: var(--theme-accent);
+		border-radius: 50%;
+		scale: 0;
+	}
+
+	.nav-link[aria-current]::after {
+		scale: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.nav-link::after {
+			transition: scale var(--default-transition-duration)
+				var(--default-transition-timing-function);
+		}
+	}
+
 	@media (forced-colors: active) {
-		.section-dot {
+		.nav-link::after {
 			background-color: CanvasText;
 		}
 	}
@@ -312,7 +308,6 @@ const menuButtonClasses =
 		font-size: min(clamp(1.75rem, 8.5vw, 2.75rem), 8svh);
 	}
 
-	/* The full stop of the logo marks the section the visitor is reading. */
 	.menu-link[aria-current]::after {
 		content: "";
 		display: inline-block;
@@ -454,8 +449,7 @@ const menuButtonClasses =
 </script>
 
 <script>
-	// Marks the navigation link of the section in the middle of the viewport with the brand dot.
-	const dot = document.querySelector<HTMLElement>("[data-section-dot]");
+	// Marks the navigation link of the section in the middle of the viewport.
 	const links = new Map<Element, HTMLElement>();
 	let currentSection: Element | null = null;
 
@@ -470,11 +464,6 @@ const menuButtonClasses =
 		return document.querySelector(`[data-menu-link="${section.id}"]`);
 	}
 
-	function placeDot(): void {
-		const link = currentSection && links.get(currentSection);
-		if (link) dot?.style.setProperty("--dot-x", `${link.offsetLeft}px`);
-	}
-
 	function setCurrentSection(section: Element | null): void {
 		if (section === currentSection) return;
 		if (currentSection) {
@@ -486,8 +475,6 @@ const menuButtonClasses =
 			links.get(section)?.setAttribute("aria-current", "location");
 			getMenuLink(section)?.setAttribute("aria-current", "location");
 		}
-		placeDot();
-		dot?.toggleAttribute("data-visible", section !== null);
 	}
 
 	// The margins shrink the viewport to its middle line.
@@ -505,46 +492,54 @@ const menuButtonClasses =
 	);
 
 	for (const section of links.keys()) sectionObserver.observe(section);
-	window.addEventListener("resize", placeDot);
-	// The web font changes the link widths once it loads.
-	void document.fonts.ready.then(placeDot);
 </script>
 
 <script>
-	// The header casts a shadow only on light and orange fields; on the dark ones it would not show.
+	// The header takes the colours of the field right below it, outside the fields it stays dark.
 	const header = document.querySelector<HTMLElement>("[data-header]");
-	const lightFields = document.querySelectorAll(
-		'[data-field="mist"], [data-field="white"], [data-field="orange"]',
-	);
-	const fieldsUnderHeader = new Set<Element>();
+	const themeColor = document.querySelector('meta[name="theme-color"]');
+	const fields = [
+		...document.querySelectorAll<HTMLElement>("main [data-field]"),
+	].filter((field) => !field.parentElement?.closest("[data-field]"));
+	const fieldsBelowHeader = new Set<Element>();
 	let fieldObserver: IntersectionObserver | undefined;
+
+	function paintHeader(header: HTMLElement): void {
+		const field = fields.findLast((field) => fieldsBelowHeader.has(field));
+
+		if (field?.dataset.field) header.dataset.field = field.dataset.field;
+		else delete header.dataset.field;
+
+		// Browsers continue the header with this colour, for example behind the clock of a phone.
+		themeColor?.setAttribute(
+			"content",
+			getComputedStyle(header).getPropertyValue("--theme-background"),
+		);
+	}
 
 	// The margins shrink the viewport to a line right below the header. They cannot combine
 	// percentages with pixels, so the line has to be set again whenever the window changes.
-	function watchFieldsUnderHeader(header: HTMLElement): void {
+	function watchFields(header: HTMLElement): void {
 		const top = header.offsetHeight;
 		const bottom = Math.max(window.innerHeight - top - 1, 0);
 
 		fieldObserver?.disconnect();
-		fieldsUnderHeader.clear();
+		fieldsBelowHeader.clear();
 		fieldObserver = new IntersectionObserver(
 			(entries) => {
 				for (const { target, isIntersecting } of entries) {
-					if (isIntersecting) fieldsUnderHeader.add(target);
-					else fieldsUnderHeader.delete(target);
+					if (isIntersecting) fieldsBelowHeader.add(target);
+					else fieldsBelowHeader.delete(target);
 				}
-				header.toggleAttribute(
-					"data-over-light-field",
-					fieldsUnderHeader.size > 0,
-				);
+				paintHeader(header);
 			},
 			{ rootMargin: `-${top}px 0px -${bottom}px 0px` },
 		);
-		for (const field of lightFields) fieldObserver.observe(field);
+		for (const field of fields) fieldObserver.observe(field);
 	}
 
-	if (header && lightFields.length > 0) {
-		watchFieldsUnderHeader(header);
-		window.addEventListener("resize", () => watchFieldsUnderHeader(header));
+	if (header && fields.length > 0) {
+		watchFields(header);
+		window.addEventListener("resize", () => watchFields(header));
 	}
 </script>
