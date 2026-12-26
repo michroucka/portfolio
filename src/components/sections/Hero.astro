@@ -1,8 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import careTrackerDesktop from "../../assets/projects/caretracker/screens/dashboard.png";
 import careTrackerPhone from "../../assets/projects/caretracker/screens/mobile.png";
-import bookingPhone from "../../assets/projects/nohy-v-cajku/screens/booking-time.png";
 import webHome from "../../assets/projects/nohy-v-cajku/screens/web-home.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
@@ -11,7 +9,6 @@ import { splitLastWord } from "../../lib/text";
 import BrandDot from "../BrandDot.astro";
 import Desktop from "../devices/Desktop.astro";
 import Phone from "../devices/Phone.astro";
-import SwapIcon from "../icons/SwapIcon.astro";
 
 interface Props {
 	locale: Locale;
@@ -19,8 +16,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const dictionary = getDictionary(locale);
-const websiteStory = getPath("project", locale, { slug: "nohy-v-cajku" });
-const appStory = getPath("project", locale, { slug: "caretracker" });
 const titleParts = splitLastWord(dictionary.hero.title);
 ---
 
@@ -48,67 +43,36 @@ const titleParts = splitLastWord(dictionary.hero.title);
 			data-field="orange"
 			class="full-bleed absolute inset-x-0 top-[38%] bottom-0 -z-10"
 		></div>
-		<div
-			data-showcase
-			class="showcase relative isolate mx-auto flex max-w-6xl flex-wrap items-end justify-center"
-		>
+		<div class="relative isolate mx-auto flex max-w-6xl items-end justify-center">
 			<a
-				href={websiteStory}
-				data-swapped-href={appStory}
+				href={getPath("project", locale, { slug: "nohy-v-cajku" })}
 				class="device w-[82%] md:w-[76%]"
 			>
 				<Desktop>
-					<div class="views aspect-video">
-						<Image
-							src={webHome}
-							alt={dictionary.hero.desktopAlt}
-							widths={[400, 800, 1200, 1600]}
-							sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 71vw"
-							loading="eager"
-							fetchpriority="high"
-						/>
-						<Image
-							src={careTrackerDesktop}
-							alt={dictionary.hero.swappedDesktopAlt}
-							widths={[400, 800, 1200, 1600]}
-							sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 71vw"
-							data-swapped-view
-						/>
-					</div>
+					<Image
+						src={webHome}
+						alt={dictionary.hero.desktopAlt}
+						widths={[400, 800, 1200, 1600]}
+						sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 71vw"
+						loading="eager"
+						fetchpriority="high"
+					/>
 				</Desktop>
 			</a>
 			<a
-				href={appStory}
-				data-swapped-href={websiteStory}
+				href={getPath("project", locale, { slug: "caretracker" })}
 				class="device relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]"
 			>
-				<Phone screenColor="var(--phone-screen)">
-					<div class="views">
-						<Image
-							src={careTrackerPhone}
-							alt={dictionary.hero.phoneAlt}
-							widths={[200, 400, 600]}
-							sizes="(min-width: 1280px) 250px, 24vw"
-							loading="eager"
-						/>
-						<Image
-							src={bookingPhone}
-							alt={dictionary.hero.swappedPhoneAlt}
-							widths={[200, 400, 600]}
-							sizes="(min-width: 1280px) 250px, 24vw"
-							data-swapped-view
-						/>
-					</div>
+				<Phone screenColor="#f8f5fb">
+					<Image
+						src={careTrackerPhone}
+						alt={dictionary.hero.phoneAlt}
+						widths={[200, 400, 600]}
+						sizes="(min-width: 1280px) 250px, 24vw"
+						loading="eager"
+					/>
 				</Phone>
 			</a>
-			<button
-				type="button"
-				data-swap
-				class="swap button-secondary mt-8 gap-2.5 noscript:hidden lg:absolute lg:mt-0"
-			>
-				<SwapIcon class="size-5" />
-				{dictionary.hero.swap}
-			</button>
 		</div>
 	</div>
 </section>
@@ -118,100 +82,4 @@ const titleParts = splitLastWord(dictionary.hero.title);
 		outline: 2px solid var(--theme-foreground);
 		outline-offset: 0.5rem;
 	}
-
-	.showcase {
-		--phone-screen: #f8f5fb;
-	}
-
-	.showcase[data-swapped] {
-		--phone-screen: #38252a;
-	}
-
-	/* Two screenshots on top of each other; the hidden one waits beside the screen. */
-	.views {
-		display: grid;
-		overflow: hidden;
-	}
-
-	.views > :global(img) {
-		grid-area: 1 / 1;
-		width: 100%;
-		height: auto;
-	}
-
-	.showcase:not([data-swapped]) .views > :global([data-swapped-view]),
-	.showcase[data-swapped] .views > :global(:not([data-swapped-view])) {
-		visibility: hidden;
-		/* Each screenshot leaves towards the other device. */
-		translate: var(--aside) 0;
-	}
-
-	.device {
-		--aside: 100%;
-	}
-
-	.device + .device {
-		--aside: -100%;
-	}
-
-	/* In the free corner beside the computer, above the phone. */
-	@media (width >= 64rem) {
-		.swap {
-			top: 5%;
-			right: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.views > :global(img) {
-			transition:
-				translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
-				visibility 700ms;
-		}
-
-		.showcase :global(.screen) {
-			transition: background-color 400ms;
-		}
-
-		.swap > :global(svg) {
-			transition: rotate 500ms cubic-bezier(0.22, 1, 0.36, 1);
-		}
-
-		.showcase[data-swapped] .swap > :global(svg) {
-			rotate: 180deg;
-		}
-	}
 </style>
-
-<script>
-	const showcase = document.querySelector<HTMLElement>("[data-showcase]");
-	const swapButton = showcase?.querySelector("[data-swap]");
-	const links = showcase?.querySelectorAll<HTMLAnchorElement>(
-		"[data-swapped-href]",
-	);
-
-	if (!showcase || !swapButton || !links) {
-		throw new Error("Showcase elements not found");
-	}
-
-	swapButton.addEventListener("click", () => {
-		showcase.toggleAttribute("data-swapped");
-		for (const link of links) {
-			const { href } = link;
-			link.href = link.dataset.swappedHref ?? href;
-			link.dataset.swappedHref = href;
-		}
-	});
-
-	// Hidden beside the screen, the lazy screenshots would start loading only after the click.
-	const loadHiddenViews = (): void => {
-		for (const image of showcase.querySelectorAll<HTMLImageElement>(
-			"img[data-swapped-view]",
-		)) {
-			image.loading = "eager";
-		}
-	};
-
-	if (document.readyState === "complete") loadHiddenViews();
-	else window.addEventListener("load", loadHiddenViews, { once: true });
-</script>

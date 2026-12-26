@@ -49,11 +49,6 @@ export const en: Dictionary = {
 		secondaryCta: "Selected projects",
 		desktopAlt: "Nohy v cajku case study: the homepage on a computer",
 		phoneAlt: "CareTracker case study: the task overview on a phone",
-		swappedDesktopAlt:
-			"CareTracker case study: the app dashboard on a computer",
-		swappedPhoneAlt:
-			"Nohy v cajku case study: choosing a booking time on a phone",
-		swap: "Swap",
 	},
 	booking: {
 		title: "Customers book on their own",
