@@ -282,7 +282,7 @@ Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text 
 ### Úkol 8: Dolaďování podle návrhu
 
 - [x] Z návrhu převzaté velikosti textu, tlačítka, zaoblené rohy, nadpis vlevo a úvodní text vpravo, karty služeb, časté otázky a kontakt ve dvou sloupcích.
-- [x] Karty služeb jdou od nejlevnější, odrážky zůstávají. Celou šířku má aplikace na míru se snímkem CareTrackeru.
+- [x] Karty služeb mají odrážky. Web s rezervacemi je hlavní produkt, proto stojí první přes celou šířku se snímkem kalendáře.
 - [x] Tři nové ukázkové weby: truhlář (Marcellus, světle šedozelená), elektrikář (Barlow Condensed, žlutá), kavárna (Gloock, fotka přes celou obrazovku).
   Název kavárny se zvětší podle délky (`getNameFit`), na telefonu stojí na ztmaveném spodku fotky.
 - [x] Scéna s diářem: výška nejvýš 44 rem, text stojí uprostřed a na konci uhne jen o místo pro telefon. Každý krok včetně oznámení závisí jen na scrollu, takže ho nejde přeskočit.

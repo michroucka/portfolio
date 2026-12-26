@@ -156,8 +156,7 @@ export const en: Dictionary = {
 		lead: "The price depends on the scope, and you know it exactly before I start.",
 		priceFrom: "from",
 		featuresTitle: "What it can include",
-		dashboardAlt:
-			"The CareTracker dashboard: a monthly overview and client plans, sample data",
+		calendarAlt: "The booking calendar in the Nohy v cajku admin app",
 		calculatorCta: "Estimate your price",
 		launchOffer:
 			"The first three clients get 15% off for a short testimonial and a place in my portfolio.",

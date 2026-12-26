@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import dashboard from "../../assets/projects/caretracker/screens/dashboard.png";
+import calendar from "../../assets/projects/nohy-v-cajku/screens/admin-calendar-tablet.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import ServiceCard from "../cards/ServiceCard.astro";
@@ -15,7 +15,10 @@ interface Props {
 const { services, locale } = Astro.props;
 const dictionary = getDictionary(locale);
 
-const ILLUSTRATED_SERVICE = "custom-application";
+const MAIN_SERVICE = "website-with-system";
+const mainService = services.find(({ id }) => id === MAIN_SERVICE);
+if (!mainService) throw new Error(`Service ${MAIN_SERVICE} not found`);
+const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 ---
 
 <Section
@@ -24,23 +27,20 @@ const ILLUSTRATED_SERVICE = "custom-application";
 	lead={dictionary.services.lead}
 >
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-		{services.map((service) =>
-			service.id === ILLUSTRATED_SERVICE ? (
-				<ServiceCard service={service} locale={locale} isWide>
-					<div class="self-end overflow-hidden rounded-t-xl">
-						<Image
-							src={dashboard}
-							alt={dictionary.services.dashboardAlt}
-							widths={[700, 1100, 1600]}
-							sizes="(min-width: 1024px) 800px, 130vw"
-							class="h-[clamp(14rem,30vw,27rem)] w-full object-cover object-left-top"
-						/>
-					</div>
-				</ServiceCard>
-			) : (
-				<ServiceCard service={service} locale={locale} />
-			),
-		)}
+		<ServiceCard service={mainService} locale={locale} isWide>
+			<div class="self-end overflow-hidden rounded-t-xl">
+				<Image
+					src={calendar}
+					alt={dictionary.services.calendarAlt}
+					widths={[700, 1100, 1600]}
+					sizes="(min-width: 1024px) 800px, 130vw"
+					class="h-[clamp(14rem,30vw,27rem)] w-full object-cover object-left-top"
+				/>
+			</div>
+		</ServiceCard>
+		{otherServices.map((service) => (
+			<ServiceCard service={service} locale={locale} />
+		))}
 	</div>
 	<div
 		data-reveal

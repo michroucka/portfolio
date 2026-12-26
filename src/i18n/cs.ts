@@ -153,8 +153,7 @@ export const cs = {
 		lead: "Cena záleží na rozsahu a\u00a0přesně ji znáte dřív, než začnu.",
 		priceFrom: "od",
 		featuresTitle: "Co může zahrnovat",
-		dashboardAlt:
-			"Nástěnka v\u00a0CareTrackeru: měsíční přehled a\u00a0plány klientů, vzorová data",
+		calendarAlt: "Kalendář rezervací v administraci Nohou v\u00a0cajku",
 		calculatorCta: "Spočítat přibližnou cenu",
 		launchOffer:
 			"První tři klienti mají za krátkou referenci a\u00a0ukázku v\u00a0portfoliu slevu 15\u00a0%.",
