@@ -126,26 +126,25 @@ const { texts, sizes } = Astro.props;
 		border-radius: 1cqw;
 	}
 
+	/* The photo fills the top under the camera and the name stands on its lower, darkened edge. */
 	@container (orientation: portrait) {
 		.site {
-			padding: 17cqw 6cqw 7cqw;
-			font-size: 4.4cqw;
+			padding: 0 6cqw 8cqw;
+			font-size: 4.6cqw;
 		}
 
-		/* Between the name and the menu, so a long name never runs over the photo. */
 		.site > :global(img) {
-			position: relative;
-			flex: 1;
-			order: 2;
-			width: calc(100% + 12cqw);
-			max-width: none;
-			min-height: 0;
-			margin: 5cqw -6cqw;
-			object-position: 24% 50%;
+			height: 135cqw;
+			object-position: 21% 50%;
 		}
 
 		.site::after {
-			display: none;
+			background: linear-gradient(
+				rgb(42 18 11 / 0.45),
+				rgb(42 18 11 / 0) 24cqw 62cqw,
+				rgb(42 18 11 / 0.85) 105cqw,
+				#2a120b 134cqw
+			);
 		}
 
 		.bar {
@@ -156,22 +155,15 @@ const { texts, sizes } = Astro.props;
 			display: none;
 		}
 
-		.tagline {
-			position: relative;
-			z-index: 1;
-			order: 1;
-			margin-top: 2.5cqw;
-			font-size: 5.6cqw;
-		}
-
 		.name {
-			margin-top: 0;
+			order: 1;
+			margin-top: auto;
 		}
 
 		.name :global(b) {
 			font-size: min(
-				23cqw,
-				158cqw / var(--longest-word),
+				25cqw,
+				166cqw / var(--longest-word),
 				330cqw / var(--name-length)
 			);
 			line-height: 0.95;
@@ -179,16 +171,26 @@ const { texts, sizes } = Astro.props;
 			white-space: normal;
 		}
 
+		.tagline {
+			position: relative;
+			z-index: 1;
+			order: 2;
+			margin-top: 3cqw;
+			font-size: 5.8cqw;
+		}
+
 		.menu {
 			order: 3;
 			grid-template-columns: 1fr;
-			gap: 1.8cqw;
-			margin-top: 0;
+			gap: 0;
+			margin-top: 4cqw;
 		}
 
 		.menu > p {
-			padding: 2cqw 4cqw;
-			border-radius: 3cqw;
+			padding: 1.9cqw 0;
+			background: none;
+			border-top: 1px solid rgb(255 233 207 / 0.22);
+			border-radius: 0;
 		}
 
 		.cta {
@@ -196,7 +198,8 @@ const { texts, sizes } = Astro.props;
 			z-index: 1;
 			order: 4;
 			margin-top: 4cqw;
-			padding: 3.6cqw;
+			padding: 3.8cqw;
+			font-weight: 600;
 			text-align: center;
 		}
 	}

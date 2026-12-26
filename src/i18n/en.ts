@@ -47,8 +47,8 @@ export const en: Dictionary = {
 			"So customers find you, book on their own, and you have less paperwork. Based in the Pilsen Region, working across Czechia.",
 		primaryCta: "Free consultation",
 		secondaryCta: "Selected projects",
-		desktopAlt: "Nohy v cajku on a computer: the website’s home page",
-		phoneAlt: "Nohy v cajku on a phone: choosing a booking time",
+		desktopAlt: "Nohy v cajku case study: the homepage on a computer",
+		phoneAlt: "CareTracker case study: the task overview on a phone",
 	},
 	booking: {
 		title: "Customers book on their own",
@@ -57,7 +57,10 @@ export const en: Dictionary = {
 				lead: "Before:",
 				text: "a diary, crossings-out, missing numbers.",
 			},
-			{ lead: "Now:", text: "every appointment in its place." },
+			{
+				lead: "Now:",
+				text: "every appointment in its place and everything in one app.",
+			},
 			{
 				lead: "Customers",
 				text: "book whenever it suits them, even from the sofa.",
@@ -123,15 +126,14 @@ export const en: Dictionary = {
 	designOffer: {
 		title: "See the design first, then decide",
 		text: "After a short consultation or questionnaire, I’ll design your homepage for free. Don’t like it? You pay nothing.",
-		note: "The free part is one version of the look. Changes and the website itself come after you order.",
 		cta: "Get a free design",
 	},
 	careTracker: {
 		title: "Reports that fill themselves in",
 		text: "Log the work on your phone and the monthly report comes from the same data.",
 		note: "CareTracker is my own app for home care services, still in development.",
-		demoCta: "Try it with sample data",
-		storyCta: "Full story",
+		demoCta: "Try the demo",
+		storyCta: "How it’s being made",
 		overviewAlt: "Overview of completed care tasks in CareTracker",
 		phoneAlt: "CareTracker on a phone",
 	},
@@ -153,8 +155,9 @@ export const en: Dictionary = {
 		title: "Services and prices",
 		lead: "The price depends on the scope, and you know it exactly before I start.",
 		priceFrom: "from",
-		includesTitle: "What it can include",
-		calendarAlt: "The booking calendar in the Nohy v cajku admin app",
+		featuresTitle: "What it can include",
+		dashboardAlt:
+			"The CareTracker dashboard: a monthly overview and client plans, sample data",
 		calculatorCta: "Estimate your price",
 		launchOffer:
 			"The first three clients get 15% off for a short testimonial and a place in my portfolio.",
@@ -249,7 +252,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "What will I pay after launch?",
-				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, more for applications depending on their complexity. You pay the providers directly for both. Regular maintenance is optional and we agree on it separately.",
+				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, more for applications depending on their complexity. You pay the providers directly for both. Website care by me is optional and we agree on it separately.",
 			},
 			{
 				question: "When do I pay?",
@@ -269,7 +272,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "What technologies do you use?",
-				answer: "Modern ones, mainly React and TypeScript. I use AI as a tool, but the decisions and the final code always go through my hands, and I stand behind them.",
+				answer: "I build on a modern technology stack, mainly React and TypeScript, which keeps websites fast and secure. I use AI as a tool, but the decisions and the final code always go through my hands, and I stand behind them.",
 			},
 		],
 	},

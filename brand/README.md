@@ -63,7 +63,7 @@ Signal na Paper (2,6 : 1) **nepoužívat** – na světlém vždy Signal Deep.
 o krok od pozadí, ne obrys. Na barevných polích je hlavní tlačítko bílé, v bílé kartě formuláře tmavé (Ink).
 **Rohy:** karty a fotky 14–26 px podle šířky okna, položky otázek 12 px, formulářová pole 10 px. Hranaté zůstávají jen celé barevné pruhy a papírový diář.
 
-Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a osa v sekci spolupráce: při scrollu se vybarvuje její čára a ikony dosažených kroků. Akcentem jsou i odrážky seznamů a označený text
+Akcent mimo tečku nesou jen CTA, odkazy v textu, ceny a tečky u kroků spolupráce. Akcentem jsou i odrážky seznamů a označený text
 (stejná dvojice barev jako CTA, na samotném CTA prohozená).
 Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 

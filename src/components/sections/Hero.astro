@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import bookingTime from "../../assets/projects/nohy-v-cajku/screens/booking-time.png";
+import careTrackerPhone from "../../assets/projects/caretracker/screens/mobile.png";
 import webHome from "../../assets/projects/nohy-v-cajku/screens/web-home.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
@@ -43,11 +43,11 @@ const titleParts = splitLastWord(dictionary.hero.title);
 			data-field="orange"
 			class="full-bleed absolute inset-x-0 top-[38%] bottom-0 -z-10"
 		></div>
-		<a
-			href={getPath("project", locale, { slug: "nohy-v-cajku" })}
-			class="devices relative isolate mx-auto flex max-w-6xl items-end justify-center"
-		>
-			<div class="w-[82%] md:w-[76%]">
+		<div class="relative isolate mx-auto flex max-w-6xl items-end justify-center">
+			<a
+				href={getPath("project", locale, { slug: "nohy-v-cajku" })}
+				class="device w-[82%] md:w-[76%]"
+			>
 				<Desktop>
 					<Image
 						src={webHome}
@@ -58,24 +58,27 @@ const titleParts = splitLastWord(dictionary.hero.title);
 						fetchpriority="high"
 					/>
 				</Desktop>
-			</div>
-			<div class="relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]">
-				<Phone screenColor="#38252a">
+			</a>
+			<a
+				href={getPath("project", locale, { slug: "caretracker" })}
+				class="device relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]"
+			>
+				<Phone screenColor="#f8f5fb">
 					<Image
-						src={bookingTime}
+						src={careTrackerPhone}
 						alt={dictionary.hero.phoneAlt}
 						widths={[200, 400, 600]}
 						sizes="(min-width: 1280px) 250px, 24vw"
 						loading="eager"
 					/>
 				</Phone>
-			</div>
-		</a>
+			</a>
+		</div>
 	</div>
 </section>
 
 <style>
-	.devices:focus-visible {
+	.device:focus-visible {
 		outline: 2px solid var(--theme-foreground);
 		outline-offset: 0.5rem;
 	}

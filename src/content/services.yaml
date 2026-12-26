@@ -3,12 +3,26 @@
       cs: Prezentační web
       en: Business website
   description:
-      cs: Co děláte, kde vás najdou a jak se vám ozvat. Design na míru, žádná šablona.
-      en: What you do, where to find you and how to get in touch. Custom design, no template.
+      cs: Co děláte, kde vás najdou a jak se vám ozvat.
+      en: What you do, where to find you and how to get in touch.
   priceFrom: 7900
-  includes:
-      cs: Kontaktní formulář, mapu, profil na Googlu, pomoc s texty, jednoduché logo nebo angličtinu.
-      en: A contact form, a map, a Google Business Profile, help with texts, a simple logo or a second language.
+  features:
+      cs:
+          - Design na míru vaší firmě, žádná šablona
+          - Pohodlné ovládání na mobilu i počítači
+          - Rychlé načítání a nastavení pro vyhledávače
+          - Firemní profil na Googlu, aby vás lidé našli na mapě
+          - Kontaktní formulář, mapa a otevírací doba
+          - Pomoc s texty a po domluvě i jednoduché logo
+          - Česky i anglicky, pokud to potřebujete
+      en:
+          - Custom design for your business, no template
+          - Easy to use on phones and computers
+          - Fast loading and set up for search engines
+          - A Google Business Profile so people find you on the map
+          - Contact form, map and opening hours
+          - Help with texts and, by arrangement, a simple logo
+          - Czech and English, if you need it
   order: 1
 
 - id: website-with-system
@@ -19,9 +33,19 @@
       cs: Zákazníci si vyberou termín sami. Vy máte přehledný kalendář a oni připomínku.
       en: Customers pick an appointment themselves. You get a clear calendar and they get a reminder.
   priceFrom: 19900
-  includes:
-      cs: Všechno z prezentačního webu, rezervace ve dne i v noci, upozornění, otevírací dobu a dovolené.
-      en: Everything from the business website, bookings day and night, notifications, opening hours and holidays.
+  features:
+      cs:
+          - Všechno z prezentačního webu
+          - Online rezervace ve dne i v noci
+          - Přehledný kalendář, i na mobilu
+          - Upozornění pro vás a připomínky pro zákazníky
+          - Otevírací doba, dovolená a výjimky, které si sami nastavíte
+      en:
+          - Everything from the business website
+          - Online bookings day and night
+          - A clear calendar, on your phone too
+          - Notifications for you and reminders for customers
+          - Opening hours, holidays and exceptions you set yourself
   order: 2
 
 - id: custom-application
@@ -33,7 +57,17 @@
       en: For when spreadsheets and paper are no longer enough. Built around the way your business works.
   priceFrom: 39900
   isEstimable: false
-  includes:
-      cs: Aplikaci v telefonu, oprávnění pro zaměstnance, výkazy a napojení na vaše nástroje.
-      en: An app on your phone, permissions for employees, reports and connections to your tools.
+  features:
+      cs:
+          - Společný rozbor toho, co má aplikace řešit
+          - Funguje v prohlížeči na počítači i jako aplikace v telefonu
+          - Různá oprávnění pro vás a vaše zaměstnance
+          - Automatické přehledy, reporty nebo výkazy
+          - Napojení na nástroje, které už používáte
+      en:
+          - We work out together what the app should solve
+          - Works in the browser on your computer and as an app on your phone
+          - Different permissions for you and your employees
+          - Automatic overviews, reports or timesheets
+          - Connections to tools you already use
   order: 3

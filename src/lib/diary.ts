@@ -117,7 +117,7 @@ export function formatTime(time: number): string {
 }
 
 export type SceneStep =
-	"diary" | "calendar" | "booking" | "confirmed" | "booked";
+	"diary" | "calendar" | "booking" | "confirmed" | "booked" | "notified";
 
 export interface SceneState {
 	step: SceneStep;
@@ -128,11 +128,13 @@ export interface SceneState {
 const turnStart = 0.06;
 const turnEnd = 0.34;
 
-/* Each step holds for at least half a screen of scrolling, so none can be missed. */
+/* Every step starts at its own place in the scroll, none after a delay. So whoever leaves the scene
+   has scrolled past the notification, however fast. */
 const stepStarts: [SceneStep, number][] = [
-	["booked", 0.8],
-	["confirmed", 0.62],
-	["booking", 0.44],
+	["notified", 0.8],
+	["booked", 0.71],
+	["confirmed", 0.58],
+	["booking", 0.42],
 	["calendar", (turnStart + turnEnd) / 2],
 ];
 

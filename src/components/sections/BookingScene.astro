@@ -222,6 +222,8 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		--axis: 3.25rem;
 		--head: 2.75rem;
 		--move: cubic-bezier(0.22, 1, 0.36, 1);
+		/* On a large monitor a calendar as tall as the window would be too much. */
+		--stage-height: 44rem;
 	}
 
 	.pin {
@@ -499,7 +501,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 	   place that decides. The height is in em, so that enlarged text switches the scene off. */
 	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) {
 		.scene {
-			height: 420svh;
+			height: 460svh;
 			container-type: inline-size;
 		}
 
@@ -508,6 +510,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			top: 0;
 			display: flex;
 			flex-direction: column;
+			justify-content: center;
 			height: 100svh;
 			padding-block: calc(var(--header-height) + 0.75rem) 1.25rem;
 		}
@@ -515,6 +518,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		.stage {
 			position: relative;
 			flex: 1;
+			max-height: var(--stage-height);
 			margin-top: 1rem;
 			perspective: 2400px;
 		}
@@ -550,7 +554,8 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		.scene[data-step="calendar"] li:nth-child(2),
 		.scene:is([data-step="booking"], [data-step="confirmed"])
 			li:nth-child(3),
-		.scene[data-step="booked"] li:nth-child(4) {
+		.scene:is([data-step="booked"], [data-step="notified"])
+			li:nth-child(4) {
 			opacity: 1;
 			translate: none;
 		}
@@ -573,12 +578,13 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			transition: opacity 200ms;
 		}
 
-		.scene[data-step="booked"] .slot[data-new="true"] {
+		.scene:is([data-step="booked"], [data-step="notified"])
+			.slot[data-new="true"] {
 			opacity: 1;
 			scale: 1;
 			transition:
-				opacity 300ms 700ms,
-				scale 600ms 700ms var(--move);
+				opacity 300ms 200ms,
+				scale 600ms 200ms var(--move);
 		}
 
 		.notification {
@@ -616,12 +622,12 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			display: block;
 		}
 
-		.scene[data-step="booked"] .notification {
+		.scene[data-step="notified"] .notification {
 			opacity: 1;
 			translate: none;
 			transition:
-				opacity 300ms 1300ms,
-				translate 600ms 1300ms var(--move);
+				opacity 200ms,
+				translate 500ms var(--move);
 		}
 	}
 
@@ -689,7 +695,10 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		}
 
 		.pin {
-			--phone-height: min(100svh - var(--header-height) - 2.5rem, 47rem);
+			--phone-height: min(
+				100svh - var(--header-height) - 2.5rem,
+				var(--stage-height)
+			);
 			--phone-width: calc(var(--phone-height) * 0.476);
 			--story: 31%;
 			--phone-left: calc(
@@ -697,30 +706,30 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			);
 
 			display: grid;
+			grid-template-rows: minmax(0, var(--stage-height));
 			grid-template-columns: var(--story) 1fr;
+			align-content: center;
 			gap: 0;
 		}
 
 		.stage {
+			grid-area: 1 / 2;
 			margin-top: 0;
 		}
 
-		/* The words stand in the middle and move up at the end to make room for the phone. */
+		/* At the top from the start, so that the phone finds room below them at the end. */
 		.words {
-			align-self: center;
+			grid-area: 1 / 1;
+			align-self: start;
 			padding-right: 1.5rem;
-			transition: translate 900ms var(--move);
-		}
-
-		.scene[data-step="booked"] .words {
-			translate: 0 calc(-50svh + var(--header-height) / 2 + 50% + 1rem);
 		}
 
 		.phone-place {
-			position: absolute;
-			bottom: 1.625rem;
-			left: var(--phone-left);
+			z-index: 1;
 			display: block;
+			grid-area: 1 / 1 / 2 / -1;
+			align-self: end;
+			margin-left: var(--phone-left);
 			width: var(--phone-width);
 			opacity: 0;
 			transform-origin: 0 100%;
@@ -734,14 +743,15 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		.scene:is(
 				[data-step="booking"],
 				[data-step="confirmed"],
-				[data-step="booked"]
+				[data-step="booked"],
+				[data-step="notified"]
 			)
 			.phone-place {
 			opacity: 1;
 			translate: none;
 		}
 
-		.scene[data-step="booked"] .phone-place {
+		.scene:is([data-step="booked"], [data-step="notified"]) .phone-place {
 			/* Percentages in translate refer to the phone itself, hence the container units. */
 			translate: calc(-1 * (31cqw + (69cqw - var(--phone-width)) / 2)) 0;
 			scale: 0.56;
@@ -764,7 +774,11 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			transition: opacity 250ms;
 		}
 
-		.scene:is([data-step="confirmed"], [data-step="booked"])
+		.scene:is(
+				[data-step="confirmed"],
+				[data-step="booked"],
+				[data-step="notified"]
+			)
 			.screens
 			> :global(img + img) {
 			opacity: 1;
@@ -797,13 +811,13 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 
 		.scene[data-step="booking"] .picked-time {
 			opacity: 1;
-			transition: opacity 150ms 1150ms;
+			transition: opacity 150ms 850ms;
 		}
 
 		.scene[data-step="booking"] .tap {
 			animation-name: tap;
 			animation-duration: 900ms;
-			animation-delay: 700ms;
+			animation-delay: 400ms;
 		}
 	}
 

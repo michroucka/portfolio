@@ -27,23 +27,23 @@ const project = await getEntry("projects", `${locale}/caretracker`);
 				{careTracker.title}
 			</h2>
 			<p class="mt-5 max-w-[45ch] text-lead">{careTracker.text}</p>
-			<p class="mt-4 max-w-[45ch]">{careTracker.note}</p>
-			<div class="mt-7 flex flex-wrap gap-3">
-				<a
-					href={project?.data.demoUrl}
-					target="_blank"
-					rel="noopener"
-					class="button-light"
-				>
-					{careTracker.demoCta}
-				</a>
+			<p class="mt-4 max-w-[45ch]">
+				{careTracker.note}{" "}
 				<a
 					href={getPath("project", locale, { slug: "caretracker" })}
-					class="button-secondary"
+					class="font-semibold underline decoration-1 underline-offset-4 hover:decoration-2"
 				>
 					{careTracker.storyCta}
 				</a>
-			</div>
+			</p>
+			<a
+				href={project?.data.demoUrl}
+				target="_blank"
+				rel="noopener"
+				class="button-light mt-7"
+			>
+				{careTracker.demoCta}
+			</a>
 		</div>
 		<div data-reveal class="screens">
 			<Image

@@ -65,8 +65,9 @@ describe("getSceneState", () => {
 		[0, "diary"],
 		[0.3, "calendar"],
 		[0.5, "booking"],
-		[0.7, "confirmed"],
-		[1, "booked"],
+		[0.65, "confirmed"],
+		[0.75, "booked"],
+		[1, "notified"],
 	] as const)("at %d shows %s", (progress, step) => {
 		expect(getSceneState(progress).step).toBe(step);
 	});
@@ -81,6 +82,6 @@ describe("getSceneState", () => {
 	});
 
 	it("has the page fully turned before the booking starts", () => {
-		expect(getSceneState(0.44)).toEqual({ step: "booking", turn: 1 });
+		expect(getSceneState(0.42)).toEqual({ step: "booking", turn: 1 });
 	});
 });

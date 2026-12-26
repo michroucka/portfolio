@@ -6,31 +6,35 @@ import { formatPrice } from "../../lib/price";
 interface Props {
 	service: CollectionEntry<"services">;
 	locale: Locale;
-	/** The main service takes the full row and shows a picture (slot). */
-	isMain?: boolean;
+	/** A wide card takes the full row and shows a picture (slot). */
+	isWide?: boolean;
 }
 
-const { service, locale, isMain = false } = Astro.props;
+const { service, locale, isWide = false } = Astro.props;
 const { services } = getDictionary(locale);
-const { title, description, includes, priceFrom } = service.data;
+const { title, description, features, priceFrom } = service.data;
 ---
 
 <article
 	data-reveal
 	class:list={[
 		"overflow-hidden rounded-card bg-surface p-[clamp(1.5rem,3vw,2.75rem)]",
-		isMain &&
+		isWide &&
 			"grid grid-cols-1 gap-x-[clamp(2rem,4vw,4rem)] gap-y-7 pb-0 md:col-span-2 lg:grid-cols-2 lg:items-center xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
 	]}
 >
-	<div class:list={[isMain && "lg:pb-[clamp(1.5rem,3vw,2.75rem)]"]}>
+	<div class:list={[isWide && "lg:pb-[clamp(1.5rem,3vw,2.75rem)]"]}>
 		<h3 class="text-heading">{title[locale]}</h3>
 		<p class="mt-1.5 text-price font-extrabold tracking-[-0.02em] text-accent font-stretch-expanded">
 			{services.priceFrom} {formatPrice(priceFrom, locale)}
 		</p>
 		<p class="mt-4 max-w-[50ch]">{description[locale]}</p>
-		<h4 class="mt-5 text-base font-bold">{services.includesTitle}</h4>
-		<p class="max-w-[55ch] text-muted">{includes[locale]}</p>
+		<h4 class="mt-5 text-base font-bold">{services.featuresTitle}</h4>
+		<ul class="mt-2 list-disc space-y-1 ps-5 text-muted marker:text-accent">
+			{features[locale].map((feature) => (
+				<li>{feature}</li>
+			))}
+		</ul>
 	</div>
 	<slot />
 </article>

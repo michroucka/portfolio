@@ -30,7 +30,7 @@ const menuIconSize = "1.75em";
 			<Logo class={logoClasses} />
 		</a>
 
-		<div class="hidden lg:flex items-center gap-3">
+		<div class="hidden lg:block">
 			<nav
 				aria-label={dictionary.header.navigation}
 				class="nav-links relative flex items-center gap-5 font-semibold whitespace-nowrap xl:gap-9"
@@ -41,29 +41,32 @@ const menuIconSize = "1.75em";
 					class="section-dot bg-accent"
 				></span>
 				{sections.map((section) => (
-					<a
-						href={getSectionHref(section, locale)}
-						data-section-link={section}
-						class={
-							section === "contact"
-								? "button-primary min-h-11 px-5.5 py-1.5"
-								: "link-underline"
-						}
-					>
-						{dictionary.nav[section]}
-					</a>
+					<>
+						{/* Contact stays last, as the main action of the header. */}
+						{section === "contact" && page && (
+							<LanguageSwitcher
+								locale={locale}
+								page={page}
+								params={params}
+								otherOnly
+								landmark={false}
+								class="-mx-2"
+							/>
+						)}
+						<a
+							href={getSectionHref(section, locale)}
+							data-section-link={section}
+							class={
+								section === "contact"
+									? "button-primary min-h-11 px-5.5 py-1.5"
+									: "link-underline"
+							}
+						>
+							{dictionary.nav[section]}
+						</a>
+					</>
 				))}
 			</nav>
-
-			{page && (
-				<LanguageSwitcher
-					locale={locale}
-					page={page}
-					params={params}
-					otherOnly
-					class="rounded-full bg-soft [&_a]:min-w-11 [&_a]:text-center [&_a]:text-foreground"
-				/>
-			)}
 		</div>
 
 		<button
@@ -137,7 +140,7 @@ const menuIconSize = "1.75em";
 				locale={locale}
 				page={page}
 				params={params}
-				class="mt-auto px-[calc(var(--page-margin)-0.75rem)] pb-8 text-lead"
+				class="mt-auto px-[calc(var(--page-margin)-0.75rem)] pb-8 text-lead font-semibold font-stretch-expanded"
 			/>
 		)}
 	</dialog>

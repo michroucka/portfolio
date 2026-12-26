@@ -37,35 +37,38 @@ const projects = [
 	lead={ownProjects.lead}
 	field="mist"
 >
-	<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-		{projects.map(({ name, text, alt, colors, screenColor, screens }) => (
-			<article
-				data-reveal
-				class:list={[
-					"flex flex-col justify-between gap-8 overflow-hidden rounded-card px-[clamp(1.5rem,3.4vw,3rem)] pt-[clamp(1.5rem,3.4vw,3rem)]",
-					colors,
-				]}
-			>
-				<div>
-					<h3 class="text-[clamp(1.7rem,1.2rem+1.6vw,2.6rem)] leading-[1.18]">
-						{name}
-					</h3>
-					<p class="mt-3 max-w-[36ch]">{text}</p>
-				</div>
-				<div role="img" aria-label={alt} class="phones">
-					{screens.map((screen) => (
-						<Phone screenColor={screenColor}>
-							<Image
-								src={screen}
-								alt=""
-								widths={[300, 600]}
-								sizes="(min-width: 1024px) 240px, (min-width: 768px) 20vw, 40vw"
-							/>
-						</Phone>
-					))}
-				</div>
-			</article>
-		))}
+	<div class="deck">
+		<div data-reveal class="tabletop grid grid-cols-1 gap-4 md:grid-cols-2">
+			{projects.map(
+				({ name, text, alt, colors, screenColor, screens }) => (
+					<article
+						class:list={[
+							"project flex flex-col justify-between gap-8 overflow-hidden rounded-card px-[clamp(1.5rem,3.4vw,3rem)] pt-[clamp(1.5rem,3.4vw,3rem)]",
+							colors,
+						]}
+					>
+						<div>
+							<h3 class="text-[clamp(1.7rem,1.2rem+1.6vw,2.6rem)] leading-[1.18]">
+								{name}
+							</h3>
+							<p class="mt-3 max-w-[36ch]">{text}</p>
+						</div>
+						<div role="img" aria-label={alt} class="phones">
+							{screens.map((screen) => (
+								<Phone screenColor={screenColor}>
+									<Image
+										src={screen}
+										alt=""
+										widths={[300, 600]}
+										sizes="(min-width: 1024px) 240px, (min-width: 768px) 20vw, 40vw"
+									/>
+								</Phone>
+							))}
+						</div>
+					</article>
+				),
+			)}
+		</div>
 	</div>
 </Section>
 
@@ -77,10 +80,63 @@ const projects = [
 		gap: clamp(0.75rem, 2vw, 1.75rem);
 		align-items: start;
 		justify-content: center;
-		height: clamp(17rem, 34vw, 28rem);
+		height: min(max(34vw, min(17rem, 68vw)), 28rem);
 	}
 
 	.phones > :global(:last-child) {
 		margin-top: clamp(2rem, 5vw, 4.5rem);
+	}
+
+	/* On a phone the page stops here and the second card is dealt over the first one. Browsers
+	   without scroll-driven animations, low windows and reduced motion show them one below the other. */
+	@supports (animation-timeline: view()) {
+		@media (width < 48rem) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
+			.deck {
+				height: 240svh;
+				view-timeline-name: --deck;
+			}
+
+			.tabletop {
+				position: sticky;
+				top: var(--header-height);
+				align-content: center;
+				height: calc(100svh - var(--header-height));
+				margin-inline: calc(-1 * var(--page-margin));
+				padding-inline: var(--page-margin);
+				overflow: clip;
+			}
+
+			.project {
+				grid-area: 1 / 1;
+				animation-duration: auto;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --deck;
+				animation-range: contain 20% contain 70%;
+			}
+
+			.project:first-child {
+				animation-name: step-back;
+			}
+
+			.project:last-child {
+				animation-name: deal;
+			}
+		}
+	}
+
+	@keyframes step-back {
+		to {
+			scale: 0.9;
+			rotate: -4deg;
+			translate: -8% 0;
+		}
+	}
+
+	@keyframes deal {
+		from {
+			rotate: 10deg;
+			translate: 115% 0;
+		}
 	}
 </style>

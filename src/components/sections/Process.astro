@@ -1,8 +1,5 @@
 ---
 import { getDictionary, type Locale } from "../../i18n";
-import ProcessStepIcon, {
-	type ProcessStepIconName,
-} from "../icons/ProcessStepIcon.astro";
 import Section from "../Section.astro";
 
 interface Props {
@@ -11,24 +8,16 @@ interface Props {
 
 const { locale } = Astro.props;
 const { process } = getDictionary(locale);
-
-// In the order of process.steps.
-const stepIcons: ProcessStepIconName[] = [
-	"consultation",
-	"proposal",
-	"development",
-	"launch",
-];
 ---
 
 <Section id="collaboration" title={process.title} field="white">
 	<ol class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
-		{process.steps.map(({ title, text }, index) => (
+		{process.steps.map(({ title, text }) => (
 			<li data-reveal>
-				<ProcessStepIcon
-					name={stepIcons[index]}
-					class="size-10 text-accent"
-				/>
+				<span
+					aria-hidden="true"
+					class="block size-4 rounded-full bg-accent"
+				></span>
 				<h3 class="mt-4 text-heading">{title}</h3>
 				<p class="mt-2 max-w-[40ch]">{text}</p>
 			</li>

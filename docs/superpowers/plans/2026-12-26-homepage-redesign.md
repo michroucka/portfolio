@@ -282,9 +282,12 @@ Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text 
 ### Úkol 8: Dolaďování podle návrhu
 
 - [x] Z návrhu převzaté velikosti textu, tlačítka, zaoblené rohy, nadpis vlevo a úvodní text vpravo, karty služeb, časté otázky a kontakt ve dvou sloupcích.
-- [x] Karty služeb mají místo odrážek jednu větu „Co může zahrnovat“ (`includes` v `services.yaml`).
+- [x] Karty služeb jdou od nejlevnější, odrážky zůstávají. Celou šířku má aplikace na míru se snímkem CareTrackeru.
 - [x] Tři nové ukázkové weby: truhlář (Marcellus, světle šedozelená), elektrikář (Barlow Condensed, žlutá), kavárna (Gloock, fotka přes celou obrazovku).
-  Název kavárny se zvětší podle délky (`getNameFit`), na telefonu fotka leží mezi názvem a nabídkou, aby přes ni dlouhý název nešel.
+  Název kavárny se zvětší podle délky (`getNameFit`), na telefonu stojí na ztmaveném spodku fotky.
+- [x] Scéna s diářem: výška nejvýš 44 rem, text se neposouvá a každý krok včetně oznámení závisí jen na scrollu, takže ho nejde přeskočit.
+- [x] Umai a Drinky se na telefonu střídají při scrollu (CSS scroll-driven animace). Prohlížeče bez podpory je ukážou pod sebou.
+- [x] V hero je na počítači Nohy v cajku a na telefonu CareTracker. Kroky spolupráce mají místo ikon tečku značky.
 - [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), licence nevyžaduje uvedení autora.
 
 ## 5. Hotovo, když

@@ -46,14 +46,18 @@ export const cs = {
 			"Aby vás zákazníci našli, objednali se sami a vy měli míň papírování. Z\u00a0Plzeňska pro celou ČR.",
 		primaryCta: "Nezávazná konzultace",
 		secondaryCta: "Ukázky práce",
-		desktopAlt: "Nohy v cajku na počítači: úvodní stránka webu",
-		phoneAlt: "Nohy v cajku na telefonu: výběr času rezervace",
+		desktopAlt:
+			"Případová studie Nohy v cajku: úvodní stránka webu na počítači",
+		phoneAlt: "Případová studie CareTracker: přehled úkonů v telefonu",
 	},
 	booking: {
 		title: "Zákazníci se objednají sami",
 		beats: [
 			{ lead: "Dřív:", text: "diář, škrtance a chybějící čísla." },
-			{ lead: "Dnes:", text: "každý termín na svém místě." },
+			{
+				lead: "Dnes:",
+				text: "každý termín na svém místě a\u00a0všechno v\u00a0jedné aplikaci.",
+			},
 			{
 				lead: "Zákazník",
 				text: "se objedná třeba večer z\u00a0gauče.",
@@ -119,15 +123,14 @@ export const cs = {
 	designOffer: {
 		title: "Nejdřív uvidíte návrh, pak se rozhodnete",
 		text: "Po krátké konzultaci nebo dotazníku vám připravím návrh úvodní stránky zdarma. Nelíbí se? Nic neplatíte.",
-		note: "Zdarma je jedna varianta vzhledu. Úpravy a\u00a0samotný web přijdou na řadu po objednávce.",
 		cta: "Chci návrh zdarma",
 	},
 	careTracker: {
 		title: "Výkaz se vyplní sám",
 		text: "Zapíšete práci v\u00a0mobilu a\u00a0měsíční výkaz vznikne z\u00a0těch samých dat.",
 		note: "CareTracker je moje vlastní aplikace pro pečovatelské služby, zatím ve vývoji.",
-		demoCta: "Vyzkoušet na ukázkových datech",
-		storyCta: "Celý příběh",
+		demoCta: "Vyzkoušet ukázku",
+		storyCta: "Jak vzniká",
 		overviewAlt: "Přehled provedených úkonů v\u00a0CareTrackeru",
 		phoneAlt: "CareTracker v\u00a0telefonu",
 	},
@@ -149,8 +152,9 @@ export const cs = {
 		title: "Služby a\u00a0ceny",
 		lead: "Cena záleží na rozsahu a\u00a0přesně ji znáte dřív, než začnu.",
 		priceFrom: "od",
-		includesTitle: "Co může zahrnovat",
-		calendarAlt: "Kalendář rezervací v administraci Nohou v\u00a0cajku",
+		featuresTitle: "Co může zahrnovat",
+		dashboardAlt:
+			"Nástěnka v\u00a0CareTrackeru: měsíční přehled a\u00a0plány klientů, vzorová data",
 		calculatorCta: "Spočítat přibližnou cenu",
 		launchOffer:
 			"První tři klienti mají za krátkou referenci a\u00a0ukázku v\u00a0portfoliu slevu 15\u00a0%.",
@@ -245,7 +249,7 @@ export const cs = {
 			},
 			{
 				question: "Kolik budu platit po spuštění?",
-				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací podle náročnosti víc. Obojí platíte přímo poskytovateli. Pravidelná údržba je dobrovolná a domluvíme se na ní zvlášť.",
+				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací podle náročnosti víc. Obojí platíte přímo poskytovateli. Správa webu ode mě je dobrovolná a domluvíme se na ní zvlášť.",
 			},
 			{
 				question: "Kdy se platí?",
@@ -266,7 +270,7 @@ export const cs = {
 			},
 			{
 				question: "Jaké technologie používáte?",
-				answer: "Moderní, hlavně React a TypeScript. AI používám jako nástroj, ale rozhodnutí i výsledný kód vždy projdou mýma rukama a ručím za ně.",
+				answer: "Stavím na moderním technologickém stacku, hlavně na Reactu a TypeScriptu, který zajišťuje rychlost i bezpečnost. AI používám jako nástroj, ale rozhodnutí i výsledný kód vždy projdou mýma rukama a ručím za ně.",
 			},
 		],
 	},
