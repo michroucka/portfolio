@@ -381,7 +381,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		position: absolute;
 		inset: 0;
 		background-color: #000;
-		opacity: var(--shade, 0);
+		opacity: 0;
 	}
 
 	.sheet > .days {
@@ -527,7 +527,8 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		}
 
 		.sheet {
-			transform-origin: 50% 0;
+			--turn: 0;
+
 			will-change: transform;
 		}
 
@@ -626,6 +627,24 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 
 	/* Below lg there is no room for a second device, a confirmation stands in for the phone. */
 	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width < 64rem) {
+		/* A page turning up would vanish in the middle of the screen here. It is torn off instead:
+		   first it comes loose and hangs by its right corner, then it leaves to the lower left. */
+		.sheet {
+			--loosened: min(var(--turn) / 0.35, 1);
+			--pulled: max((var(--turn) - 0.35) / 0.65, 0);
+
+			transform-origin: 100% 0;
+			/* The tilted page is wider than the window by a part of its height, hence the svh. */
+			transform: translate(
+					calc(var(--pulled) * (-110% - 40svh)),
+					calc(var(--pulled) * 30%)
+				)
+				rotate(
+					calc((var(--loosened) * -7 + var(--pulled) * -15) * 1deg)
+				);
+			box-shadow: 0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.5);
+		}
+
 		.confirmation {
 			position: absolute;
 			inset: 0;
@@ -659,6 +678,16 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 	}
 
 	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width >= 64rem) {
+		/* Just past a right angle, so that the page disappears edge-on. */
+		.sheet {
+			transform-origin: 50% 0;
+			transform: rotateX(calc(var(--turn) * 92deg));
+		}
+
+		.sheet::after {
+			opacity: calc(var(--turn) * 0.16);
+		}
+
 		.pin {
 			--phone-height: min(100svh - var(--header-height) - 2.5rem, 47rem);
 			--phone-width: calc(var(--phone-height) * 0.476);
@@ -803,9 +832,6 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 
 	if (!scene || !pin || !sheet) throw new Error("Booking scene not found");
 
-	// Just past a right angle, so that the page disappears edge-on.
-	const fullTurnDeg = 92;
-	const maxShade = 0.16;
 	let isLive = false;
 	let isDrawQueued = false;
 
@@ -816,9 +842,8 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		const scrolled = -scene.getBoundingClientRect().top / distance;
 		const { step, turn } = getSceneState(scrolled);
 		if (scene.dataset.step !== step) scene.dataset.step = step;
-		sheet.style.transform = `rotateX(${turn * fullTurnDeg}deg)`;
+		sheet.style.setProperty("--turn", String(turn));
 		sheet.style.visibility = turn === 1 ? "hidden" : "";
-		sheet.style.setProperty("--shade", String(turn * maxShade));
 	};
 
 	// CSS decides whether the scene is live (window height, reduced motion); the pin tells.

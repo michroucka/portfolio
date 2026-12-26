@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import chairs from "../../assets/samples/chairs.webp";
+import tools from "../../assets/samples/tools.webp";
 import type { Dictionary } from "../../i18n/cs";
 import SampleName from "./SampleName.astro";
 
@@ -21,7 +21,7 @@ const { texts, sizes } = Astro.props;
 		))}
 	</div>
 	<p class="headline">{texts.headline}</p>
-	<Image src={chairs} alt="" widths={[300, 600, 1000]} sizes={sizes} />
+	<Image src={tools} alt="" widths={[300, 600, 1000]} sizes={sizes} />
 	<div class="side">
 		<p>{texts.text}</p>
 		<span class="cta">{texts.cta}</span>

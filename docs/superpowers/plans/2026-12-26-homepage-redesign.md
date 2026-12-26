@@ -90,7 +90,7 @@ CareTracker se představí obecněji („zapíšete v terénu, výkaz se vyplní
 2. Michal připraví návrh úvodní stránky. Když se nelíbí, nic se neplatí.
 3. Teprve pak přijde nabídka s cenou, záloha a vývoj.
 
-Aby se nabídka dala dlouhodobě plnit, doporučuju tyto hranice (potvrdí Michal):
+Aby se nabídka dala dlouhodobě plnit, platí tyto hranice (Michal potvrdil 26. 12. 2026):
 
 - jen vzhled úvodní stránky, jedna varianta, bez kódu a bez podstránek
 - bez připomínkových kol, úpravy až po objednání
@@ -123,7 +123,7 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 - Každá karta ukazuje jméno a službu na všech šířkách. V úzkém sloupci se vynechá čas, ne služba.
 - Statická podoba (list nad kalendářem) platí bez JavaScriptu, při `prefers-reduced-motion`
   a v okně nižším než 40 em (640 px).
-- Když se otáčení na levném Androidu trhá, list místo toho vyjede nahoru.
+- Pod 1024 px se list neotáčí, ale odtrhne: uvolní se u levého rohu a odjede šikmo doleva dolů. Otočený list by na mobilu zmizel uprostřed obrazovky.
 - Text slibuje jen to, co je vidět. Větu „místo i kontakt“ vypustit.
 
 ### Responzivita
@@ -224,7 +224,7 @@ Poznámky k provedení:
 
 - Odkaz „Projekty“ vede na obal kolem částí 2 až 6 (`#projects` v `HomePage.astro`), takže začíná diářem a tečka v menu svítí po celou dobu.
 - Zmizely karty projektů, časová osa spolupráce, „Proč já“ a „Na čem si zakládám“. S kartami i příznak `featured`.
-- O AI je krátká otázka. „Co když onemocníte nebo skončíte?“ čeká na Michalovu odpověď.
+- AI je zmíněná v otázce na technologie. Na zprávy se odpovídá do 24 hodin. „Co když onemocníte nebo skončíte?“ čeká na Michalovu odpověď.
 
 ### Úkol 4: Scéna s diářem
 
@@ -259,7 +259,7 @@ Poznámky k provedení:
 - `SampleSites.astro` a `components/samples/`. Texty jsou ve slovnících, ne v `concepts.yaml`: každá ukázka má jiné rozložení i jiné údaje, takže společné schéma by nic nehlídalo.
 - Obor přepíná CSS (`:has()`), takže funguje i bez JavaScriptu. Skript jen vkládá název a bez něj je skryté jen pole pro název.
 - Na mobilu je telefon a pod ním počítač místo přepínače Telefon / Počítač. O jedno ovládání méně.
-- Fotka u truhláře je z volné licence (židle v dílně). Vlastní fotka by byla lepší.
+- Fotky jsou pod CC0, takže se autor neuvádí: [skříň s hoblíky](https://wordpress.org/photos/photo/4136662eec/), [rozvaděč](https://wordpress.org/photos/photo/21368448ed/) a káva, vše z WordPress Photo Directory.
 
 ### Úkol 6: Dotazník k návrhu zdarma
 

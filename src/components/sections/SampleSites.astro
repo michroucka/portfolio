@@ -12,36 +12,7 @@ interface Props {
 const { locale } = Astro.props;
 const { samples } = getDictionary(locale);
 
-const commons = "https://commons.wikimedia.org/w/index.php?curid=";
-interface Photo {
-	author: string;
-	source: string;
-	license: string;
-	licenseUrl: string;
-}
-
-// The café photo is CC0, so it needs no credit.
-const trades: { id: Trade; photo?: Photo }[] = [
-	{
-		id: "carpenter",
-		photo: {
-			author: "Nenad Stojković (Shixart1985)",
-			source: `${commons}196835413`,
-			license: "CC BY 2.0",
-			licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-		},
-	},
-	{
-		id: "electrician",
-		photo: {
-			author: "Dmitry G",
-			source: `${commons}11768173`,
-			license: "CC BY-SA 3.0",
-			licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-		},
-	},
-	{ id: "cafe" },
-];
+const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 ---
 
 <Section id="samples" title={samples.title} lead={samples.lead} field="mist">
@@ -53,7 +24,7 @@ const trades: { id: Trade; photo?: Photo }[] = [
 			<fieldset class="min-w-0">
 				<legend class="contact-form-label">{samples.tradeLabel}</legend>
 				<div class="flex flex-wrap rounded-3xl bg-line p-1">
-					{trades.map(({ id }, index) => (
+					{trades.map((id, index) => (
 						<label class="trade">
 							<input
 								type="radio"
@@ -83,7 +54,7 @@ const trades: { id: Trade; photo?: Photo }[] = [
 			</div>
 		</div>
 
-		{trades.map(({ id, photo }) => (
+		{trades.map((id) => (
 			<div data-sample={id} class="sample mt-10">
 				<div
 					role="img"
@@ -116,19 +87,6 @@ const trades: { id: Trade; photo?: Photo }[] = [
 						</Phone>
 					</div>
 				</div>
-				{photo && (
-					<p class="mt-8 text-sm text-muted">
-						{samples.photoBy}{" "}
-						<a href={photo.source} class="underline">
-							{photo.author}
-						</a>
-						,{" "}
-						<a href={photo.licenseUrl} class="underline">
-							{photo.license}
-						</a>
-						, {samples.photoCropped}
-					</p>
-				)}
 			</div>
 		))}
 	</div>

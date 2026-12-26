@@ -25,6 +25,7 @@ const { designOffer } = getDictionary(locale);
 		</h2>
 		<div data-reveal>
 			<p class="max-w-[45ch] text-lg">{designOffer.text}</p>
+			<p class="mt-3 max-w-[50ch]">{designOffer.note}</p>
 			{/* The script in Contact.astro ticks the free design in the form. */}
 			<a
 				href={getSectionHref("contact", locale)}

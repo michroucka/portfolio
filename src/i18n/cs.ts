@@ -77,8 +77,6 @@ export const cs = {
 		tradeLabel: "Obor",
 		nameLabel: "Název firmy",
 		namePlaceholder: "Název vaší firmy",
-		photoBy: "Foto:",
-		photoCropped: "oříznuto",
 		carpenter: {
 			trade: "Truhlář",
 			description: "Ukázka webu pro truhláře na počítači a na telefonu",
@@ -120,6 +118,7 @@ export const cs = {
 	designOffer: {
 		title: "Nejdřív uvidíte návrh, pak se rozhodnete",
 		text: "Po krátké konzultaci nebo dotazníku vám připravím návrh úvodní stránky zdarma. Nelíbí se? Nic neplatíte.",
+		note: "Zdarma je jedna varianta vzhledu. Úpravy a\u00a0samotný web přijdou na řadu po objednávce.",
 		cta: "Chci návrh zdarma",
 	},
 	careTracker: {
@@ -199,16 +198,16 @@ export const cs = {
 				text: "Osobně nebo online, zdarma. Řeknete mi, co vás zdržuje.",
 			},
 			{
-				title: "Uvidíte návrh a\u00a0cenu",
+				title: "Dostanete návrh a\u00a0cenu",
 				text: "Začínám, až obojí schválíte.",
 			},
 			{
-				title: "Stavím, vy koukáte",
-				text: "Na odkazu vidíte, jak web roste, a\u00a0píšete mi, co chcete jinak.",
+				title: "Vy pracujete, já stavím",
+				text: "Věnujete se své firmě, o\u00a0web se starám já. Průběh můžete kdykoli sledovat na odkazu.",
 			},
 			{
 				title: "Spustím a\u00a0zaučím",
-				text: "Ukážu vám, jak s\u00a0tím pracovat.",
+				text: "Ukážu vám, jak se s\u00a0webem nebo aplikací pracuje.",
 			},
 		],
 	},
@@ -265,8 +264,8 @@ export const cs = {
 				answer: "Funkční chyby opravuji 6 měsíců od předání zdarma. První měsíc máte navíc až 5 hodin úprav v ceně, pokud nejdou nad domluvený rozsah.",
 			},
 			{
-				question: "Používáte AI?",
-				answer: "Ano, jako nástroj. Rozhodnutí i výsledný kód ale vždy projdou mýma rukama a ručím za ně.",
+				question: "Jaké technologie používáte?",
+				answer: "Weby stavím v Astru, aplikace v Next.js, Reactu a Javě se Spring Boot, data ukládám do PostgreSQL. AI používám jako nástroj, ale rozhodnutí i výsledný kód vždy projdou mýma rukama a ručím za ně.",
 			},
 		],
 	},
@@ -308,7 +307,7 @@ export const cs = {
 	},
 	contact: {
 		title: "Napište, co vaše firma potřebuje",
-		lead: "Ozvu se do dvou pracovních dnů. Konzultace je zdarma.",
+		lead: "Ozvu se do 24 hodin. Konzultace je zdarma.",
 		calculatorHint: {
 			before: "Nevíte, kolik by web stál? Naklikejte si ho v ",
 			link: "kalkulačce",
@@ -331,7 +330,7 @@ export const cs = {
 			honeypot: "Toto pole nevyplňujte",
 			submit: "Odeslat",
 			sending: "Odesílám…",
-			success: "Děkuji, zpráva odešla. Ozvu se do dvou pracovních dnů.",
+			success: "Děkuji, zpráva odešla. Ozvu se do 24 hodin.",
 			privacyBefore:
 				"Údaje z formuláře použiju jen k odpovědi na vaši zprávu. Víc v ",
 			privacyLink: "zásadách ochrany osobních údajů",

@@ -81,8 +81,6 @@ export const en: Dictionary = {
 		tradeLabel: "Trade",
 		nameLabel: "Business name",
 		namePlaceholder: "Your business name",
-		photoBy: "Photo:",
-		photoCropped: "cropped",
 		carpenter: {
 			trade: "Carpenter",
 			description: "Sample carpenter’s website on a computer and a phone",
@@ -124,6 +122,7 @@ export const en: Dictionary = {
 	designOffer: {
 		title: "See the design first, then decide",
 		text: "After a short consultation or questionnaire, I’ll design your homepage for free. Don’t like it? You pay nothing.",
+		note: "The free part is one version of the look. Changes and the website itself come after you order.",
 		cta: "Get a free design",
 	},
 	careTracker: {
@@ -203,16 +202,16 @@ export const en: Dictionary = {
 				text: "In person or online, for free. You tell me what slows you down.",
 			},
 			{
-				title: "You see a design and a price",
+				title: "You get a design and a price",
 				text: "I start once you approve both.",
 			},
 			{
-				title: "I build, you watch",
-				text: "You follow the progress at a link and tell me what to change.",
+				title: "You work, I build",
+				text: "You run your business and I take care of the website. You can follow the progress at a link any time.",
 			},
 			{
 				title: "I launch it and show you around",
-				text: "You learn how to work with it.",
+				text: "I show you how to use your website or app.",
 			},
 		],
 	},
@@ -268,8 +267,8 @@ export const en: Dictionary = {
 				answer: "I fix functional errors for free for 6 months after handover. In the first month you also get up to 5 hours of changes included in the price, as long as they stay within the agreed scope.",
 			},
 			{
-				question: "Do you use AI?",
-				answer: "Yes, as a tool. The decisions and the final code always go through my hands, and I stand behind them.",
+				question: "What technologies do you use?",
+				answer: "I build websites in Astro and apps in Next.js, React and Java with Spring Boot, with data in PostgreSQL. I use AI as a tool, but the decisions and the final code always go through my hands, and I stand behind them.",
 			},
 		],
 	},
@@ -311,7 +310,7 @@ export const en: Dictionary = {
 	},
 	contact: {
 		title: "Tell me what your business needs",
-		lead: "I’ll get back to you within two working days. The consultation is free.",
+		lead: "I’ll get back to you within 24 hours. The consultation is free.",
 		calculatorHint: {
 			before: "Not sure what a website would cost? Put it together in the ",
 			link: "calculator",
@@ -335,7 +334,7 @@ export const en: Dictionary = {
 			submit: "Send",
 			sending: "Sending…",
 			success:
-				"Thank you, your message is on its way. I’ll get back to you within two working days.",
+				"Thank you, your message is on its way. I’ll get back to you within 24 hours.",
 			privacyBefore:
 				"I only use the details from this form to reply to your message. More in the ",
 			privacyLink: "privacy policy",
