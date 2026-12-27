@@ -426,6 +426,8 @@ const menuButtonClasses =
 </style>
 
 <script>
+	import { setUpClosingTransition } from "../lib/closing-dialog";
+
 	const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
 	const openButton = document.querySelector("[data-menu-open]");
 	const closeButton = document.querySelector("[data-menu-close]");
@@ -443,32 +445,14 @@ const menuButtonClasses =
 		openButton.setAttribute("aria-expanded", "true");
 	};
 
-	// The menu folds up while it is still open and only then closes. Safari cannot keep a closed
-	// dialog on the screen for a transition (it does not support "overlay").
-	const closeMenu = async (): Promise<void> => {
-		if (!menu.open || "closing" in menu.dataset) return;
-		menu.dataset.closing = "";
-		await Promise.allSettled(
-			menu
-				.getAnimations({ subtree: true })
-				.map((animation) => animation.finished),
-		);
-		menu.close();
-	};
-
-	// Esc would close the menu at once.
-	menu.addEventListener("cancel", (event) => {
-		event.preventDefault();
-		void closeMenu();
-	});
+	const closeMenu = setUpClosingTransition(menu);
 
 	menu.addEventListener("close", () => {
-		delete menu.dataset.closing;
 		openButton.setAttribute("aria-expanded", "false");
 	});
 
 	openButton.addEventListener("click", openMenu);
-	closeButton.addEventListener("click", () => void closeMenu());
+	closeButton.addEventListener("click", closeMenu);
 
 	menu.addEventListener("click", (event) => {
 		if (!(event.target instanceof Element)) {
@@ -477,7 +461,7 @@ const menuButtonClasses =
 
 		// A click on the backdrop reports the dialog itself.
 		if (event.target === menu || event.target.closest("a")) {
-			void closeMenu();
+			closeMenu();
 		}
 	});
 
@@ -485,7 +469,7 @@ const menuButtonClasses =
 
 	desktopQuery.addEventListener("change", (event) => {
 		if (event.matches) {
-			void closeMenu();
+			closeMenu();
 		}
 	});
 </script>

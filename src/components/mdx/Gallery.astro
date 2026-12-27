@@ -176,31 +176,30 @@ const controlClasses =
 		scale: 0.96;
 	}
 
-	dialog[data-gallery-dialog][open],
-	dialog[data-gallery-dialog][open]::backdrop {
+	dialog[data-gallery-dialog][open]:not([data-closing]),
+	dialog[data-gallery-dialog][open]:not([data-closing])::backdrop {
 		opacity: 1;
 	}
 
-	dialog[data-gallery-dialog][open] [data-gallery-track] {
+	dialog[data-gallery-dialog][open]:not([data-closing]) [data-gallery-track] {
 		scale: 1;
 	}
 
 	@starting-style {
-		dialog[data-gallery-dialog][open],
-		dialog[data-gallery-dialog][open]::backdrop {
+		dialog[data-gallery-dialog][open]:not([data-closing]),
+		dialog[data-gallery-dialog][open]:not([data-closing])::backdrop {
 			opacity: 0;
 		}
-		dialog[data-gallery-dialog][open] [data-gallery-track] {
+		dialog[data-gallery-dialog][open]:not([data-closing])
+			[data-gallery-track] {
 			scale: 0.96;
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* display + overlay (allow-discrete) keep the dialog visible until the close transition ends */
 		dialog[data-gallery-dialog],
 		dialog[data-gallery-dialog]::backdrop {
-			transition-property: opacity, display, overlay;
-			transition-behavior: allow-discrete;
+			transition-property: opacity;
 			transition-duration: var(--default-transition-duration);
 			transition-timing-function: var(
 				--default-transition-timing-function
@@ -217,6 +216,8 @@ const controlClasses =
 </style>
 
 <script>
+	import { setUpClosingTransition } from "../../lib/closing-dialog";
+
 	for (const gallery of document.querySelectorAll("[data-gallery]")) {
 		const dialog = gallery.querySelector<HTMLDialogElement>(
 			"[data-gallery-dialog]",
@@ -250,6 +251,7 @@ const controlClasses =
 		}
 
 		const lastIndex = items.length - 1;
+		const closeDialog = setUpClosingTransition(dialog);
 
 		// Every slide is as wide as the track, so the scroll position says which one is in view.
 		const getCurrentIndex = (): number =>
@@ -314,7 +316,7 @@ const controlClasses =
 			scrollToImage(getCurrentIndex() + 1, "auto");
 		});
 		closeButton.addEventListener("click", () => {
-			dialog.close();
+			closeDialog();
 		});
 
 		dialog.addEventListener("keydown", (event) => {
@@ -333,7 +335,7 @@ const controlClasses =
 				event.target instanceof Element &&
 				!event.target.closest("img, button, figcaption")
 			) {
-				dialog.close();
+				closeDialog();
 			}
 		});
 	}
