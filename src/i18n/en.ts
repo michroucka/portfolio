@@ -20,7 +20,6 @@ export const en: Dictionary = {
 		contactHeading: "Contact",
 		region: "Pilsen Region · all of Czechia",
 		writeMessage: "Get in touch",
-		profilesHeading: "Profiles",
 		privacy: "Privacy policy",
 		companyId: "Company ID",
 		registeredOffice: "Registered office",

@@ -1,6 +1,6 @@
 # Přestavba úvodní stránky – plán
 
-**Stav:** směr schválený, detaily se ladí rovnou na webu. Hotový je úkol 2 na větvi `feat/homepage-redesign`.
+**Stav:** směr schválený, detaily se ladí rovnou na webu. Hotové jsou všechny úkoly kromě PR na větvi `feat/homepage-redesign`.
 
 **Cíl:** Návštěvník do pár sekund vidí, co Michal umí, místo aby o tom četl. Méně textu, velké ukázky, barevné sekce
 a poctivá responzivita.
@@ -69,7 +69,7 @@ Pole se střídají světlé a tmavé, oranžová je na začátku, uprostřed a 
 | 6 | Vlastní projekty | Mist | Umai a Drinky, každý ve své barvě |
 | 7 | Služby a ceny | Ink | Tři služby, web s rezervacemi má největší váhu |
 | 8 | O mně | Mist | Portrét a tři krátké body |
-| 9 | Postup a otázky | White | Čtyři kroky, všech sedm otázek |
+| 9 | Postup a otázky | White | Čtyři kroky, všech osm otázek |
 | 10 | Kontakt | Signal Deep | Bílý formulář, tmavé tlačítko |
 | 11 | Patička | Ink | Logo v negativu |
 
@@ -112,11 +112,13 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 
 | Parametr (k odladění) | Desktop | Telefon |
 |---|---|---|
-| Výška scény | 420svh | 420svh |
+| Výška scény | 460svh | 460svh |
 | Otočení listu | 6–34 % | 6–34 % |
-| Objednávání v telefonu | 44 % | 44 % (panel) |
-| Potvrzení | 62 % | panel zůstává |
-| Termín v kalendáři a oznámení | 80 % | 80 % |
+| Text „Dnes“ | 30 % | 30 % |
+| Objednávání v telefonu | 42 % | 42 % (panel) |
+| Potvrzení | 58 % | panel zůstává |
+| Termín v kalendáři | 71 % | 71 % |
+| Oznámení | 80 % | 80 % |
 
 - Otočení i kroky 3 a 4 řídí scroll, aby se objednání nedalo přehlédnout. Uvnitř kroku běží krátké animace v čase.
 - Na mobilu a tabletu je potvrzení v panelu (z verze 3 vyhovuje), na mobilu jen jeden den. Oznámení se tam přidá, pokud nezakryje novou kartu.
@@ -206,7 +208,7 @@ Poznámky k provedení:
 - Základ (Ink) nemá atribut, pole ho jen přepisují. Švestková a fialová přibudou až se sekcemi, které je použijí (úkoly 3 a 4).
 - Pole přes celou šířku dělá utilita `full-bleed` (stín a `clip-path`), takže obsah zůstal v kontejneru stránky.
 - Pořadí sekcí i menu je už nové: projekty jsou před službami. Oranžové pole kontaktu je i na stránce kalkulačky.
-- Patička zůstává Graphite, na podstránkách by na Ink splynula s obsahem.
+- Patička je Ink jako základ webu.
 
 ### Úkol 3: Skladba a texty
 

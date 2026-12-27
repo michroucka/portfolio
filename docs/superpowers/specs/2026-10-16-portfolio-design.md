@@ -215,10 +215,10 @@ components/
   Barvy a fonty budou definované jako tokeny v `@theme`.
 - **Barvy:** jedna podoba bez přepínání. Základ je tmavý (Ink), na úvodní stránce se střídají barevná pole přes celou šířku
   (`data-field`, `brand/README.md` § 6).
-- **Logo:** hlavička i patička jsou tmavé, používá se `negative`.
+- **Logo:** patička je tmavá, používá se `negative`; v hlavičce bere logo barvy pole pod ní.
 - **Animace loga:** v hero sekci se tečka jednou po načtení promění v blikající podtržítko (kurzor)
   a vrátí se zpět; při `prefers-reduced-motion` bez animace.
-- **Header:** plný tmavý pruh přes celou šířku, drží nahoře.
+- **Header:** plný pruh přes celou šířku, drží nahoře a přebírá barvy sekce, která je pod ním.
 - **Příjezd obsahu při scrollu:** viz
   [`2026-12-24-contrast-bands-design.md`](2026-12-24-contrast-bands-design.md) (zbytek dokumentu nahradila přestavba úvodní stránky).
 

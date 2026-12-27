@@ -19,7 +19,6 @@ export const cs = {
 		contactHeading: "Kontakt",
 		region: "Plzeňsko · celá ČR",
 		writeMessage: "Napište mi",
-		profilesHeading: "Profily",
 		privacy: "Ochrana osobních údajů",
 		companyId: "IČO",
 		registeredOffice: "Sídlo",

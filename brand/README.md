@@ -83,7 +83,7 @@ Kulatá tečka v barvě Signal (Signal Deep na světlém) na konci hlavních nad
 Ne znak `.` z písma (ten je v Archivu hranatý), ale samostatný kulatý prvek o průměru ~0,23 em sedící na účaří. Jen u nadpisů,
 které jsou celou větou, a nejvýš jednou na obrazovku.
 
-Druhé místo tečky je navigace: malá tečka (6 px) před odkazem označuje sekci, která je právě uprostřed obrazovky.
+Druhé místo tečky je navigace: malá tečka (5 px) za odkazem, na jeho účaří, označuje sekci, která je právě uprostřed obrazovky.
 
 ## 5. Pohyb: tečka → kurzor
 
@@ -100,12 +100,12 @@ s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-redu
 
 ## 6. Pole webu
 
-Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hlavička (plný pruh přes celou šířku), hero, podstránky a patička. Na úvodní stránce se s ním
+Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hero, podstránky a patička. Na úvodní stránce se s ním
 střídají barevná pole přes celou šířku okna: Mist, White a jako důraz Signal Deep. Oranžové pole nikdy nesousedí s dalším oranžovým.
 Švestková `#38252A` je barva projektu Nohy v cajku a patří jen k jeho scéně s rezervací, stejně jako rukopisné písmo Caveat v diáři.
 Fialová `#3F2350` patří jen k sekci o CareTrackeru, zelená `#2F5240` a růžová `#F8A3C0` jen ke kartám Umai a Drinky.
 Ukázkové weby (truhlář, elektrikář, kavárna) mají vlastní barvy a písma, protože představují cizí značky. Mimo ně se nepoužívají.
-Hlavička je tmavá nad všemi poli.
+Hlavička (plný pruh přes celou šířku) přebírá barvy pole, které je právě pod ní; mimo pole je tmavá.
 
 ## 7. Nedělat
 

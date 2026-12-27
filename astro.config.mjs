@@ -83,7 +83,7 @@ export default defineConfig({
 					// Astro drops its style hashes when 'unsafe-inline' is present, so previews
 					// enforce styles less strictly than production.
 					...previewOnly(["https://vercel.live", "'unsafe-inline'"]),
-					// Components pass computed values as inline style attributes (e.g. --dot).
+					// Components pass computed values as inline style attributes (e.g. --index).
 					{ resource: "'unsafe-inline'", kind: "attribute" },
 				],
 			},
@@ -118,8 +118,8 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 		build: {
-			// Astro targets esnext, which strips vendor prefixes; Safari before 18 needs
-			// -webkit-backdrop-filter. 16.4 is the oldest Safari Tailwind v4 supports.
+			// Astro targets esnext, which strips the vendor prefixes older browsers need.
+			// 16.4 is the oldest Safari Tailwind v4 supports.
 			cssTarget: "safari16.4",
 		},
 	},
