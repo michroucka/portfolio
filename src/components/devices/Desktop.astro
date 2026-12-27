@@ -1,0 +1,88 @@
+---
+// Slot: a screenshot, cropped to 16:9 from the top. A generic all-in-one computer without a brand.
+// Every size is a percentage of the width, so the device scales as a whole.
+---
+
+<div class="desktop">
+	<div class="body">
+		<div class="glass">
+			<slot />
+		</div>
+		<div class="chin"></div>
+	</div>
+	<div class="neck"></div>
+	<div class="foot"></div>
+</div>
+
+<style>
+	.desktop {
+		position: relative;
+	}
+
+	/* Where the computer stands on the table. */
+	.desktop::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		left: 24%;
+		right: 24%;
+		bottom: -1.6%;
+		height: 4%;
+		background: radial-gradient(
+			closest-side,
+			rgb(0 0 0 / 0.5),
+			transparent
+		);
+	}
+
+	.body {
+		position: relative;
+		overflow: hidden;
+		border-radius: 2.2% / 3.3%;
+		box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.55);
+	}
+
+	/* A thin metal edge around the glass; drawn on top so that the glass cannot cover it. */
+	.body::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border: 1px solid #8e9298;
+		border-radius: inherit;
+	}
+
+	.glass {
+		padding: 2%;
+		background-color: #0b0c0e;
+	}
+
+	.glass > :global(img) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.chin {
+		aspect-ratio: 100 / 8;
+		background: linear-gradient(#e6e8ea, #cfd2d5);
+	}
+
+	/* The body casts a shadow on the top of the neck. */
+	.neck {
+		width: 23%;
+		aspect-ratio: 23 / 10;
+		margin-inline: auto;
+		background: linear-gradient(#7f8389, #b9bcc0 32%, #d3d6d9 82%, #c3c6ca);
+		clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+	}
+
+	.foot {
+		width: 29%;
+		aspect-ratio: 29 / 1.1;
+		margin-inline: auto;
+		background: linear-gradient(#eef0f1, #a3a7ac);
+		border-radius: 1.5% 1.5% 3% 3% / 35% 35% 80% 80%;
+	}
+</style>

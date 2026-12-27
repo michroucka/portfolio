@@ -6,29 +6,35 @@ import { formatPrice } from "../../lib/price";
 interface Props {
 	service: CollectionEntry<"services">;
 	locale: Locale;
+	/** A wide card takes the full row and shows a picture (slot). */
+	isWide?: boolean;
 }
 
-const { service, locale } = Astro.props;
-const dictionary = getDictionary(locale);
+const { service, locale, isWide = false } = Astro.props;
+const { services } = getDictionary(locale);
 const { title, description, features, priceFrom } = service.data;
 ---
 
 <article
 	data-reveal
-	class="grid gap-x-12 gap-y-6 bg-surface p-6 md:p-10 lg:grid-cols-[1fr_2fr]"
+	class:list={[
+		"overflow-hidden rounded-card bg-surface p-[clamp(1.5rem,3vw,2.75rem)]",
+		isWide &&
+			"gap-x-[clamp(2rem,4vw,4rem)] gap-y-7 pb-0 md:col-span-2 md:grid md:grid-cols-1 lg:grid-cols-2 lg:items-center xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
+	]}
 >
-	<div>
-		<h3 class="text-xl">{title[locale]}</h3>
-		<p class="mt-2 text-xl font-semibold text-accent font-stretch-expanded">
-			{dictionary.services.priceFrom} {formatPrice(priceFrom, locale)}
+	<div class:list={[isWide && "lg:pb-[clamp(1.5rem,3vw,2.75rem)]"]}>
+		<h3 class="text-heading">{title[locale]}</h3>
+		<p class="mt-1.5 text-price font-extrabold tracking-[-0.02em] text-accent font-stretch-expanded">
+			{services.priceFrom} {formatPrice(priceFrom, locale)}
 		</p>
-	</div>
-	<div>
-		<p class="max-w-prose text-lg">{description[locale]}</p>
-		<ul class="mt-6 list-disc gap-x-12 space-y-2 ps-5 marker:text-accent sm:columns-2">
+		<p class="mt-4 max-w-[50ch]">{description[locale]}</p>
+		<h4 class="mt-5 text-base font-bold">{services.featuresTitle}</h4>
+		<ul class="mt-2 list-disc space-y-1 ps-5 text-muted marker:text-accent">
 			{features[locale].map((feature) => (
-				<li class="break-inside-avoid">{feature}</li>
+				<li>{feature}</li>
 			))}
 		</ul>
 	</div>
+	<slot />
 </article>

@@ -3,6 +3,7 @@ import {
 	contactSchema,
 	contactServices,
 	findServiceMismatch,
+	LINKS_MAX_LENGTH,
 	MESSAGE_MAX_LENGTH,
 } from "./schema";
 
@@ -65,6 +66,27 @@ describe("contactSchema", () => {
 	])(
 		"rejects a blank $field ('$value') on that field",
 		({ field, value }) => {
+			expect(invalidFields({ ...validInput, [field]: value })).toEqual([
+				field,
+			]);
+		},
+	);
+
+	it("accepts a request for a free design with links", () => {
+		expect(
+			invalidFields({
+				...validInput,
+				wantsDesign: "yes",
+				currentWebsite: "facebook.com/truhlarstvi",
+				likedWebsites: "example.cz, example.com",
+			}),
+		).toEqual([]);
+	});
+
+	it.each(["currentWebsite", "likedWebsites"])(
+		"rejects %s over the limit on that field",
+		(field) => {
+			const value = "a".repeat(LINKS_MAX_LENGTH + 1);
 			expect(invalidFields({ ...validInput, [field]: value })).toEqual([
 				field,
 			]);

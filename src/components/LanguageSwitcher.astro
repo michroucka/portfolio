@@ -33,10 +33,7 @@ const dictionary = getDictionary(locale);
 <Tag
 	role={landmark ? undefined : "group"}
 	aria-label={dictionary.languageSwitcher.label}
-	class:list={[
-		"flex items-center font-semibold font-stretch-expanded",
-		className,
-	]}
+	class:list={["flex items-center", className]}
 >
 	{shownLocales.map((lang, index) => (
 		<>

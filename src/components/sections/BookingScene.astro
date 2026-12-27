@@ -1,0 +1,903 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import bookingConfirmed from "../../assets/projects/nohy-v-cajku/screens/booking-confirmed.png";
+import bookingTime from "../../assets/projects/nohy-v-cajku/screens/booking-time.png";
+import { getDictionary, type Locale } from "../../i18n";
+import { getPath } from "../../i18n/routes";
+import {
+	appointments,
+	diaryNotes,
+	formatTime,
+	getHeight,
+	getTop,
+	hours,
+	newAppointment,
+	weekdays,
+} from "../../lib/diary";
+import Phone from "../devices/Phone.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { booking } = getDictionary(locale);
+const slug = "nohy-v-cajku";
+const project = await getEntry("projects", `${locale}/${slug}`);
+if (!project?.data.liveUrl) {
+	throw new Error(`Project ${slug} has no ${locale} version with a liveUrl`);
+}
+
+const phoneScreens = [bookingTime, bookingConfirmed];
+---
+
+<section
+	data-field="plum"
+	aria-labelledby="booking-title"
+	class="full-bleed pb-(--section-space)"
+>
+	{/* Without a script, with reduced motion or in a low window the diary simply stands above the
+	    calendar. Otherwise the pin sticks to the window and data-step walks through the story. */}
+	<div class="scene" data-booking-scene>
+		<div class="pin" data-pin>
+			<div class="words">
+				<h2
+					id="booking-title"
+					class="text-title lg:text-[clamp(2rem,0.5rem+2.3vw,3rem)]"
+				>
+					{booking.title}
+				</h2>
+				<ol class="beats mt-4 text-lg xl:text-xl">
+					{booking.beats.map(({ lead, text }) => (
+						<li>
+							<strong class="text-accent">{lead}</strong> {text}
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<div class="stage" role="img" aria-label={booking.sceneDescription}>
+				<div class="calendar" aria-hidden="true" lang="cs">
+					<div class="days">
+						{weekdays.map(({ name, date }, day) => (
+							<span data-day={day}>
+								<b>{name}</b> {date}.
+							</span>
+						))}
+					</div>
+					<div class="grid">
+						{hours.map((hour) => (
+							<span
+								class="hour"
+								style={{ top: `${getTop(hour)}%` }}
+							>
+								{formatTime(hour)}
+							</span>
+						))}
+						{[...appointments, newAppointment].map(
+							(appointment) => (
+								<div
+									class="slot"
+									data-day={appointment.day}
+									data-service={appointment.service}
+									data-new={appointment === newAppointment}
+									style={{
+										"--day": appointment.day,
+										top: `${getTop(appointment.start)}%`,
+										height: `${getHeight(appointment.duration)}%`,
+									}}
+								>
+									<div class="card">
+										<b>
+											{appointment.firstName}{" "}
+											<span class="wide">
+												{appointment.lastName}
+											</span>
+											<span class="narrow">
+												{appointment.lastName.charAt(0)}
+												.
+											</span>
+										</b>
+										<span class="service">
+											<span class="wide">Pedikúra </span>
+											{appointment.service}
+										</span>
+									</div>
+								</div>
+							),
+						)}
+					</div>
+				</div>
+
+				<div class="sheet" data-sheet aria-hidden="true" lang="cs">
+					<div class="days">
+						{weekdays.map(({ name, date }, day) => (
+							<span data-day={day}>
+								<b>{date}</b> {name}
+							</span>
+						))}
+					</div>
+					<div class="grid">
+						{hours.map((hour) => (
+							<span
+								class="hour"
+								style={{ top: `${getTop(hour)}%` }}
+							>
+								{formatTime(hour)}
+							</span>
+						))}
+						{diaryNotes.map((note) => (
+							<span
+								class="note"
+								data-day={note.day}
+								style={{
+									"--day": note.day,
+									"--tilt": `${note.tilt}deg`,
+									top: `${getTop(note.start)}%`,
+								}}
+							>
+								{note.struck && <s>{note.struck}</s>}{" "}
+								{note.text}{" "}
+								{note.remark && <em>{note.remark}</em>}
+							</span>
+						))}
+						<span class="sticker">
+							Volala Lenka.
+							<br />
+							Zavolat zpět!
+						</span>
+					</div>
+				</div>
+
+				<div class="confirmation" aria-hidden="true" lang="cs">
+					<b>Rezervace potvrzena</b>
+					<span>
+						{newAppointment.firstName} {newAppointment.lastName}
+					</span>
+					<span>
+						pátek 15. ledna, {formatTime(newAppointment.start)}
+					</span>
+				</div>
+
+				<div class="notification" aria-hidden="true" lang="cs">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"></path>
+					</svg>
+					<p>
+						<b>Nová rezervace</b>
+						<span>
+							{newAppointment.firstName} {newAppointment.lastName}{" "}
+							– Pedikúra {newAppointment.service}, pátek 15. 1.{" "}
+							{formatTime(newAppointment.start)}
+						</span>
+					</p>
+				</div>
+			</div>
+
+			<div class="phone-place" aria-hidden="true">
+				<Phone screenColor="#38252a">
+					<div class="screens">
+						{phoneScreens.map((src) => (
+							<Image
+								src={src}
+								alt=""
+								widths={[300, 600]}
+								sizes="300px"
+							/>
+						))}
+						<span class="picked-time"></span>
+						<span class="tap"></span>
+					</div>
+				</Phone>
+			</div>
+		</div>
+	</div>
+
+	<div class="mt-12 grid gap-6 md:mt-16 lg:grid-cols-[1fr_auto] lg:items-center">
+		<div>
+			<h3 class="text-heading">{booking.projectTitle}</h3>
+			<p class="mt-3">{booking.projectText}</p>
+		</div>
+		<div class="flex flex-wrap gap-3">
+			<a
+				href={project.data.liveUrl}
+				target="_blank"
+				rel="noopener"
+				class="button-light"
+			>
+				{booking.liveCta}
+			</a>
+			<a
+				href={getPath("project", locale, { slug })}
+				class="button-secondary"
+			>
+				{booking.storyCta}
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.scene {
+		--columns: 5;
+		--axis: 3.25rem;
+		--head: 2.75rem;
+		--move: cubic-bezier(0.22, 1, 0.36, 1);
+		/* On a large monitor a calendar as tall as the window would be too much. */
+		--stage-height: 44rem;
+	}
+
+	.pin {
+		padding-top: calc(var(--header-height) + 2rem);
+	}
+
+	.beats > li {
+		margin-top: 0.5rem;
+	}
+
+	.stage {
+		display: grid;
+		gap: 1.5rem;
+		margin-top: 2.5rem;
+		container-type: inline-size;
+	}
+
+	.calendar,
+	.sheet {
+		display: flex;
+		flex-direction: column;
+		height: 38rem;
+		padding: 0 0.5rem 0.5rem 0;
+		font-size: 0.8125rem;
+		line-height: 1.25;
+		color: #0e0f11;
+		border-radius: 0.75rem;
+	}
+
+	.calendar {
+		background-color: #fff;
+	}
+
+	.days {
+		display: grid;
+		flex: none;
+		grid-template-columns: repeat(var(--columns), 1fr);
+		align-items: center;
+		height: var(--head);
+		margin-left: var(--axis);
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	.grid {
+		position: relative;
+		flex: 1;
+		margin-left: var(--axis);
+	}
+
+	.hour {
+		position: absolute;
+		left: calc(-1 * var(--axis));
+		right: 0;
+		height: 0;
+		padding-left: 0.625rem;
+		line-height: 0;
+		color: #5c5f63;
+	}
+
+	.hour::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: var(--axis);
+		right: 0;
+		height: 1px;
+		background-color: #e2e4e6;
+	}
+
+	.slot {
+		position: absolute;
+		left: calc(var(--day) * 100% / var(--columns));
+		width: calc(100% / var(--columns));
+		padding: 1px 3px;
+	}
+
+	.card {
+		--service: #2b9d68;
+
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: 100%;
+		padding-inline: 0.5rem 0.25rem;
+		background-color: color-mix(in srgb, var(--service) 9%, #fff);
+		border: 1px solid color-mix(in srgb, var(--service) 35%, #fff);
+		border-left: 4px solid var(--service);
+		border-radius: 0.5rem;
+	}
+
+	.slot[data-service="s lakem"] > .card {
+		--service: #c2255c;
+	}
+
+	.slot[data-service="s masáží"] > .card {
+		--service: #e8762c;
+	}
+
+	.slot[data-service="komplet"] > .card {
+		--service: #8b3fe0;
+	}
+
+	.slot[data-new="true"] > .card {
+		color: #fff;
+		background-color: #c2410c;
+		border-color: #c2410c;
+	}
+
+	.card > b {
+		font-weight: 600;
+	}
+
+	.narrow {
+		display: none;
+	}
+
+	/* Narrow columns shorten the name and the service, but always show both. */
+	@container (width < 47rem) {
+		.wide {
+			display: none;
+		}
+
+		.narrow {
+			display: inline;
+		}
+	}
+
+	.sheet {
+		position: relative;
+		order: -1;
+		overflow: hidden;
+		padding-right: 0;
+		font-family: Georgia, "Noto Serif", serif;
+		color: #7c2f22;
+		background-color: #f6efdf;
+		border-radius: 0.25rem;
+	}
+
+	/* Holes of the ring binding. */
+	.sheet::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 0.7rem;
+		background: radial-gradient(
+				circle at 50% 50%,
+				var(--theme-background) 0 0.2rem,
+				transparent 0.22rem
+			)
+			0 0 / 1.6rem 0.7rem;
+	}
+
+	/* The page gets darker as it turns away from the light. */
+	.sheet::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-color: #000;
+		opacity: 0;
+	}
+
+	.sheet > .days {
+		padding-top: 0.6rem;
+	}
+
+	.sheet > .days b {
+		font-size: 1.25rem;
+	}
+
+	.sheet > .grid {
+		background: repeating-linear-gradient(
+			90deg,
+			#d9c9a8 0 1px,
+			transparent 1px calc(100% / var(--columns))
+		);
+	}
+
+	.sheet .hour {
+		color: #75633f;
+	}
+
+	.sheet .hour::after {
+		background-color: #d9c9a8;
+	}
+
+	.note,
+	.sticker {
+		position: absolute;
+		font:
+			600 1.6rem / 0.95 "Caveat",
+			cursive;
+	}
+
+	.note {
+		left: calc(var(--day) * 100% / var(--columns) + 0.6rem);
+		max-width: calc(100% / var(--columns) - 0.8rem);
+		margin-top: 0.4rem;
+		color: #22356d;
+		rotate: var(--tilt);
+	}
+
+	.note > em {
+		font-style: normal;
+		color: #c0271c;
+	}
+
+	.sticker {
+		right: 0.75rem;
+		bottom: 6%;
+		padding: 0.9rem 0.9rem 1.1rem;
+		color: #1b1d21;
+		background-color: #ffd84d;
+		rotate: -4deg;
+	}
+
+	.confirmation,
+	.notification,
+	.phone-place {
+		display: none;
+	}
+
+	/* On a phone the diary and the calendar show only Friday, the day of the new booking. */
+	@media (width < 40rem) {
+		.scene {
+			--columns: 1;
+		}
+
+		[data-day]:not([data-day="4"]) {
+			display: none;
+		}
+
+		.slot,
+		.note {
+			--day: 0 !important;
+		}
+
+		/* One line, so that even a short appointment on a low screen shows both. */
+		.card {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			padding-right: 0.5rem;
+			white-space: nowrap;
+		}
+
+		.card .wide {
+			display: inline;
+		}
+
+		.card .narrow {
+			display: none;
+		}
+	}
+
+	@media (width < 22rem) {
+		.service > .wide {
+			display: none !important;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.pin {
+			display: grid;
+			grid-template-columns: 1fr 2.1fr;
+			gap: 2.5rem;
+		}
+
+		.stage {
+			margin-top: 0;
+		}
+	}
+
+	/* The live scene. BookingScene's script asks the pin whether it is sticky, so this is the only
+	   place that decides. The height is in em, so that enlarged text switches the scene off. Phones
+	   get along with less, because the bars of Safari leave only 550 to 630 px on many iPhones. */
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and ((height >= 40em) or ((width < 48rem) and (height >= 32em))) {
+		.scene {
+			height: 480svh;
+			container-type: inline-size;
+		}
+
+		.pin {
+			position: sticky;
+			top: 0;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			height: 100svh;
+			padding-block: calc(var(--header-height) + 2rem) 1.25rem;
+		}
+
+		.stage {
+			position: relative;
+			flex: 1;
+			max-height: var(--stage-height);
+			margin-top: 1rem;
+			/* Far away, so that the page does not widen over the words beside it as it turns. */
+			perspective: 12000px;
+		}
+
+		.calendar,
+		.sheet {
+			position: absolute;
+			inset: 0;
+			height: auto;
+		}
+
+		.sheet {
+			--turn: 0;
+
+			will-change: transform;
+		}
+
+		.beats {
+			display: grid;
+		}
+
+		.beats > li {
+			grid-area: 1 / 1;
+			margin-top: 0;
+			opacity: 0;
+			translate: 0 0.75rem;
+			transition:
+				opacity 300ms,
+				translate 500ms var(--move);
+		}
+
+		.scene:is(:not([data-step]), [data-step="diary"]) li:nth-child(1),
+		.scene[data-step="calendar"] li:nth-child(2),
+		.scene:is([data-step="booking"], [data-step="confirmed"])
+			li:nth-child(3),
+		.scene:is([data-step="booked"], [data-step="notified"])
+			li:nth-child(4) {
+			opacity: 1;
+			translate: none;
+		}
+
+		/* While the customer books, the calendar steps back and the phone takes over. */
+		.calendar {
+			transition:
+				opacity 600ms,
+				scale 800ms var(--move);
+		}
+
+		.scene:is([data-step="booking"], [data-step="confirmed"]) .calendar {
+			opacity: 0.22;
+			scale: 0.94;
+		}
+
+		.slot[data-new="true"] {
+			opacity: 0;
+			scale: 1.25;
+			transition: opacity 200ms;
+		}
+
+		.scene:is([data-step="booked"], [data-step="notified"])
+			.slot[data-new="true"] {
+			opacity: 1;
+			scale: 1;
+			transition:
+				opacity 300ms 200ms,
+				scale 600ms 200ms var(--move);
+		}
+
+		.notification {
+			position: absolute;
+			top: 0.75rem;
+			right: 0.75rem;
+			display: flex;
+			gap: 0.75rem;
+			align-items: center;
+			width: min(23rem, 100% - 1.5rem);
+			padding: 0.75rem 1rem 0.75rem 0.75rem;
+			font-size: 0.9375rem;
+			line-height: 1.35;
+			color: #f5f3ee;
+			background-color: #1b1d21;
+			border-radius: 1rem;
+			box-shadow: 0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.5);
+			opacity: 0;
+			translate: 0 -2rem;
+			transition:
+				opacity 200ms,
+				translate 200ms;
+		}
+
+		.notification > svg {
+			flex: none;
+			width: 2.5rem;
+			padding: 0.5rem;
+			background-color: #c2410c;
+			border-radius: 0.625rem;
+		}
+
+		.notification b,
+		.notification span {
+			display: block;
+		}
+
+		.scene[data-step="notified"] .notification {
+			opacity: 1;
+			translate: none;
+			transition:
+				opacity 200ms,
+				translate 500ms var(--move);
+		}
+	}
+
+	/* Below lg there is no room for a second device, a confirmation stands in for the phone. */
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and ((height >= 40em) or ((width < 48rem) and (height >= 32em))) and (width < 64rem) {
+		/* A page turning up would vanish in the middle of the screen here. It is torn off instead:
+		   first it comes loose and hangs by its right corner, then it leaves to the lower left. */
+		.sheet {
+			--loosened: min(var(--turn) / 0.35, 1);
+			--pulled: max((var(--turn) - 0.35) / 0.65, 0);
+
+			transform-origin: 100% 0;
+			/* The tilted page is wider than the window by a part of its height, hence the svh. */
+			transform: translate(
+					calc(var(--pulled) * (-110% - 40svh)),
+					calc(var(--pulled) * 30%)
+				)
+				rotate(
+					calc((var(--loosened) * -7 + var(--pulled) * -15) * 1deg)
+				);
+			box-shadow: 0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.5);
+		}
+
+		.confirmation {
+			position: absolute;
+			inset: 0;
+			display: grid;
+			gap: 0.25rem;
+			width: min(20rem, 100% - 2rem);
+			height: fit-content;
+			margin: auto;
+			padding: 1.5rem;
+			font-size: 1.125rem;
+			color: #0e0f11;
+			background-color: #fff;
+			border-radius: 1rem;
+			box-shadow: 0 1rem 3rem -0.5rem rgb(0 0 0 / 0.6);
+			opacity: 0;
+			translate: 0 4rem;
+			transition:
+				opacity 300ms,
+				translate 600ms var(--move);
+		}
+
+		.confirmation > b {
+			color: #14743f;
+		}
+
+		.scene:is([data-step="booking"], [data-step="confirmed"])
+			.confirmation {
+			opacity: 1;
+			translate: none;
+		}
+	}
+
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width >= 64rem) {
+		/* Just past a right angle, so that the page disappears edge-on. */
+		.sheet {
+			transform-origin: 50% 0;
+			transform: rotateX(calc(var(--turn) * 92deg));
+		}
+
+		.sheet::after {
+			opacity: calc(var(--turn) * 0.16);
+		}
+
+		.pin {
+			--phone-height: min(
+				100svh - var(--header-height) - 2.5rem,
+				var(--stage-height)
+			);
+			--phone-width: calc(var(--phone-height) * 0.476);
+			--story: 31%;
+			--docked-scale: 0.56;
+			--phone-left: calc(
+				var(--story) + (100% - var(--story) - var(--phone-width)) / 2
+			);
+
+			display: grid;
+			grid-template-rows: minmax(0, var(--stage-height));
+			grid-template-columns: var(--story) 1fr;
+			align-content: center;
+			gap: 0;
+		}
+
+		.stage {
+			grid-area: 1 / 2;
+			margin-top: 0;
+		}
+
+		/* The words stand in the middle. At the end they move up only as far as the phone needs:
+		   to the middle of the space that is left above it. */
+		.words {
+			grid-area: 1 / 1;
+			align-self: center;
+			padding-right: 1.5rem;
+			transition: translate 900ms var(--move);
+		}
+
+		.scene:is([data-step="booked"], [data-step="notified"]) .words {
+			translate: 0 calc(var(--phone-height) * var(--docked-scale) / -2);
+		}
+
+		.phone-place {
+			z-index: 1;
+			display: block;
+			grid-area: 1 / 1 / 2 / -1;
+			align-self: end;
+			margin-left: var(--phone-left);
+			width: var(--phone-width);
+			opacity: 0;
+			transform-origin: 0 100%;
+			translate: 0 6rem;
+			transition:
+				opacity 300ms,
+				translate 900ms var(--move),
+				scale 900ms var(--move);
+		}
+
+		.scene:is(
+				[data-step="booking"],
+				[data-step="confirmed"],
+				[data-step="booked"],
+				[data-step="notified"]
+			)
+			.phone-place {
+			opacity: 1;
+			translate: none;
+		}
+
+		.scene:is([data-step="booked"], [data-step="notified"]) .phone-place {
+			/* Percentages in translate refer to the phone itself, hence the container units. */
+			translate: calc(-1 * (31cqw + (69cqw - var(--phone-width)) / 2)) 0;
+			scale: var(--docked-scale);
+		}
+
+		.screens {
+			position: relative;
+		}
+
+		.screens > :global(img) {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+		.screens > :global(img + img) {
+			position: absolute;
+			inset: 0;
+			opacity: 0;
+			transition: opacity 250ms;
+		}
+
+		.scene:is(
+				[data-step="confirmed"],
+				[data-step="booked"],
+				[data-step="notified"]
+			)
+			.screens
+			> :global(img + img) {
+			opacity: 1;
+		}
+
+		/* The 17:00 button in the screenshot booking-time.png (780 × 1688). */
+		.picked-time,
+		.tap {
+			position: absolute;
+			top: 49.65%;
+			left: 81.4%;
+			opacity: 0;
+			translate: -50% -50%;
+		}
+
+		.picked-time {
+			width: 18.8%;
+			height: 5.6%;
+			background-color: rgb(227 163 85 / 0.35);
+			border: 2px solid #e3a355;
+			border-radius: 999px;
+		}
+
+		.tap {
+			width: 17%;
+			aspect-ratio: 1;
+			background-color: rgb(255 255 255 / 0.55);
+			border-radius: 50%;
+		}
+
+		.scene[data-step="booking"] .picked-time {
+			opacity: 1;
+			transition: opacity 150ms 850ms;
+		}
+
+		.scene[data-step="booking"] .tap {
+			animation-name: tap;
+			animation-duration: 900ms;
+			animation-delay: 400ms;
+		}
+	}
+
+	@keyframes tap {
+		from {
+			opacity: 0;
+			scale: 1.8;
+		}
+		50% {
+			opacity: 1;
+			scale: 0.8;
+		}
+		to {
+			opacity: 0;
+			scale: 1.4;
+		}
+	}
+</style>
+
+<script>
+	import { getSceneState } from "../../lib/diary";
+
+	const scene = document.querySelector<HTMLElement>("[data-booking-scene]");
+	const pin = scene?.querySelector<HTMLElement>("[data-pin]");
+	const sheet = scene?.querySelector<HTMLElement>("[data-sheet]");
+
+	if (!scene || !pin || !sheet) throw new Error("Booking scene not found");
+
+	let isLive = false;
+	let isDrawQueued = false;
+
+	const draw = (): void => {
+		isDrawQueued = false;
+		if (!isLive) return;
+		const distance = scene.offsetHeight - pin.offsetHeight;
+		const scrolled = -scene.getBoundingClientRect().top / distance;
+		const { step, turn } = getSceneState(scrolled);
+		if (scene.dataset.step !== step) scene.dataset.step = step;
+		sheet.style.setProperty("--turn", String(turn));
+		sheet.style.visibility = turn === 1 ? "hidden" : "";
+	};
+
+	// CSS decides whether the scene is live (window height, reduced motion); the pin tells.
+	const updateMode = (): void => {
+		isLive = getComputedStyle(pin).position === "sticky";
+		if (!isLive) {
+			delete scene.dataset.step;
+			sheet.removeAttribute("style");
+		}
+		draw();
+	};
+
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (isDrawQueued) return;
+			isDrawQueued = true;
+			requestAnimationFrame(draw);
+		},
+		{ passive: true },
+	);
+	window.addEventListener("resize", updateMode);
+	window
+		.matchMedia("(prefers-reduced-motion: reduce)")
+		.addEventListener("change", updateMode);
+	updateMode();
+</script>

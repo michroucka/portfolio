@@ -1,0 +1,24 @@
+---
+import type { Dictionary } from "../../i18n/cs";
+import CafeSite from "./CafeSite.astro";
+import CarpenterSite from "./CarpenterSite.astro";
+import ElectricianSite from "./ElectricianSite.astro";
+
+export type Trade = "carpenter" | "electrician" | "cafe";
+
+interface Props {
+	trade: Trade;
+	samples: Dictionary["samples"];
+	sizes: string;
+}
+
+const { trade, samples, sizes } = Astro.props;
+---
+
+{trade === "carpenter" && (
+	<CarpenterSite texts={samples.carpenter} sizes={sizes} />
+)}
+{trade === "electrician" && (
+	<ElectricianSite texts={samples.electrician} sizes={sizes} />
+)}
+{trade === "cafe" && <CafeSite texts={samples.cafe} sizes={sizes} />}

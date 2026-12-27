@@ -2,7 +2,11 @@
 import type { CollectionEntry } from "astro:content";
 import { getDictionary, type Locale } from "../i18n";
 import { toInlineJson } from "../lib/contact/messages";
-import { estimatePriceRange, MAX_PAGE_COUNT } from "../lib/estimate";
+import {
+	estimatePriceRange,
+	MAX_PAGE_COUNT,
+	RESERVE_PERCENT,
+} from "../lib/estimate";
 import { formatPrice, formatPriceRange } from "../lib/price";
 
 interface Props {
@@ -33,6 +37,10 @@ const initialRange = estimatePriceRange({
 	pageCount: 1,
 	surcharges: [],
 });
+const rangeNote = calculator.rangeNote.replace(
+	"{reserve}",
+	String(RESERVE_PERCENT),
+);
 const clientTexts = toInlineJson({
 	sendInquiry: calculator.sendInquiry,
 	arrangeConsultation: calculator.arrangeConsultation,
@@ -44,17 +52,18 @@ const clientTexts = toInlineJson({
 ---
 
 <script type="application/json" data-calculator-texts set:html={clientTexts} />
-<div
-	data-calculator
-	class="mt-12 lg:grid lg:grid-cols-[2fr_1fr] lg:gap-x-12 noscript:hidden"
->
+<div data-calculator class="mt-12 lg:grid lg:grid-cols-[2fr_1fr] lg:gap-x-12">
 	{/* Browsers restore form state on reload, which would not match the prerendered price. */}
-	<form autocomplete="off" class="grid gap-12" data-calculator-form>
-		<fieldset>
+	<form
+		autocomplete="off"
+		class="grid grid-cols-1 gap-12 noscript:hidden"
+		data-calculator-form
+	>
+		<fieldset class="min-w-0">
 			<legend class="calculator-legend">{calculator.typeLegend}</legend>
 			<div class="grid gap-3">
 				{services.map((service) => (
-					<label class="flex cursor-pointer items-center gap-4 border border-input p-4 transition-colors hover:border-foreground has-checked:border-accent has-checked:bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+					<label class="flex cursor-pointer items-center gap-[min(1rem,5vw)] rounded-xl border-2 border-input p-[min(1rem,5vw)] transition-colors hover:border-foreground has-checked:border-accent has-checked:bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
 						<input
 							type="radio"
 							name="service"
@@ -63,7 +72,7 @@ const clientTexts = toInlineJson({
 							data-label={service.data.title[locale]}
 							data-price={service.data.priceFrom}
 							data-estimable={service.data.isEstimable}
-							class="size-5 shrink-0 accent-accent outline-none max-lg:scroll-mb-48"
+							class="size-5 shrink-0 accent-accent outline-none not-short:max-lg:scroll-mb-32"
 						/>
 						<span class="flex flex-1 flex-wrap justify-between gap-x-4">
 							<span class="font-semibold">
@@ -78,7 +87,7 @@ const clientTexts = toInlineJson({
 			</div>
 		</fieldset>
 
-		<div class="grid gap-12" data-estimable-options>
+		<div class="grid grid-cols-1 gap-12" data-estimable-options>
 			<div>
 				<div class="flex items-baseline justify-between gap-4">
 					<label
@@ -106,7 +115,7 @@ const clientTexts = toInlineJson({
 					aria-describedby="page-count-hint"
 					data-price={subpage.data.price}
 					data-price-per-subpage={subpage.data.pricePerSubpage}
-					class="mt-2 max-lg:scroll-mb-48 h-11 w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+					class="mt-2 not-short:max-lg:scroll-mb-32 h-11 w-full cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
 				/>
 				<p class="mt-1">
 					+ {formatPrice(subpage.data.pricePerSubpage, locale)}{" "}
@@ -117,7 +126,7 @@ const clientTexts = toInlineJson({
 				</p>
 			</div>
 
-			<fieldset>
+			<fieldset class="min-w-0">
 				<legend class="calculator-legend">
 					{calculator.extrasLegend}
 				</legend>
@@ -131,7 +140,7 @@ const clientTexts = toInlineJson({
 								data-label={data.title[locale]}
 								data-price={data.price}
 								data-price-per-subpage={data.pricePerSubpage}
-								class="mt-0.5 max-lg:scroll-mb-48 size-5 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+								class="form-checkbox mt-[calc((1lh-1.5rem)/2-1px)] not-short:max-lg:scroll-mb-32"
 							/>
 							<span class="flex flex-1 flex-wrap justify-between gap-x-4">
 								<span class="font-semibold">
@@ -162,65 +171,76 @@ const clientTexts = toInlineJson({
 		</p>
 	</form>
 
+	<noscript>
+		<h2 class="text-2xl">{calculator.priceListTitle}</h2>
+		<dl class="mt-6">
+			{services.map(({ data }) => (
+				<div class="price-list-row">
+					<dt class="font-semibold">{data.title[locale]}</dt>
+					<dd>{priceFromLabel(data.priceFrom)}</dd>
+				</div>
+			))}
+			{extras.map(({ data }) => (
+				<div class="price-list-row">
+					<dt class="font-semibold">{data.title[locale]}</dt>
+					<dd>
+						{[
+							data.price > 0 && formatPrice(data.price, locale),
+							data.pricePerSubpage > 0 &&
+								`${formatPrice(data.pricePerSubpage, locale)} ${calculator.perSubpage}`,
+						]
+							.filter(Boolean)
+							.join(" + ")}
+					</dd>
+				</div>
+			))}
+		</dl>
+		<p class="mt-6 max-w-prose">{calculator.included}</p>
+	</noscript>
+
+	<ul class="mt-8 max-w-prose list-disc space-y-2 ps-5 text-muted marker:text-accent">
+		{/* On phones the bar with the price has no room for it. */}
+		<li data-range-note class="lg:hidden noscript:hidden">
+			{rangeNote}
+		</li>
+		{calculator.notes.map((note) => (
+			<li>{note}</li>
+		))}
+	</ul>
+
 	{/* On phones the price sticks to the bottom edge while the options scroll above it. The inputs
 	    have a scroll margin (scroll-mb) so that keyboard focus never ends up behind it. */}
-	<div class="sticky bottom-0 z-10 -mx-6 mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line bg-surface px-6 py-4 lg:top-[calc(var(--header-height)+1.5rem)] lg:bottom-auto lg:mx-0 lg:mt-0 lg:flex-col lg:items-start lg:self-start lg:border-t-0 lg:p-8">
-		<div>
+	<div class="not-short:sticky bottom-0 z-10 -mx-(--page-margin) mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface px-(--page-margin) py-3 noscript:hidden lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:py-4 lg:top-[calc(var(--header-height)+1.5rem)] lg:bottom-auto lg:mx-0 lg:mt-0 lg:flex-col lg:items-start lg:self-start lg:rounded-card lg:border-t-0 lg:p-8">
+		<div class="max-[22rem]:max-w-28">
 			<p id="estimate-label" class="text-muted">
 				{calculator.resultLabel}
 			</p>
 			<output
 				aria-labelledby="estimate-label"
 				data-estimate
-				class="block text-lg font-semibold text-accent font-stretch-expanded sm:text-xl"
+				class="block font-semibold text-accent font-stretch-expanded min-[22rem]:whitespace-nowrap sm:text-xl"
 			>
 				{formatPriceRange(initialRange, locale)}
 			</output>
+			<p data-range-note class="mt-3 text-muted max-lg:hidden">
+				{rangeNote}
+			</p>
 		</div>
-		<a href="#contact" class="button-primary lg:mt-4" data-send-estimate>
+		<a
+			href="#contact"
+			class="button-primary max-lg:max-w-max max-lg:grow max-lg:basis-28 max-sm:px-3 lg:mt-4"
+			data-send-estimate
+		>
 			{calculator.sendInquiry}
 		</a>
 	</div>
 </div>
 
-<noscript>
-	<h2 class="mt-12 text-2xl">{calculator.priceListTitle}</h2>
-	<dl class="mt-6">
-		{services.map(({ data }) => (
-			<div class="price-list-row">
-				<dt class="font-semibold">{data.title[locale]}</dt>
-				<dd>{priceFromLabel(data.priceFrom)}</dd>
-			</div>
-		))}
-		{extras.map(({ data }) => (
-			<div class="price-list-row">
-				<dt class="font-semibold">{data.title[locale]}</dt>
-				<dd>
-					{[
-						data.price > 0 && formatPrice(data.price, locale),
-						data.pricePerSubpage > 0 &&
-							`${formatPrice(data.pricePerSubpage, locale)} ${calculator.perSubpage}`,
-					]
-						.filter(Boolean)
-						.join(" + ")}
-				</dd>
-			</div>
-		))}
-	</dl>
-	<p class="mt-6 max-w-prose">{calculator.included}</p>
-</noscript>
-
-<ul class="mt-8 max-w-prose list-disc space-y-2 ps-5 text-muted marker:text-accent">
-	{calculator.notes.map((note) => (
-		<li>{note}</li>
-	))}
-</ul>
-
 <style>
 	@reference "../styles/global.css";
 
 	.calculator-legend {
-		@apply mb-4 text-xl font-semibold font-stretch-expanded;
+		@apply mb-4 text-[min(var(--text-xl),8vw)] font-semibold font-stretch-expanded;
 	}
 
 	.price-list-row {
@@ -270,6 +290,9 @@ const clientTexts = toInlineJson({
 		"[data-consultation-only]",
 		HTMLElement,
 	);
+	const rangeNotes =
+		document.querySelectorAll<HTMLElement>("[data-range-note]");
+	const selectionNote = requireElement("[data-selection-note]", HTMLElement);
 	const sendLink = requireElement("[data-send-estimate]", HTMLAnchorElement);
 	const serviceSelect = requireElement("#contact-service", HTMLSelectElement);
 	const messageField = requireElement(
@@ -337,6 +360,7 @@ const clientTexts = toInlineJson({
 		pageCountOutput.textContent = pageCountInput.value;
 		estimableOptions.hidden = !estimable;
 		consultationOnly.hidden = estimable;
+		for (const note of rangeNotes) note.hidden = !estimable;
 		sendLink.textContent = estimable
 			? texts.sendInquiry
 			: texts.arrangeConsultation;
@@ -372,6 +396,7 @@ const clientTexts = toInlineJson({
 			buildSummary(service),
 			summaryLabels,
 		);
+		selectionNote.hidden = !isEstimable(service);
 		// Setting the value moves the caret to the end, below the summary.
 		messageField.setSelectionRange(0, 0);
 		// The contact form clears a field's error on input, which scripted changes do not fire.
@@ -383,5 +408,9 @@ const clientTexts = toInlineJson({
 	form.addEventListener("input", render);
 	form.addEventListener("submit", (event) => event.preventDefault());
 	sendLink.addEventListener("click", prefillContactForm);
+	// The contact form empties itself once the message is sent.
+	messageField.form?.addEventListener("reset", () => {
+		selectionNote.hidden = true;
+	});
 	render();
 </script>

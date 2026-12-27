@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitLastWord, splitWords } from "./text";
+import { getNameFit, splitLastWord, splitWords } from "./text";
 
 describe("splitLastWord", () => {
 	it("splits a sentence before the last word", () => {
@@ -45,5 +45,33 @@ describe("splitWords", () => {
 
 	it("ignores extra spaces", () => {
 		expect(splitWords("  Časté   otázky ")).toEqual(["Časté", "otázky"]);
+	});
+});
+
+describe("getNameFit", () => {
+	it("measures the whole name and its widest word", () => {
+		const fit = getNameFit("Kavárna U Mlýna");
+		expect(fit["--name-width"]).toBeCloseTo(15.15);
+		expect(fit["--widest-word"]).toBeCloseTo(7.35);
+	});
+
+	it.each([
+		["KAVÁRNA", "Kavárna"],
+		["MAMMA MIA", "Mamma Mia"],
+		["Mamma", "Terra"],
+	])("counts %s as wider than %s", (wider, narrower) => {
+		expect(getNameFit(wider)["--name-width"]).toBeGreaterThan(
+			getNameFit(narrower)["--name-width"],
+		);
+		expect(getNameFit(wider)["--widest-word"]).toBeGreaterThan(
+			getNameFit(narrower)["--widest-word"],
+		);
+	});
+
+	it("never returns zero, which CSS could not divide by", () => {
+		expect(getNameFit("")).toEqual({
+			"--name-width": 1,
+			"--widest-word": 1,
+		});
 	});
 });

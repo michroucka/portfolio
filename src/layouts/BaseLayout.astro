@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import { getDictionary, type Locale } from "../i18n";
 import type { Page, RouteParams } from "../i18n/routes";
-import ThemeScript from "../components/ThemeScript.astro";
 import Seo from "../components/Seo.astro";
 import LogoSprite from "../components/LogoSprite.astro";
 import Header from "../components/Header.astro";
@@ -42,9 +41,8 @@ const dictionary = getDictionary(locale);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<!-- Before ThemeScript, which updates it to the active theme (dark = no-JS default). -->
+		<!-- Ink, the page background from global.css. -->
 		<meta name="theme-color" content="#0E0F11" />
-		<ThemeScript />
 		<!-- Both subsets: Czech headings above the fold need letters from latin-ext too. -->
 		{["latin", "latin-ext"].map((subset) => (
 			<link
@@ -84,8 +82,32 @@ const dictionary = getDictionary(locale);
 			<slot />
 		</main>
 		<Footer locale={locale} page={page} params={params} />
+		<div data-bottom-edge class="bottom-edge" aria-hidden="true"></div>
 	</body>
 </html>
+
+<style>
+	/* Safari (iOS 26 and later) ignores theme-color and colours the area behind its bottom bar by
+	   the fixed element at the edge. It reads the CSS colour again on every change only from an
+	   element that is lower than the window, but higher than 10 px. The mask hides the strip from
+	   people, Safari does not take it into account. Header.astro sets the colour.
+	   Source: LocalFrameView::fixedContainerEdges() in WebKit. */
+	.bottom-edge {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 30;
+		height: 12px;
+		pointer-events: none;
+		background-color: var(--theme-background);
+		mask-image: linear-gradient(transparent, transparent);
+	}
+
+	@media print {
+		.bottom-edge {
+			display: none;
+		}
+	}
+</style>
 
 <script>
 	// Smooth scrolling (global.css) is switched on only after load: the browser jumps to the

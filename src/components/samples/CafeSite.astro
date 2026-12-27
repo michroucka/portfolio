@@ -1,0 +1,206 @@
+---
+import { Image } from "astro:assets";
+import cafe from "../../assets/samples/cafe.webp";
+import type { Dictionary } from "../../i18n/cs";
+import SampleName from "./SampleName.astro";
+
+interface Props {
+	texts: Dictionary["samples"]["cafe"];
+	sizes: string;
+}
+
+const { texts, sizes } = Astro.props;
+---
+
+<div class="site">
+	<Image src={cafe} alt="" widths={[600, 1000, 1800]} sizes={sizes} />
+	<div class="bar">
+		<span class="tagline">{texts.tagline}</span>
+		{texts.links.map((link) => (
+			<span class="link">{link}</span>
+		))}
+		<span class="cta">{texts.cta}</span>
+	</div>
+	<div class="name">
+		<SampleName default={texts.name} />
+	</div>
+	<div class="menu">
+		{texts.menu.map(({ item, price }) => (
+			<p>
+				<span>{item}</span>
+				<span>{price}</span>
+			</p>
+		))}
+	</div>
+</div>
+
+<style>
+	.site {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		padding: 2.4cqw 3.4cqw 2.6cqw;
+		font-size: 1.6cqw;
+		line-height: 1.35;
+		color: #ffe9cf;
+		background-color: #2a120b;
+	}
+
+	.site > :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 30%;
+	}
+
+	/* Keeps the text readable without dimming the whole photo. */
+	.site::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			rgb(32 12 6 / 0.72),
+			rgb(32 12 6 / 0) 26% 38%,
+			rgb(32 12 6 / 0.9) 84%
+		);
+	}
+
+	.bar,
+	.name,
+	.menu {
+		position: relative;
+		z-index: 1;
+	}
+
+	.bar {
+		display: flex;
+		gap: 3cqw;
+		align-items: center;
+		font-weight: 600;
+	}
+
+	.tagline {
+		margin-right: auto;
+		font-family: "Gloock", serif;
+		font-size: 2.2cqw;
+		font-weight: 400;
+	}
+
+	.cta {
+		padding: 0.9cqw 2cqw;
+		white-space: nowrap;
+		color: #2a120b;
+		background-color: #ffe9cf;
+		border-radius: 99cqw;
+	}
+
+	.name {
+		margin-top: auto;
+	}
+
+	.name :global(b) {
+		display: block;
+		font-family: "Gloock", serif;
+		font-size: min(19cqw, 176cqw / var(--name-width));
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		white-space: nowrap;
+	}
+
+	.menu {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.2cqw;
+		margin-top: 1.6cqw;
+	}
+
+	.menu > p {
+		display: flex;
+		justify-content: space-between;
+		padding: 1cqw 1.5cqw;
+		background-color: rgb(255 233 207 / 0.16);
+		border-radius: 1cqw;
+	}
+
+	/* The photo fills the top under the camera and the name stands on its lower, darkened edge. */
+	@container (orientation: portrait) {
+		.site {
+			padding: 0 6cqw 8cqw;
+			font-size: 4.6cqw;
+		}
+
+		.site > :global(img) {
+			height: 135cqw;
+			object-position: 21% 50%;
+		}
+
+		.site::after {
+			background: linear-gradient(
+				rgb(42 18 11 / 0.45),
+				rgb(42 18 11 / 0) 24cqw 62cqw,
+				rgb(42 18 11 / 0.85) 105cqw,
+				#2a120b 134cqw
+			);
+		}
+
+		.bar {
+			display: contents;
+		}
+
+		.bar > .link {
+			display: none;
+		}
+
+		.name {
+			order: 1;
+			margin-top: auto;
+		}
+
+		.name :global(b) {
+			font-size: min(
+				25cqw,
+				166cqw / var(--widest-word),
+				330cqw / var(--name-width)
+			);
+			line-height: 0.95;
+			text-wrap: balance;
+			white-space: normal;
+		}
+
+		.tagline {
+			position: relative;
+			z-index: 1;
+			order: 2;
+			margin-top: 3cqw;
+			font-size: 5.8cqw;
+		}
+
+		.menu {
+			order: 3;
+			grid-template-columns: 1fr;
+			gap: 0;
+			margin-top: 4cqw;
+		}
+
+		.menu > p {
+			padding: 1.9cqw 0;
+			background: none;
+			border-top: 1px solid rgb(255 233 207 / 0.22);
+			border-radius: 0;
+		}
+
+		.cta {
+			position: relative;
+			z-index: 1;
+			order: 4;
+			margin-top: 4cqw;
+			padding: 3.8cqw;
+			font-weight: 600;
+			text-align: center;
+		}
+	}
+</style>

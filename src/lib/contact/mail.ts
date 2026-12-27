@@ -27,6 +27,17 @@ export interface ContactEmailAddresses {
 
 export type SendResult = { ok: true } | { ok: false };
 
+// The links are hidden in the form until the visitor asks for the design, so without it they
+// are only a leftover.
+function designDetails(inquiry: ContactInput): (string | undefined)[] {
+	if (!inquiry.wantsDesign) return [];
+	return [
+		"Chce návrh úvodní stránky zdarma",
+		inquiry.currentWebsite && `Současný web: ${inquiry.currentWebsite}`,
+		inquiry.likedWebsites && `Líbí se: ${inquiry.likedWebsites}`,
+	];
+}
+
 // Plain text only: the visitor's input never ends up in HTML markup.
 export function buildContactEmail(
 	inquiry: ContactInput,
@@ -38,6 +49,7 @@ export function buildContactEmail(
 		`E-mail: ${inquiry.email}`,
 		inquiry.phone && `Telefon: ${inquiry.phone}`,
 		`Služba: ${serviceLabel}`,
+		...designDetails(inquiry),
 	].filter(Boolean);
 
 	return {

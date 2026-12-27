@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import phoneScreen from "../../assets/projects/caretracker/screens/mobile.png";
+import overview from "../../assets/projects/caretracker/screens/performed-tasks.png";
+import { getDictionary, type Locale } from "../../i18n";
+import { getPath } from "../../i18n/routes";
+import Phone from "../devices/Phone.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { careTracker } = getDictionary(locale);
+const project = await getEntry("projects", `${locale}/caretracker`);
+if (!project?.data.demoUrl) {
+	throw new Error(
+		`Project caretracker has no ${locale} version with a demoUrl`,
+	);
+}
+---
+
+<section
+	data-field="violet"
+	aria-labelledby="caretracker-title"
+	class="full-bleed section-space"
+>
+	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-[clamp(2rem,4vw,4rem)]">
+		<div data-reveal>
+			<h2 id="caretracker-title" class="text-title">
+				{careTracker.title}
+			</h2>
+			<p class="mt-5 max-w-[45ch] text-lead">{careTracker.text}</p>
+			<p class="mt-4 max-w-[45ch]">{careTracker.note}</p>
+			<div class="mt-7 flex flex-wrap gap-3">
+				<a
+					href={project.data.demoUrl}
+					target="_blank"
+					rel="noopener"
+					class="button-light"
+				>
+					{careTracker.demoCta}
+				</a>
+				<a
+					href={getPath("project", locale, { slug: "caretracker" })}
+					class="button-secondary"
+				>
+					{careTracker.storyCta}
+				</a>
+			</div>
+		</div>
+		<div data-reveal class="screens">
+			<Image
+				src={overview}
+				alt={careTracker.overviewAlt}
+				widths={[800, 1300, 1900]}
+				sizes="(min-width: 1024px) 1150px, 170vw"
+				class="overview"
+			/>
+			<div role="img" aria-label={careTracker.phoneAlt} class="phone">
+				<Phone screenColor="#f8f5fb">
+					<Image
+						src={phoneScreen}
+						alt=""
+						widths={[300, 600]}
+						sizes="(min-width: 1024px) 240px, 40vw"
+					/>
+				</Phone>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.screens {
+		position: relative;
+		/* Room for the phone, which hangs over the left and bottom edge of the overview. */
+		padding: 0 0 2.5rem 20%;
+	}
+
+	/* Runs off the right edge of the window, so the rows stay large enough to read. */
+	.overview {
+		width: auto;
+		max-width: none;
+		height: clamp(18rem, 48vw, 36rem);
+		border-radius: 0.875rem;
+	}
+
+	.phone {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: clamp(8.5rem, 24vw, 15rem);
+	}
+</style>

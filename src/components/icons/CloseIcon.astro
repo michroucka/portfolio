@@ -1,6 +1,5 @@
 ---
-// The close state of MenuIcon without its morph, for buttons that only ever close
-// (the menu's open/close toggle keeps MenuIcon). Decorative: the parent must provide the accessible name.
+// Decorative: the parent must provide the accessible name.
 interface Props {
 	class?: string;
 	size?: string;
@@ -19,7 +18,7 @@ const { class: className, size = "1em" } = Astro.props;
 	focusable="false"
 	class={className}
 >
-	<!-- Same 238 × 32 bars crossing at the icon centre as the folded MenuIcon -->
+	<!-- Two 238 × 32 bars crossing at the icon centre -->
 	<rect
 		x="9"
 		y="112"

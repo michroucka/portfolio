@@ -5,7 +5,8 @@ import type { ContactInput } from "./schema";
 
 export type ContactErrorKey = keyof Dictionary["contact"]["form"]["errors"];
 
-export type ContactField = keyof ContactInput;
+// The checkbox has no wrong value a visitor could correct.
+export type ContactField = Exclude<keyof ContactInput, "wantsDesign">;
 
 export type FieldErrorKeys = Partial<Record<ContactField, ContactErrorKey>>;
 
@@ -22,6 +23,8 @@ const errorKeyByField: Record<ContactField, (code: string) => ContactErrorKey> =
 		phone: () => "invalidPhone",
 		service: () => "invalidService",
 		message: lengthErrorKey,
+		currentWebsite: lengthErrorKey,
+		likedWebsites: lengthErrorKey,
 	};
 
 function isContactField(field: PropertyKey | undefined): field is ContactField {

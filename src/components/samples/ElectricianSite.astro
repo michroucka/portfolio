@@ -1,0 +1,209 @@
+---
+import { Image } from "astro:assets";
+import electrician from "../../assets/samples/electrician.webp";
+import type { Dictionary } from "../../i18n/cs";
+import SampleName from "./SampleName.astro";
+
+interface Props {
+	texts: Dictionary["samples"]["electrician"];
+	sizes: string;
+}
+
+const { texts, sizes } = Astro.props;
+---
+
+<div class="site">
+	<div class="bar">
+		<svg viewBox="0 0 24 24" fill="currentColor">
+			<path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.4h-6.6z"></path>
+		</svg>
+		<SampleName default={texts.name} />
+		<span class="hours">{texts.hours}</span>
+		<span class="cta">{texts.cta}</span>
+	</div>
+	<p class="headline">{texts.headline}</p>
+	<span class="cta">{texts.cta}</span>
+	<div class="photo">
+		<Image
+			src={electrician}
+			alt=""
+			widths={[300, 600, 1200]}
+			sizes={sizes}
+		/>
+	</div>
+	<div class="services">
+		{texts.services.map(({ title, text }) => (
+			<p>
+				<strong>{title}</strong>
+				{text}
+			</p>
+		))}
+	</div>
+</div>
+
+<style>
+	.site {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-template:
+			"bar bar" auto
+			"headline headline" auto
+			"photo services" 1fr / 1.62fr 1fr;
+		gap: 1.5cqw;
+		padding: 2cqw 2.6cqw 2.6cqw;
+		font-size: 1.55cqw;
+		line-height: 1.35;
+		color: #111;
+		background-color: #ffd60a;
+	}
+
+	.site :global(b),
+	.headline,
+	.cta,
+	strong {
+		font-family: "Barlow Condensed", sans-serif;
+		font-weight: 700;
+	}
+
+	.bar {
+		grid-area: bar;
+		display: flex;
+		gap: 1.2cqw;
+		align-items: center;
+	}
+
+	.bar > svg {
+		flex: none;
+		width: 4.2cqw;
+		padding: 0.8cqw;
+		color: #ffd60a;
+		background-color: #111;
+		border-radius: 50%;
+	}
+
+	.bar :global(b) {
+		margin-right: auto;
+		font-size: 2.9cqw;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+
+	.hours {
+		margin-right: 1.5cqw;
+		font-weight: 600;
+	}
+
+	.cta {
+		padding: 1cqw 2.2cqw;
+		font-size: 2.3cqw;
+		line-height: 1;
+		white-space: nowrap;
+		color: #ffd60a;
+		background-color: #111;
+		border-radius: 99cqw;
+	}
+
+	.site > .cta {
+		display: none;
+	}
+
+	.headline {
+		grid-area: headline;
+		font-size: 11.4cqw;
+		line-height: 0.92;
+		letter-spacing: -0.015em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.photo {
+		grid-area: photo;
+		min-height: 0;
+	}
+
+	.photo > :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 0 62%;
+		border-radius: 2cqw;
+	}
+
+	.services {
+		grid-area: services;
+		display: grid;
+		align-content: space-evenly;
+		padding: 1.4cqw 2.6cqw;
+		background-color: #fff;
+		border-radius: 2cqw;
+	}
+
+	strong {
+		display: block;
+		font-size: 3.5cqw;
+		line-height: 1.1;
+	}
+
+	@container (orientation: portrait) {
+		.site {
+			grid-template:
+				"bar" auto
+				"headline" auto
+				"cta" auto
+				"photo" 1fr
+				"services" auto / 1fr;
+			gap: 4cqw;
+			padding: 15cqw 5cqw 7cqw;
+			font-size: 4.2cqw;
+		}
+
+		.bar {
+			gap: 3cqw;
+		}
+
+		.bar > svg {
+			width: 11cqw;
+			padding: 2.2cqw;
+		}
+
+		.bar :global(b) {
+			font-size: 7.6cqw;
+		}
+
+		.hours,
+		.bar > .cta {
+			display: none;
+		}
+
+		.headline {
+			font-size: 21cqw;
+			line-height: 0.88;
+			white-space: normal;
+		}
+
+		.site > .cta {
+			display: block;
+			grid-area: cta;
+			padding: 4.6cqw;
+			font-size: 8.4cqw;
+			text-align: center;
+		}
+
+		.photo > :global(img) {
+			object-position: 22% 50%;
+			border-radius: 6cqw;
+		}
+
+		.services {
+			gap: 3cqw;
+			padding: 5cqw 6cqw;
+			border-radius: 6cqw;
+		}
+
+		strong {
+			font-size: 7.6cqw;
+		}
+	}
+</style>

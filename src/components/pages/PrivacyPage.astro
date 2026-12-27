@@ -24,7 +24,7 @@ const dataProtectionOfficeUrl =
 >
 	<article class="py-16 md:py-24">
 		<header>
-			<h1 class="max-w-[20ch] text-4xl md:text-5xl">{privacy.title}</h1>
+			<h1 class="max-w-[20ch] text-display">{privacy.title}</h1>
 			<p class="mt-6 text-muted">{privacy.updated}</p>
 		</header>
 
@@ -44,7 +44,9 @@ const dataProtectionOfficeUrl =
 					</>
 				)}
 				<br />
-				<a href={emailLink}>{email}</a>
+				<a href={emailLink} class="wrap-anywhere">
+					{email}
+				</a>
 			</p>
 
 			<h2>{privacy.dataTitle}</h2>
@@ -70,7 +72,11 @@ const dataProtectionOfficeUrl =
 
 			<h2>{privacy.rightsTitle}</h2>
 			<p>
-				{privacy.rightsText} <a href={emailLink}>{email}</a>.
+				{privacy.rightsText}{" "}
+				<a href={emailLink} class="wrap-anywhere">
+					{email}
+				</a>
+				.
 			</p>
 			<p>
 				{privacy.complaintBefore}

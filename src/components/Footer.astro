@@ -3,11 +3,9 @@ import { getDictionary, type Locale } from "../i18n";
 import { getPath, type Page, type RouteParams } from "../i18n/routes";
 import { getSectionHref } from "../lib/sections";
 import { pageContainer, siteDetails, telHref } from "../lib/site";
-import Arrow from "./icons/Arrow.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
 import ProfileLinks from "./ProfileLinks.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
 	locale: Locale;
@@ -22,96 +20,67 @@ const { email, phone, legal, name, launchYear } = siteDetails;
 // ≥ 44 px touch target without affecting layout: padding cancelled by an equal negative margin.
 const linkClasses =
 	"inline-block py-3 -my-3 hover:text-foreground link-underline";
-const columnHeadingClasses = "project-fact-label";
+const contactClasses =
+	"inline-block py-2 text-heading font-bold tracking-[-0.01em] wrap-anywhere font-stretch-[112%] link-underline";
 ---
 
-<footer class="bg-surface">
-	<div class={`${pageContainer} pt-12 pb-8 md:pt-16`}>
-		<!-- Below lg: brand on top, contact and profiles side by side from the left; profiles wrap
-		     below when the row is too narrow. lg: the wrapper dissolves (contents), so brand,
-		     contact and profiles become the three grid columns. -->
-		<div class="grid gap-10 lg:grid-cols-[2fr_1fr_1fr] lg:gap-16">
+<footer>
+	<div class={`${pageContainer} pt-[calc(var(--section-space)*0.75)] pb-8`}>
+		<div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-[clamp(2rem,6vw,6rem)]">
 			<div>
-				<Logo class="w-60" />
-				<p class="mt-6 max-w-xs text-lg text-muted">
+				<Logo class="w-64 max-w-full md:w-72" />
+				<p class="mt-6 max-w-[30ch] text-lead">
 					{dictionary.footer.tagline}
 				</p>
+				<ProfileLinks class="mt-8" />
 			</div>
 
-			<div class="flex flex-wrap gap-x-16 gap-y-10 lg:contents">
-				<section aria-labelledby="footer-contact">
-					<p id="footer-contact" class={columnHeadingClasses}>
-						{dictionary.footer.contactHeading}
-					</p>
-					<ul class="mt-4 flex flex-col items-start gap-2">
+			<section aria-labelledby="footer-contact">
+				<h2 id="footer-contact" class="sr-only">
+					{dictionary.footer.contactHeading}
+				</h2>
+				<ul class="flex flex-col items-start gap-1">
+					<li>
+						<a href={`mailto:${email}`} class={contactClasses}>
+							{email}
+						</a>
+					</li>
+					{phone && (
 						<li>
-							<a href={`mailto:${email}`} class={linkClasses}>
-								{email}
+							<a href={telHref(phone)} class={contactClasses}>
+								{phone}
 							</a>
 						</li>
-						{phone && (
-							<li>
-								<a
-									href={telHref(phone)}
-									class:list={[
-										linkClasses,
-										"whitespace-nowrap",
-									]}
-								>
-									{phone}
-								</a>
-							</li>
-						)}
-						<li class="text-muted">{dictionary.footer.region}</li>
-					</ul>
-					<a
-						href={getSectionHref("contact", locale)}
-						class="group mt-6 inline-flex items-center gap-2 py-3 -mb-3 font-semibold font-stretch-expanded"
-					>
-						<span class="link-underline">
-							{dictionary.footer.writeMessage}
-						</span>
-						<Arrow
-							direction="right"
-							class="size-4 motion-safe:transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1"
-						/>
-					</a>
-				</section>
-
-				<section aria-labelledby="footer-profiles">
-					<p id="footer-profiles" class={columnHeadingClasses}>
-						{dictionary.footer.profilesHeading}
-					</p>
-					<ProfileLinks class="mt-4" />
-				</section>
-			</div>
+					)}
+				</ul>
+				<p class="mt-3 text-muted">{dictionary.footer.region}</p>
+				<a
+					href={getSectionHref("contact", locale)}
+					class="button-secondary mt-7"
+				>
+					{dictionary.footer.writeMessage}
+				</a>
+			</section>
 		</div>
 
-		<!-- Mobile: settings first (controls), then ©, privacy and the legal details.
+		<!-- Mobile: language first, then ©, privacy and the legal details.
 		     md: identification on the left – © and privacy on one row, legal details below –
-		     and the settings on the right. -->
-		<div class="mt-12 flex flex-col gap-6 text-muted md:flex-row md:items-start md:justify-between">
-			<div class="flex items-center gap-6 md:order-last">
-				<!-- Negative margins cancel the switcher links' padding, so "CS" starts at the content edge. -->
+		     and the language on the right. -->
+		<div class="mt-[calc(var(--section-space)*0.75)] flex flex-col gap-6 text-muted md:flex-row md:items-center md:justify-between">
+			<div class="md:order-last">
 				{page && (
 					<LanguageSwitcher
 						locale={locale}
 						page={page}
 						params={params}
-						class="-ml-3 -my-2 font-semibold font-stretch-expanded md:-mx-2"
+						class="-ml-3 font-semibold md:-mr-2 md:ml-0"
 						landmark={false}
 					/>
 				)}
-				<!-- p-3 -m-3: ≥ 44 px touch target, the icon stays put (at the content edge on desktop) -->
-				<ThemeToggle
-					label={dictionary.footer.lightThemeToggle}
-					class="p-3 -m-3 noscript:hidden hover:text-foreground motion-safe:transition-colors"
-					size="2em"
-				/>
 			</div>
 
 			<div class="flex flex-col items-start gap-4">
-				<div class="flex flex-col items-start gap-4 font-semibold font-stretch-expanded md:flex-row md:gap-8">
+				<div class="flex flex-col items-start gap-4 md:flex-row md:gap-8">
 					<p>
 						© {launchYear} {name}
 					</p>

@@ -4,7 +4,6 @@ import { type Page, type RouteParams, getPath } from "../i18n/routes";
 import Logo from "./Logo.astro";
 import { getSectionHref, sections } from "../lib/sections";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
-import MenuIcon from "./icons/MenuIcon.astro";
 import { pageContainer } from "../lib/site";
 
 interface Props {
@@ -17,56 +16,69 @@ const { locale, page, params } = Astro.props;
 const homePath = getPath("home", locale);
 const dictionary = getDictionary(locale);
 // Shared by the header and the mobile menu's top row – the menu and close buttons must line up exactly.
-const headerClasses = `${pageContainer} min-h-(--header-height) py-2 lg:py-4 flex items-center justify-between`;
-const logoClasses = "w-56 lg:w-60";
+const headerClasses = `${pageContainer} min-h-(--header-height) flex items-center justify-between`;
+// Gives way to the menu button when the visitor enlarges the text.
+const logoClasses = "w-[min(14rem,100vw-2*var(--page-margin)-3.5rem)] lg:w-60";
 const menuButtonClasses =
-	"block lg:hidden noscript:hidden p-4 -mr-[calc(1rem+0.16em)]";
-const menuIconSize = "1.75em";
+	"-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full lg:hidden noscript:hidden";
 ---
 
-<!-- Full-width sticky bar; the content row inside keeps to the page container. Once the page scrolls,
-     the script sets data-floating: the bar turns transparent and a pill fades in behind the row. -->
-<header data-site-header class="sticky top-0 z-40 bg-background">
-	<div class:list={["header-row", headerClasses]}>
-		<a href={homePath} class="py-2.5">
+<header
+	data-header
+	class="sticky top-0 z-40 bg-background noscript:max-lg:static print:static"
+>
+	<div
+		class:list={[
+			headerClasses,
+			"lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8",
+		]}
+	>
+		<a href={homePath} class="justify-self-start py-2.5">
 			<Logo class={logoClasses} />
 		</a>
 
-		<div class="hidden lg:flex items-center gap-6 xl:gap-9">
-			<nav
-				aria-label={dictionary.header.navigation}
-				class="relative flex items-center gap-6 whitespace-nowrap text-base font-stretch-expanded font-semibold xl:gap-9 xl:text-nav"
-			>
+		<nav
+			aria-label={dictionary.header.navigation}
+			class="col-span-2 hidden grid-cols-subgrid items-center font-semibold whitespace-nowrap font-stretch-[112%] lg:grid"
+		>
+			<div class="relative flex gap-5 xl:gap-10">
 				<span
 					aria-hidden="true"
 					data-section-dot
-					class="section-dot bg-accent"
+					class="section-dot"
 				></span>
-				{sections.map((section) => (
-					<a
-						href={getSectionHref(section, locale)}
-						data-section-link={section}
-						class={
-							section === "contact"
-								? "button-primary min-h-10 px-5 py-1.5"
-								: "link-underline"
-						}
-					>
-						{dictionary.nav[section]}
-					</a>
-				))}
-			</nav>
-
-			{page && (
-				<LanguageSwitcher
-					locale={locale}
-					page={page}
-					params={params}
-					otherOnly
-					class="-mx-2 text-sm"
-				/>
-			)}
-		</div>
+				{sections
+					.filter((section) => section !== "contact")
+					.map((section) => (
+						<a
+							href={getSectionHref(section, locale)}
+							data-section-link={section}
+							class="nav-link link-underline"
+						>
+							{dictionary.nav[section]}
+						</a>
+					))}
+			</div>
+			<div class="flex items-center gap-3 justify-self-end xl:gap-5">
+				{page && (
+					<LanguageSwitcher
+						locale={locale}
+						page={page}
+						params={params}
+						otherOnly
+						landmark={false}
+						class="text-[0.8125rem]"
+					/>
+				)}
+				<a
+					href={getSectionHref("contact", locale)}
+					data-section-link="contact"
+					class="button-primary min-h-11 px-5.5 py-1.5"
+				>
+					{dictionary.nav.contact}
+				</a>
+			</div>
+		</nav>
 
 		<button
 			type="button"
@@ -76,7 +88,9 @@ const menuIconSize = "1.75em";
 			aria-expanded="false"
 			class={menuButtonClasses}
 		>
-			<MenuIcon size={menuIconSize} />
+			<span aria-hidden="true" class="menu-mark">
+				<span></span>
+			</span>
 		</button>
 	</div>
 
@@ -95,15 +109,13 @@ const menuIconSize = "1.75em";
 		))}
 	</nav>
 
-	<!-- On close the dialog loses [open] immediately but stays visible for the transition (allow-discrete),
-	     so its position and layout must not depend on [open] (fixed inset-0, flex-col always) – only display (open:flex). -->
 	<dialog
 		data-menu
 		tabindex="-1"
 		aria-label={dictionary.header.menu}
-		class="fixed inset-0 outline-none open:flex flex-col w-full h-dvh bg-background text-foreground border-0 p-0 m-0 max-w-none max-h-none"
+		class="fixed inset-x-0 top-0 bottom-auto open:block w-full h-auto max-w-none max-h-dvh overflow-y-auto m-0 border-0 p-0 text-foreground outline-none"
 	>
-		<div class:list={["menu-row", headerClasses]}>
+		<div class={headerClasses}>
 			<a href={homePath} class="py-2.5">
 				<Logo class={logoClasses} />
 			</a>
@@ -113,135 +125,55 @@ const menuIconSize = "1.75em";
 				aria-label={dictionary.header.menuClose}
 				class={menuButtonClasses}
 			>
-				<MenuIcon size={menuIconSize} morphOnDialogOpen />
+				<span aria-hidden="true" class="menu-mark">
+					<span></span>
+				</span>
 			</button>
 		</div>
 		<nav
 			aria-label={dictionary.header.navigation}
-			class:list={[
-				"flex flex-col text-lg font-stretch-expanded font-semibold",
-				pageContainer,
-			]}
+			class:list={["pt-3 pb-7 short:pt-0 short:pb-4", pageContainer]}
 		>
-			{sections.map((section, index) => (
+			<div class="flex flex-col items-start">
+				{sections
+					.filter((section) => section !== "contact")
+					.map((section, index) => (
+						<a
+							href={getSectionHref(section, locale)}
+							data-menu-link={section}
+							style={{ "--index": index }}
+							class="menu-link py-2.5 short:py-2 leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-expanded"
+						>
+							{dictionary.nav[section]}
+						</a>
+					))}
+			</div>
+			<div class="mt-6 flex items-center justify-between short:mt-3">
 				<a
-					href={getSectionHref(section, locale)}
-					style={{ "--index": index }}
-					class="flex items-center justify-between py-4"
+					href={getSectionHref("contact", locale)}
+					class="button-primary"
 				>
-					{dictionary.nav[section]}
-					<span aria-hidden="true" class="text-xl">
-						›
-					</span>
+					{dictionary.nav.contact}
 				</a>
-			))}
+				{page && (
+					<LanguageSwitcher
+						locale={locale}
+						page={page}
+						params={params}
+						otherOnly
+						landmark={false}
+						class="-mr-3 text-lead font-semibold font-stretch-[112%]"
+					/>
+				)}
+			</div>
 		</nav>
-		{page && (
-			<LanguageSwitcher
-				locale={locale}
-				page={page}
-				params={params}
-				class="mt-auto ms-auto pr-3 pb-8"
-			/>
-		)}
 	</dialog>
 </header>
 
 <style>
-	.header-row {
-		position: relative;
-	}
-
-	.header-row::before {
-		content: "";
-		position: absolute;
-		inset: 0.375rem 0.5rem;
-		z-index: -1;
-		border-radius: 999px;
-		background-color: color-mix(
-			in srgb,
-			var(--theme-surface) 82%,
-			transparent
-		);
-		backdrop-filter: blur(12px);
-		/* Keeps the pill apart from the service cards, which share its colour. */
-		box-shadow: 0 0.375rem 1.5rem -0.25rem var(--theme-shadow);
-		opacity: 0;
-	}
-
-	/* Room between the pill's rounded ends and its content. Wide screens have space for the pill to
-	   reach outside the page container; narrower ones move the content inwards instead. The menu's
-	   top row moves along, so the open and close buttons still line up. Below 22.5rem the logo and
-	   the button need the full width. */
-	@media (width >= 84rem) {
-		.header-row::before {
-			inset-inline: -0.5rem;
-		}
-	}
-
-	@media (22.5rem <= width < 84rem) {
-		[data-floating] .header-row,
-		[data-floating] .menu-row {
-			padding-inline: 2rem;
-		}
-	}
-
-	/* Beside the pill the page shows through, so it must stay clickable there. */
-	[data-floating] {
-		background-color: transparent;
-		pointer-events: none;
-	}
-
-	[data-floating] .header-row,
-	dialog[data-menu] {
-		pointer-events: auto;
-	}
-
-	[data-floating] .header-row::before {
-		opacity: 1;
-	}
-
-	/* A dark screenshot under the light pill (or a light one under the dark pill) shows through and
-	   takes the muted colour of the other language below 4.5 : 1. */
-	[data-floating]
-		.header-row
-		:global(a[hreflang]:not([aria-current], :hover)) {
-		color: color-mix(
-			in srgb,
-			var(--theme-foreground) 65%,
-			var(--theme-muted)
-		);
-	}
-
-	/* Sits in the gap before the link; the script moves it with --dot-x. */
-	.section-dot {
-		position: absolute;
-		top: calc(50% - 0.1875rem);
-		left: 0;
-		width: 0.375rem;
-		height: 0.375rem;
-		border-radius: 50%;
-		translate: calc(var(--dot-x, 0px) - 0.8125rem) 0;
-		opacity: 0;
-	}
-
-	.section-dot[data-visible] {
-		opacity: 1;
-	}
-
 	@media (prefers-reduced-motion: no-preference) {
-		.header-row {
-			transition: padding-inline var(--default-transition-duration)
-				var(--default-transition-timing-function);
-		}
-
-		.header-row::before {
-			transition: opacity var(--default-transition-duration)
-				var(--default-transition-timing-function);
-		}
-
-		.section-dot {
-			transition-property: opacity, translate;
+		[data-header] {
+			transition-property: background-color, color;
 			transition-duration: var(--default-transition-duration);
 			transition-timing-function: var(
 				--default-transition-timing-function
@@ -249,31 +181,187 @@ const menuIconSize = "1.75em";
 		}
 	}
 
-	/* Forced colours drop the shadow and paint the dot in the page colour. */
-	@media (forced-colors: active) {
-		.header-row::before {
-			border: 1px solid CanvasText;
-			background-color: Canvas;
+	/* The links inherit the colour while the header fades it. With a fade of their own on top
+	   they would finish long after the rest of the header. */
+	.nav-link {
+		transition-property: background-size;
+	}
+
+	/* The full stop of the logo marks the section the visitor is reading. The script moves it with
+	   --dot-x to the end of the link. The span is a line of text like the links next to it, so
+	   the dot inside stands on their baseline. */
+	.section-dot {
+		position: absolute;
+		top: 0;
+		left: 0;
+		translate: calc(var(--dot-x, 0px) + var(--dot-gap, 0.15em)) 0;
+		opacity: 0;
+	}
+
+	.section-dot::after {
+		content: "";
+		display: inline-block;
+		/* Whole pixels, a fraction would be rounded to an oval at some positions. */
+		width: 0.3125rem;
+		height: 0.3125rem;
+		background-color: var(--theme-accent);
+		border-radius: 50%;
+	}
+
+	.section-dot[data-visible] {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.section-dot,
+		.section-dot::after {
+			transition-property: opacity, background-color;
+			transition-duration: var(--default-transition-duration);
+			transition-timing-function: var(
+				--default-transition-timing-function
+			);
 		}
 
-		.section-dot {
+		/* Only a visible dot slides, a hidden one appears right at its link. */
+		.section-dot[data-visible] {
+			transition-property: opacity, translate;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.section-dot::after {
 			background-color: CanvasText;
 		}
 	}
 
-	:global(html:has(dialog[open])) {
+	/* Three dots, the last one from the logo. In the open menu the outer two meet in a cross. */
+	.menu-mark {
+		position: relative;
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	.menu-mark > span,
+	.menu-mark::before,
+	.menu-mark::after {
+		position: absolute;
+		inset: 0;
+		width: 0.4rem;
+		height: 0.4rem;
+		margin: auto;
+		background-color: var(--theme-foreground);
+		border-radius: 1rem;
+	}
+
+	.menu-mark::before,
+	.menu-mark::after {
+		content: "";
+	}
+
+	.menu-mark::before {
+		translate: -0.625rem 0;
+	}
+
+	.menu-mark::after {
+		translate: 0.625rem 0;
+		background-color: var(--theme-accent);
+	}
+
+	dialog[open]:not([data-closing]) .menu-mark > span {
+		scale: 0;
+	}
+
+	dialog[open]:not([data-closing]) .menu-mark::before,
+	dialog[open]:not([data-closing]) .menu-mark::after {
+		width: 1.5rem;
+		height: 0.2rem;
+		translate: 0 0;
+		rotate: 45deg;
+		background-color: var(--theme-foreground);
+	}
+
+	dialog[open]:not([data-closing]) .menu-mark::after {
+		rotate: -45deg;
+	}
+
+	@starting-style {
+		dialog[open]:not([data-closing]) .menu-mark > span {
+			scale: 1;
+		}
+
+		dialog[open]:not([data-closing]) .menu-mark::before,
+		dialog[open]:not([data-closing]) .menu-mark::after {
+			width: 0.4rem;
+			height: 0.4rem;
+			rotate: 0deg;
+		}
+
+		dialog[open]:not([data-closing]) .menu-mark::before {
+			translate: -0.625rem 0;
+		}
+
+		dialog[open]:not([data-closing]) .menu-mark::after {
+			translate: 0.625rem 0;
+			background-color: var(--theme-accent);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.menu-mark > span,
+		.menu-mark::before,
+		.menu-mark::after {
+			transition-property:
+				width, height, translate, rotate, scale, background-color;
+			transition-duration: 300ms;
+			transition-timing-function: var(
+				--default-transition-timing-function
+			);
+		}
+	}
+
+	@media (forced-colors: active) {
+		.menu-mark > span,
+		.menu-mark::before,
+		.menu-mark::after,
+		dialog[open]:not([data-closing]) .menu-mark::before,
+		dialog[open]:not([data-closing]) .menu-mark::after {
+			background-color: ButtonText;
+		}
+	}
+
+	:global(html:has(dialog[open]:not([data-closing]))) {
 		overflow: hidden;
 	}
 
-	/* h-dvh ends above Safari's floating toolbar on iOS, but the page still renders beneath it,
-	   so the page would show through the strip below the dialog. The backdrop covers the whole
-	   viewport and hides it; it fades with the dialog so the opening transition stays the same. */
-	dialog[data-menu]::backdrop {
-		background-color: var(--theme-background);
+	/* Limited by the height too, so that everything fits a low screen. */
+	.menu-link {
+		font-size: min(clamp(1.75rem, 8.5vw, 2.75rem), 8svh);
 	}
 
-	dialog[data-menu],
+	.menu-link[aria-current]::after {
+		content: "";
+		display: inline-block;
+		width: 0.23em;
+		height: 0.23em;
+		margin-left: 0.065em;
+		background-color: var(--theme-accent);
+		border-radius: 50%;
+	}
+
+	/* The panel unrolls from the header, which it covers, so it starts in the colour of the header.
+	   The lighter surface then sets it apart from the dark sections of the page below. */
+	dialog[data-menu] {
+		background-color: var(--theme-background);
+		clip-path: inset(
+			0 0 calc(100% - var(--header-height)) 0 round 0 0 var(--card-radius)
+				var(--card-radius)
+		);
+	}
+
+	/* Reaches below the viewport: on iOS the page also renders under Safari's floating toolbar. */
 	dialog[data-menu]::backdrop {
+		bottom: -8rem;
+		background-color: rgb(0 0 0 / 0.65);
 		opacity: 0;
 	}
 
@@ -282,34 +370,44 @@ const menuIconSize = "1.75em";
 		translate: 0 -1rem;
 	}
 
-	dialog[data-menu][open],
-	dialog[data-menu][open]::backdrop {
+	dialog[data-menu][open]:not([data-closing]) {
+		background-color: var(--theme-surface);
+		clip-path: inset(
+			0 0 0 0 round 0 0 var(--card-radius) var(--card-radius)
+		);
+	}
+
+	dialog[data-menu][open]:not([data-closing])::backdrop {
 		opacity: 1;
 	}
 
-	dialog[data-menu][open] nav a {
+	dialog[data-menu][open]:not([data-closing]) nav a {
 		opacity: 1;
 		translate: 0;
 	}
 
 	@starting-style {
-		dialog[data-menu][open],
-		dialog[data-menu][open]::backdrop {
+		dialog[data-menu][open]:not([data-closing]) {
+			background-color: var(--theme-background);
+			clip-path: inset(
+				0 0 calc(100% - var(--header-height)) 0 round 0 0
+					var(--card-radius) var(--card-radius)
+			);
+		}
+		dialog[data-menu][open]:not([data-closing])::backdrop {
 			opacity: 0;
 		}
-		dialog[data-menu][open] nav a {
+		dialog[data-menu][open]:not([data-closing]) nav a {
 			opacity: 0;
 			translate: 0 -1rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* display + overlay (allow-discrete) keep the dialog visible until the close transition ends */
 		dialog[data-menu],
 		dialog[data-menu]::backdrop {
-			transition-property: opacity, display, overlay;
-			transition-behavior: allow-discrete;
-			transition-duration: var(--default-transition-duration);
+			transition-property: opacity, background-color, clip-path;
+			transition-duration: 300ms;
 			transition-timing-function: var(
 				--default-transition-timing-function
 			);
@@ -321,8 +419,8 @@ const menuIconSize = "1.75em";
 				--default-transition-timing-function
 			);
 		}
-		dialog[data-menu][open] nav a {
-			transition-delay: calc(var(--index) * 40ms);
+		dialog[data-menu][open]:not([data-closing]) nav a {
+			transition-delay: calc(var(--index, 4) * 40ms);
 		}
 	}
 </style>
@@ -345,27 +443,41 @@ const menuIconSize = "1.75em";
 		openButton.setAttribute("aria-expanded", "true");
 	};
 
-	const closeMenu = (): void => {
+	// The menu folds up while it is still open and only then closes. Safari cannot keep a closed
+	// dialog on the screen for a transition (it does not support "overlay").
+	const closeMenu = async (): Promise<void> => {
+		if (!menu.open || "closing" in menu.dataset) return;
+		menu.dataset.closing = "";
+		await Promise.allSettled(
+			menu
+				.getAnimations({ subtree: true })
+				.map((animation) => animation.finished),
+		);
 		menu.close();
 	};
 
-	// "close" also covers Esc, which never goes through closeMenu.
+	// Esc would close the menu at once.
+	menu.addEventListener("cancel", (event) => {
+		event.preventDefault();
+		void closeMenu();
+	});
+
 	menu.addEventListener("close", () => {
+		delete menu.dataset.closing;
 		openButton.setAttribute("aria-expanded", "false");
 	});
 
 	openButton.addEventListener("click", openMenu);
-	closeButton.addEventListener("click", closeMenu);
+	closeButton.addEventListener("click", () => void closeMenu());
 
 	menu.addEventListener("click", (event) => {
 		if (!(event.target instanceof Element)) {
 			return;
 		}
 
-		const link = event.target.closest("a");
-
-		if (link) {
-			closeMenu();
+		// A click on the backdrop reports the dialog itself.
+		if (event.target === menu || event.target.closest("a")) {
+			void closeMenu();
 		}
 	});
 
@@ -373,34 +485,16 @@ const menuIconSize = "1.75em";
 
 	desktopQuery.addEventListener("change", (event) => {
 		if (event.matches) {
-			closeMenu();
+			void closeMenu();
 		}
 	});
-</script>
-
-<script>
-	const floatingOffset = 24;
-	const header = document.querySelector<HTMLElement>("[data-site-header]");
-
-	if (!header) {
-		throw new Error("Site header not found");
-	}
-
-	const updateFloating = (): void => {
-		header.toggleAttribute(
-			"data-floating",
-			window.scrollY > floatingOffset,
-		);
-	};
-
-	window.addEventListener("scroll", updateFloating, { passive: true });
-	updateFloating();
 </script>
 
 <script>
 	// Marks the navigation link of the section in the middle of the viewport with the brand dot.
 	const dot = document.querySelector<HTMLElement>("[data-section-dot]");
 	const links = new Map<Element, HTMLElement>();
+	const sectionsInMiddle = new Set<Element>();
 	let currentSection: Element | null = null;
 
 	for (const link of document.querySelectorAll<HTMLElement>(
@@ -410,34 +504,60 @@ const menuIconSize = "1.75em";
 		if (section) links.set(section, link);
 	}
 
+	function getMenuLink(section: Element): Element | null {
+		return document.querySelector(`[data-menu-link="${section.id}"]`);
+	}
+
 	function placeDot(): void {
 		const link = currentSection && links.get(currentSection);
-		if (link) dot?.style.setProperty("--dot-x", `${link.offsetLeft}px`);
+		// The contact link is a button, the dot marks only plain links.
+		const isMarked =
+			link instanceof HTMLElement && link.matches(".nav-link");
+
+		if (!dot) return;
+		if (isMarked) {
+			dot.style.setProperty(
+				"--dot-x",
+				`${link.offsetLeft + link.offsetWidth}px`,
+			);
+			// The slanted stroke of a final "y" leaves a gap of its own.
+			dot.style.setProperty(
+				"--dot-gap",
+				link.textContent.trim().endsWith("y") ? "0.08em" : "0.15em",
+			);
+			// Applies the position before the dot shows, otherwise it would slide in from the last one.
+			dot.getBoundingClientRect();
+		}
+		dot.toggleAttribute("data-visible", isMarked);
 	}
 
 	function setCurrentSection(section: Element | null): void {
 		if (section === currentSection) return;
 		if (currentSection) {
 			links.get(currentSection)?.removeAttribute("aria-current");
+			getMenuLink(currentSection)?.removeAttribute("aria-current");
 		}
 		currentSection = section;
 		if (section) {
 			links.get(section)?.setAttribute("aria-current", "location");
+			getMenuLink(section)?.setAttribute("aria-current", "location");
 		}
 		placeDot();
-		dot?.toggleAttribute("data-visible", section !== null);
 	}
 
 	// The margins shrink the viewport to its middle line.
 	const sectionObserver = new IntersectionObserver(
 		(entries) => {
-			const entered = entries.findLast((entry) => entry.isIntersecting);
-			const hasLeftCurrent = entries.some(
-				(entry) =>
-					!entry.isIntersecting && entry.target === currentSection,
+			for (const { target, isIntersecting } of entries) {
+				if (isIntersecting) sectionsInMiddle.add(target);
+				else sectionsInMiddle.delete(target);
+			}
+			// Two sections share the line where they meet.
+			setCurrentSection(
+				[...links.keys()].findLast((section) =>
+					sectionsInMiddle.has(section),
+				) ?? null,
 			);
-			if (entered) setCurrentSection(entered.target);
-			else if (hasLeftCurrent) setCurrentSection(null);
 		},
 		{ rootMargin: "-50% 0px -50% 0px" },
 	);
@@ -446,4 +566,63 @@ const menuIconSize = "1.75em";
 	window.addEventListener("resize", placeDot);
 	// The web font changes the link widths once it loads.
 	void document.fonts.ready.then(placeDot);
+</script>
+
+<script>
+	// The header takes the colours of the field right below it, outside the fields it stays dark.
+	const header = document.querySelector<HTMLElement>("[data-header]");
+	const themeColor = document.querySelector('meta[name="theme-color"]');
+	const fields = [
+		...document.querySelectorAll<HTMLElement>("main [data-field]"),
+	].filter((field) => !field.parentElement?.closest("[data-field]"));
+	const bottomEdge =
+		document.querySelector<HTMLElement>("[data-bottom-edge]");
+	let isPaintQueued = false;
+
+	function getFieldAt(line: number): HTMLElement | undefined {
+		return fields.findLast((field) => {
+			const { top, bottom } = field.getBoundingClientRect();
+			return top <= line && bottom > line;
+		});
+	}
+
+	function paintBottomEdge(edge: HTMLElement): void {
+		const field = getFieldAt(edge.getBoundingClientRect().bottom - 1);
+		const color = getComputedStyle(field ?? document.body).backgroundColor;
+		if (edge.style.backgroundColor !== color) {
+			edge.style.backgroundColor = color;
+		}
+	}
+
+	function paintHeader(header: HTMLElement): void {
+		const color = getFieldAt(header.offsetHeight)?.dataset.field;
+		if (color === header.dataset.field) return;
+
+		if (color) header.dataset.field = color;
+		else delete header.dataset.field;
+
+		// Browsers continue the header with this colour, for example behind the clock of a phone.
+		themeColor?.setAttribute(
+			"content",
+			getComputedStyle(header).getPropertyValue("--theme-background"),
+		);
+	}
+
+	// Not an IntersectionObserver: its line below the header would depend on the window height,
+	// and phones shrink the window before they report it, so the header flashed dark on the way up.
+	if (header && fields.length > 0) {
+		const paint = (): void => {
+			isPaintQueued = false;
+			paintHeader(header);
+			if (bottomEdge) paintBottomEdge(bottomEdge);
+		};
+		const queuePaint = (): void => {
+			if (isPaintQueued) return;
+			isPaintQueued = true;
+			requestAnimationFrame(paint);
+		};
+		paint();
+		window.addEventListener("scroll", queuePaint, { passive: true });
+		window.addEventListener("resize", queuePaint);
+	}
 </script>

@@ -4,10 +4,13 @@ import { getDictionary, type Locale } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { buildProfessionalService } from "../../lib/structured-data";
 import JsonLd from "../JsonLd.astro";
-import { getProjectsForLocale } from "../../lib/projects";
 import Hero from "../sections/Hero.astro";
+import SampleSites from "../sections/SampleSites.astro";
+import BookingScene from "../sections/BookingScene.astro";
 import Services from "../sections/Services.astro";
-import FeaturedProjects from "../sections/FeaturedProjects.astro";
+import DesignOffer from "../sections/DesignOffer.astro";
+import CareTracker from "../sections/CareTracker.astro";
+import OwnProjects from "../sections/OwnProjects.astro";
 import Process from "../sections/Process.astro";
 import About from "../sections/About.astro";
 import Faq from "../sections/Faq.astro";
@@ -26,9 +29,6 @@ if (!Astro.site) {
 	throw new Error("Astro.site is not defined, set it in astro.config.mjs");
 }
 const structuredData = buildProfessionalService(locale, Astro.site);
-const projects = getProjectsForLocale(await getCollection("projects"), locale, {
-	featuredOnly: true,
-});
 ---
 
 <BaseLayout
@@ -39,10 +39,75 @@ const projects = getProjectsForLocale(await getCollection("projects"), locale, {
 >
 	<JsonLd slot="head" data={structuredData} />
 	<Hero locale={locale} />
+	<!-- One target for the "Projects" link: everything that shows work. -->
+	<div id="projects" class="scroll-mt-[calc(-1*var(--header-height))]">
+		<BookingScene locale={locale} />
+		<SampleSites locale={locale} />
+		<DesignOffer locale={locale} />
+		<CareTracker locale={locale} />
+		<OwnProjects locale={locale} />
+	</div>
 	<Services services={services} locale={locale} />
-	<FeaturedProjects projects={projects} locale={locale} />
 	<About locale={locale} />
-	<Process locale={locale} />
-	<Faq services={services} locale={locale} />
+	<!-- The questions belong to the "Collaboration" link too, so its dot stays on. -->
+	<div id="collaboration" class="section-target">
+		<Process locale={locale} />
+		<Faq services={services} locale={locale} />
+	</div>
 	<Contact services={services} locale={locale} showsCalculatorHint />
 </BaseLayout>
+
+<script>
+	// The pinned scenes are several windows long and become short sections when a phone is turned
+	// on its side. The page would then end up in another section, so it returns to the same one.
+	const sections = [
+		...document.querySelectorAll<HTMLElement>(
+			":is(main, #projects, #collaboration) > :not(#projects, #collaboration, script)",
+		),
+	];
+	let current = sections[0];
+	let progress = 0;
+	let isRecordQueued = false;
+
+	const record = (): void => {
+		isRecordQueued = false;
+		const middle = window.innerHeight / 2;
+		const section = sections.findLast(
+			(section) => section.getBoundingClientRect().top <= middle,
+		);
+		if (!section) return;
+		const { top, height } = section.getBoundingClientRect();
+		current = section;
+		progress = Math.min((middle - top) / height, 1);
+	};
+
+	const restore = (): void => {
+		const { top, height } = current.getBoundingClientRect();
+		window.scrollBy({
+			top: top + progress * height - window.innerHeight / 2,
+			behavior: "instant",
+		});
+	};
+
+	// The frame callback runs after the media queries of a resize, so the scroll that the browser
+	// does on its own while turning is not recorded before restore() reads the old place.
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (isRecordQueued) return;
+			isRecordQueued = true;
+			requestAnimationFrame(record);
+		},
+		{ passive: true },
+	);
+	record();
+
+	// The conditions under which the scenes are pinned.
+	for (const query of [
+		"(height >= 40em) or ((width < 48rem) and (height >= 32em))",
+		"(width >= 48rem)",
+		"(width >= 64rem)",
+	]) {
+		window.matchMedia(query).addEventListener("change", restore);
+	}
+</script>

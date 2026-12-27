@@ -16,7 +16,7 @@ export interface PriceRange {
 
 export const MAX_PAGE_COUNT = 10;
 
-const RESERVE_PERCENT = 30;
+export const RESERVE_PERCENT = 30;
 const ROUNDING_STEP = 500;
 
 function calculateTotal({

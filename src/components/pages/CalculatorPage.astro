@@ -28,10 +28,8 @@ const extras = (await getCollection("extras")).toSorted(
 >
 	<div class="py-16 md:py-24">
 		<header>
-			<h1 class="max-w-[20ch] text-3xl sm:text-4xl md:text-5xl">
-				{calculator.title}
-			</h1>
-			<p class="mt-6 max-w-[60ch] text-lg">{calculator.intro}</p>
+			<h1 class="max-w-[20ch] text-display">{calculator.title}</h1>
+			<p class="mt-5 max-w-[60ch] text-lead">{calculator.intro}</p>
 		</header>
 		<PriceCalculator services={services} extras={extras} locale={locale} />
 	</div>

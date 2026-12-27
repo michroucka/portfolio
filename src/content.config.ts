@@ -56,7 +56,6 @@ const projects = defineCollection({
 			demoUrl: httpUrl.optional(),
 			repoUrl: httpUrl.optional(),
 			status: z.enum(["live", "in-development"]).default("live"),
-			featured: z.boolean().default(false),
 			order: z.number().int(),
 			testimonial: z
 				.object({

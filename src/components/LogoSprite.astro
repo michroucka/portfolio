@@ -1,9 +1,16 @@
 ---
-import { logoSymbols } from "../lib/logo-symbols";
+import { logoSymbol } from "../lib/logo-symbols";
 ---
 
-<svg
-	class="hidden"
-	aria-hidden="true"
-	set:html={logoSymbols.map(({ symbol }) => symbol).join("")}
-/>
+<svg class="hidden" aria-hidden="true" set:html={logoSymbol.symbol} />
+
+<style is:global>
+	/* The file has the colours for a dark background; on the web the logo takes those of its place. */
+	#logo path {
+		fill: currentColor;
+	}
+
+	#logo circle {
+		fill: var(--theme-accent);
+	}
+</style>

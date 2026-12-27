@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import drinksChoice from "../../assets/projects/drinky/choice.webp";
+import drinksList from "../../assets/projects/drinky/list.webp";
+import umaiCooking from "../../assets/projects/umai/cooking.webp";
+import umaiRecipe from "../../assets/projects/umai/recipe.webp";
+import { getDictionary, type Locale } from "../../i18n";
+import Phone from "../devices/Phone.astro";
+import Section from "../Section.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ownProjects } = getDictionary(locale);
+
+const projects = [
+	{
+		...ownProjects.umai,
+		colors: "bg-[#2f5240] text-[#ffffff]",
+		screenColor: "#1e2322",
+		screens: [{ src: umaiRecipe }, { src: umaiCooking }],
+	},
+	{
+		...ownProjects.drinks,
+		colors: "bg-[#f8a3c0] text-[#1b2039]",
+		screenColor: "#1b2039",
+		screens: [
+			{ src: drinksChoice, isUnderCamera: true },
+			{ src: drinksList },
+		],
+	},
+];
+---
+
+<div class="deck full-bleed" data-field="mist">
+	<Section
+		id="own-projects"
+		title={ownProjects.title}
+		lead={ownProjects.lead}
+		field="mist"
+	>
+		<div data-reveal class="tabletop grid grid-cols-1 gap-4 md:grid-cols-2">
+			{projects.map(
+				({ name, text, alt, colors, screenColor, screens }) => (
+					<article
+						class:list={[
+							"project flex flex-col justify-between gap-8 overflow-hidden rounded-card px-[clamp(1.5rem,3.4vw,3rem)] pt-[clamp(1.5rem,3.4vw,3rem)]",
+							colors,
+						]}
+					>
+						<div>
+							<h3 class="text-[clamp(1.7rem,1.2rem+1.6vw,2.6rem)] leading-[1.18]">
+								{name}
+							</h3>
+							<p class="mt-3 max-w-[36ch]">{text}</p>
+						</div>
+						<div role="img" aria-label={alt} class="phones">
+							{screens.map(({ src, isUnderCamera }) => (
+								<Phone
+									screenColor={screenColor}
+									isUnderCamera={isUnderCamera}
+								>
+									<Image
+										src={src}
+										alt=""
+										widths={[300, 600]}
+										sizes="(min-width: 1024px) 240px, (min-width: 768px) 20vw, 40vw"
+									/>
+								</Phone>
+							))}
+						</div>
+					</article>
+				),
+			)}
+		</div>
+	</Section>
+</div>
+
+<style>
+	/* The phones stand lower than the card reaches, so it cuts them off. */
+	.phones {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 15rem));
+		gap: clamp(0.75rem, 2vw, 1.75rem);
+		align-items: start;
+		justify-content: center;
+		height: min(max(34vw, min(17rem, 68vw)), 28rem);
+	}
+
+	.phones > :global(:last-child) {
+		margin-top: clamp(2rem, 5vw, 4.5rem);
+	}
+
+	/* On a phone the whole section stops, heading included, and the second card is dealt over the
+	   first one. Browsers without scroll-driven animations, low windows and reduced motion show
+	   them one below the other. */
+	@supports (animation-timeline: view()) {
+		@media screen and (width < 48rem) and (height >= 32em) and (prefers-reduced-motion: no-preference) {
+			.deck {
+				height: 240svh;
+				view-timeline-name: --deck;
+			}
+
+			.deck > :global(section) {
+				position: sticky;
+				top: var(--header-height);
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				height: calc(100svh - var(--header-height));
+				padding-block: 1.5rem;
+			}
+
+			/* The cards give way in a low window; their phones are cut off sooner. */
+			.deck > :global(section > :last-child) {
+				display: flex;
+				flex-direction: column;
+				min-height: 0;
+				margin-top: 1.75rem;
+			}
+
+			.tabletop {
+				grid-template-rows: minmax(0, auto);
+				min-height: 0;
+				margin-inline: calc(-1 * var(--page-margin));
+				padding-inline: var(--page-margin);
+				overflow-x: clip;
+			}
+
+			.phones {
+				min-height: 0;
+			}
+
+			.project {
+				grid-area: 1 / 1;
+				animation-duration: auto;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --deck;
+				animation-range: contain 20% contain 70%;
+			}
+
+			.project:first-child {
+				animation-name: step-back;
+			}
+
+			.project:last-child {
+				animation-name: deal;
+			}
+		}
+	}
+
+	@keyframes step-back {
+		to {
+			scale: 0.9;
+			rotate: -4deg;
+			translate: -8% 0;
+		}
+	}
+
+	@keyframes deal {
+		from {
+			rotate: 10deg;
+			translate: 115% 0;
+		}
+	}
+</style>

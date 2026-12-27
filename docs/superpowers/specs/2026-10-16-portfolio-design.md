@@ -39,7 +39,8 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 - **Reference:** projekt Nohy v cajku (pedicure-web) jako case study, ne samostatná sekce recenzí. Case study je bez citátu klientky.
   Sekce „Reference“ se přidá až při 2–3 zakázkách.
 - **Zaváděcí nabídka:** první tři klienti mají slevu 15 % z celkové ceny výměnou za krátkou referenci a souhlas
-  s ukázkou projektu. Je pod službami, v kontaktu na ni vede odkaz (`launchOffer` ve slovnících).
+  s ukázkou projektu. Je menším písmem pod službami (`launchOffer` ve slovnících).
+- **Návrh zdarma:** po konzultaci nebo krátkém dotazníku (doplňující otázky ve formuláři) návrh úvodní stránky zdarma, pro všechny.
 - **Značka:** vystupování pod vlastním jménem + vlastní vizuální identita (monogram/logo, barvy, typografie).
 - **Doména:** `michalroucka.cz` – celé jméno se dobře diktuje a `.cz` působí na české zákazníky důvěryhodněji
   než `.dev`. `michroucka.dev` se nenapojuje a nechá se vypršet.
@@ -53,7 +54,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   vypadaly jako skutečné (issue #17).
 - Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, „Plzeňsko · celá ČR“, odkaz na formulář),
   sloupec Profily (GitHub, LinkedIn jako ikony), pod čarou ©, ochrana osobních údajů, právní údaje
-  a přepínač jazyka a tématu.
+  a přepínač jazyka.
 
 ---
 
@@ -62,11 +63,16 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 ```
 /                         Home (one-pager)
   ├─ Hero                 – co, pro koho, CTA „Nezávazná konzultace"
-  ├─ Služby               – 3 karty s cenou „od"
-  ├─ Vybrané projekty     – 2–3 karty → case studies
-  ├─ O mně                – fotka, studium, okolí Plzně, na čem si zakládám
-  ├─ Jak spolupráce probíhá – 6 kroků (konzultace → návrh → podklady → vývoj → spuštění → podpora)
-  ├─ Časté otázky         – 7 rozklikávacích otázek, není v navigaci
+  ├─ Projekty             – v navigaci jeden odkaz na všech pět částí
+  │   ├─ Diář a kalendář  – scéna s Nohama v cajku, odkaz na case study a web
+  │   ├─ Ukázkové weby    – truhlář, elektrikář, kavárna s názvem firmy návštěvníka
+  │   ├─ Návrh zdarma     – vede do formuláře se zaškrtnutým návrhem
+  │   ├─ CareTracker      – demo a case study
+  │   └─ Vlastní projekty – Umai a Drinky
+  ├─ Služby a ceny        – 3 karty s cenou „od", hlavní je web s rezervacemi
+  ├─ O mně                – fotka a tři krátké body
+  ├─ Jak to probíhá       – 4 kroky
+  ├─ Časté otázky         – 8 rozklikávacích otázek, není v navigaci
   └─ Kontakt              – formulář + e-mail/telefon
 
 /projekty/[slug]          Case study
@@ -155,15 +161,15 @@ a vykreslí sdílenou komponentu stránky. Žádná duplikace obsahu ani markupu
 - `order` – pořadí; záznam `subpage` je cena podstránky a v seznamu doplňků se neukazuje
 
 ### Schéma case study (frontmatter)
-- `title`, `summary` (jedna věta pro kartu)
+- `title`, `summary` (jedna věta pod nadpisem a pro vyhledávače)
 - `cover` – obrázek přes `image()` (optimalizace při buildu)
 - `type` – `web` | `web-app` | `app`
 - `year` – rok realizace (celé číslo)
 - `scope` – co vzniklo: `branding` | `website` | `booking` | `admin` | `local-seo` | `app`, popisky ve slovníku
 - `tags` – technologie
 - `liveUrl?`, `demoUrl?`, `repoUrl?` – jen `http(s)` URL; `demoUrl` je ukázka na vzorových datech
-- `status` – `live` | `in-development` (výchozí `live`); `in-development` přidá na kartu a stránku štítek „Ve vývoji“
-- `featured: boolean` (výchozí `false`), `order` – celé číslo
+- `status` – `live` | `in-development` (výchozí `live`); `in-development` přidá na stránku štítek „Ve vývoji“
+- `order` – celé číslo
 - `testimonial?: { quote, author }`
 
 Tělo MDX má kostru: **jak to bylo předtím → co se změnilo → jednotlivé části s krátkým textem a snímky → technologie**.
@@ -177,7 +183,7 @@ Od `lg` sedí nadpisy sekcí v levé třetině a text vpravo v `max-w-prose`; ob
 
 ### Kontrola párování
 Při buildu se ověří, že každá case study existuje v obou jazycích a že se pár neliší v nelokalizovaných
-polích (`cover`, `type`, `year`, `scope`, `tags`, `liveUrl`, `demoUrl`, `repoUrl`, `status`, `featured`, `order`). Pokud ne, build selže
+polích (`cover`, `type`, `year`, `scope`, `tags`, `liveUrl`, `demoUrl`, `repoUrl`, `status`, `order`). Pokud ne, build selže
 s výčtem slugů a polí.
 Kontrola běží tam, kde se generují stránky case studies (`getStaticPaths`, Úkol 7 plánu);
 funkce `assertProjectTranslations` (s `findMissingTranslations` a `findMismatchedFields`) je v `src/lib/projects.ts`.
@@ -191,27 +197,30 @@ layouts/
   BaseLayout        – <head>, SEO meta, hreflang, Header, Footer
 components/
   Header, Footer, LanguageSwitcher
-  sections/         – Hero, Services, FeaturedProjects, About, Process, Faq, Contact
-  cards/            – ServiceCard, ProjectCard
+  sections/         – Hero, BookingScene, SampleSites, DesignOffer, CareTracker, OwnProjects, Services, About, Process, Faq, Contact
+  samples/          – tři ukázkové weby
+  devices/          – Desktop, Phone (kreslené v CSS)
+  cards/            – ServiceCard
   mdx/              – Gallery, Quote
 ```
 
 - Komponenty jsou `.astro`. Žádný React ani UI knihovna.
-- JavaScript na klientu pouze: kontaktní formulář (odeslání + Turnstile), mobilní menu, přepínač tématu, galerie
-  (lightbox), časová osa spolupráce a odhalování obsahu při scrollu. Časté otázky jsou nativní `<details>`.
+- JavaScript na klientu pouze: kontaktní formulář (odeslání + Turnstile), mobilní menu, tečka v menu, galerie
+  (lightbox), scéna s diářem, název firmy v ukázkách a odhalování obsahu při scrollu. Časté otázky jsou nativní `<details>`.
 - **Česká typografie:** `src/middleware.ts` při buildu nahradí na českých stránkách mezeru za jednopísmennými slovy
   nezlomitelnou (`src/lib/czech-typography.ts`), takže předložka nezůstane na konci řádku.
 - Přepínač jazyka jsou obyčejné odkazy (0 JS).
 - **Vizuální identita** je hotová – viz `brand/README.md` a `brand/brand-board.html`
   (logo „mr.“, paleta Ink/Graphite/Paper/Ash/Signal, písmo Archivo ve dvou šířkách).
   Barvy a fonty budou definované jako tokeny v `@theme`.
-- **Témata:** výchozí tmavé; světlé podle `prefers-color-scheme`; ruční přepínač v patičce.
-  Každý barevný token má hodnotu pro obě témata (viz manuál značky).
-- **Logo podle tématu:** v tmavém tématu soubory `negative`, ve světlém `positive` (opticky korigované, ne přebarvené).
+- **Barvy:** jedna podoba bez přepínání. Základ je tmavý (Ink), na úvodní stránce se střídají barevná pole přes celou šířku
+  (`data-field`, `brand/README.md` § 6).
+- **Logo:** patička je tmavá, používá se `negative`; v hlavičce bere logo barvy pole pod ní.
 - **Animace loga:** v hero sekci se tečka jednou po načtení promění v blikající podtržítko (kurzor)
   a vrátí se zpět; při `prefers-reduced-motion` bez animace.
-- **Plovoucí header a příjezd obsahu při scrollu:** viz
-  [`2026-12-24-contrast-bands-design.md`](2026-12-24-contrast-bands-design.md).
+- **Header:** plný pruh přes celou šířku, drží nahoře a přebírá barvy sekce, která je pod ním.
+- **Příjezd obsahu při scrollu:** viz
+  [`2026-12-24-contrast-bands-design.md`](2026-12-24-contrast-bands-design.md) (zbytek dokumentu nahradila přestavba úvodní stránky).
 
 ---
 
@@ -224,6 +233,8 @@ components/
 - zájem o službu – select: služby z kolekce (`presentation-website`, `website-with-system`,
   `custom-application`) + `other`; přizpůsobitelný select (`appearance: base-select`), jinde nativní
 - zpráva (povinná, max. 5 000 znaků)
+- „Chci návrh úvodní stránky zdarma“ (zaškrtávací, posílá `yes`); po zaškrtnutí se ukážou dvě volitelná pole,
+  odkaz na současný web a weby, které se líbí (každé max. 500 znaků)
 - honeypot `note` (mimo obrazovku, `aria-hidden`, `tabindex="-1"`)
 - doba vyplnění `elapsedMs` (skryté pole)
 - Turnstile token
@@ -291,7 +302,7 @@ prázdný řádek, oddělovač `---` a pod něj výběr a rozpětí, aby bylo ja
 ### Výkon
 - Cíl Lighthouse ≥ 95 (mobil) ve všech kategoriích.
 - Obrázky výhradně přes `astro:assets` (`<Image>`, `<Picture>`).
-- Self-hosted fonty, max. 2 řezy, `font-display: swap`. Žádné externí font CDN.
+- Self-hosted fonty, `font-display: swap`. Web má dva řezy, písma diáře a ukázkových webů se stáhnou, až když jsou vidět. Žádné externí font CDN.
 
 ### Analytika
 - Vercel Web Analytics (bez cookies → není potřeba cookie lišta).

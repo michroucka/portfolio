@@ -1,0 +1,207 @@
+---
+import { Image } from "astro:assets";
+import carpenter from "../../assets/samples/carpenter.webp";
+import dining from "../../assets/samples/dining.webp";
+import kitchen from "../../assets/samples/kitchen.webp";
+import type { Dictionary } from "../../i18n/cs";
+import SampleName from "./SampleName.astro";
+
+interface Props {
+	texts: Dictionary["samples"]["carpenter"];
+	sizes: string;
+}
+
+const { texts, sizes } = Astro.props;
+const works = [
+	{ image: kitchen, label: texts.works.kitchen },
+	{ image: dining, label: texts.works.dining },
+];
+// Sizes are in cqw, so the site scales with the device that shows it. Tall container = phone.
+---
+
+<div class="site">
+	<div class="bar">
+		<SampleName default={texts.name} />
+		{texts.menu.map((item) => (
+			<span class="link">{item}</span>
+		))}
+		<span class="cta">{texts.cta}</span>
+	</div>
+	<div class="intro">
+		<p class="headline">{texts.headline}</p>
+		<p class="text">{texts.text}</p>
+		<span class="cta">{texts.cta}</span>
+	</div>
+	<div class="photo">
+		<Image src={carpenter} alt="" widths={[300, 600, 1300]} sizes={sizes} />
+	</div>
+	<div class="works">
+		{works.map(({ image, label }) => (
+			<div class="work">
+				<Image src={image} alt="" widths={[300, 600]} sizes="260px" />
+				<span>{label}</span>
+			</div>
+		))}
+	</div>
+</div>
+
+<style>
+	.site {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-template:
+			"bar bar" auto
+			"intro photo" 1fr
+			"works photo" 15.5cqw / 1fr 45cqw;
+		gap: 2cqw 3.5cqw;
+		padding: 2.2cqw 2.6cqw 2.6cqw 4cqw;
+		font-size: 1.55cqw;
+		line-height: 1.45;
+		color: #1d3329;
+		background-color: #e8ebe4;
+	}
+
+	.site :global(b),
+	.headline {
+		font-family: "Marcellus", serif;
+		font-weight: 400;
+	}
+
+	.bar {
+		grid-area: bar;
+		display: flex;
+		gap: 3cqw;
+		align-items: center;
+	}
+
+	.bar :global(b) {
+		margin-right: auto;
+		font-size: 2.5cqw;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+
+	.cta {
+		padding: 1cqw 2cqw;
+		font-weight: 600;
+		white-space: nowrap;
+		color: #fff;
+		background-color: #1d3329;
+		border-radius: 99cqw;
+	}
+
+	.intro {
+		grid-area: intro;
+		align-self: center;
+	}
+
+	.intro > .cta {
+		display: none;
+	}
+
+	.headline {
+		font-size: 6.6cqw;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	.text {
+		max-width: 34cqw;
+		margin-top: 1.8cqw;
+	}
+
+	.photo {
+		grid-area: photo;
+		min-height: 0;
+	}
+
+	.site :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 1.6cqw;
+	}
+
+	.photo > :global(img) {
+		object-position: 45% 40%;
+	}
+
+	.works {
+		grid-area: works;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.4cqw;
+	}
+
+	.work {
+		position: relative;
+		min-height: 0;
+	}
+
+	.work:last-child > :global(img) {
+		object-position: 50% 62%;
+	}
+
+	.work > span {
+		position: absolute;
+		bottom: 1cqw;
+		left: 1cqw;
+		padding: 0.35cqw 1.1cqw;
+		font-size: 1.3cqw;
+		font-weight: 600;
+		background-color: #e8ebe4;
+		border-radius: 99cqw;
+	}
+
+	@container (orientation: portrait) {
+		.site {
+			grid-template:
+				"bar" auto
+				"intro" auto
+				"photo" 1fr
+				"works" 34cqw / 1fr;
+			gap: 5cqw;
+			padding: 16cqw 5cqw 8cqw;
+			font-size: 4.4cqw;
+		}
+
+		.bar :global(b) {
+			font-size: 6.4cqw;
+		}
+
+		.bar > .link,
+		.bar > .cta,
+		.text {
+			display: none;
+		}
+
+		.headline {
+			font-size: 13cqw;
+		}
+
+		.intro > .cta {
+			display: block;
+			width: fit-content;
+			margin-top: 5cqw;
+			padding: 3.2cqw 6cqw;
+		}
+
+		.site :global(img) {
+			border-radius: 5cqw;
+		}
+
+		.works {
+			gap: 3cqw;
+		}
+
+		.work > span {
+			bottom: 2.5cqw;
+			left: 2.5cqw;
+			padding: 0.8cqw 2.6cqw;
+			font-size: 3.4cqw;
+		}
+	}
+</style>

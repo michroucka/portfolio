@@ -46,12 +46,20 @@ const phoneNumberSchema = z
 // Trimmed first, so a field left with only spaces counts as empty, not as an invalid number.
 const phoneSchema = z.string().trim().pipe(z.literal("").or(phoneNumberSchema));
 
+export const LINKS_MAX_LENGTH = 500;
+
+const linksSchema = z.string().trim().max(LINKS_MAX_LENGTH).optional();
+
 export const contactSchema = z.object({
 	name: z.string().trim().min(1).max(100),
 	email: z.string().trim().pipe(z.email()),
 	phone: phoneSchema.optional(),
 	service: z.enum(contactServices),
 	message: z.string().trim().min(1).max(MESSAGE_MAX_LENGTH),
+	// A ticked checkbox sends its value, an empty one sends nothing.
+	wantsDesign: z.literal("yes").optional(),
+	currentWebsite: linksSchema,
+	likedWebsites: linksSchema,
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

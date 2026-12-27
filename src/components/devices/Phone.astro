@@ -2,27 +2,74 @@
 interface Props {
 	// Colour of the strip behind the camera, taken from the top edge of the screenshot.
 	screenColor: string;
+	/** The picture reaches to the top edge, for one that would look cut off below the camera. */
+	isUnderCamera?: boolean;
 }
 
-const { screenColor } = Astro.props;
+const { screenColor, isUnderCamera = false } = Astro.props;
 // Slot: a 390 × 844 screenshot. It starts below the camera, as a page does on a real phone,
 // and the overflow is cut off at the bottom. Sizes are percentages, so the device scales as a whole.
 ---
 
 <div class="phone">
-	<div class="screen" style={{ backgroundColor: screenColor }}>
-		<span class="camera"></span>
-		<slot />
+	<div class="bezel">
+		<div
+			class:list={["screen", isUnderCamera && "under-camera"]}
+			style={{ backgroundColor: screenColor }}
+		>
+			<span class="camera"></span>
+			<slot />
+		</div>
 	</div>
 </div>
 
 <style>
 	.phone {
-		padding: 3.6%;
-		background-color: var(--theme-device);
-		border: 1px solid var(--theme-device-edge);
-		border-radius: 17% / 8.2%;
+		position: relative;
+		/* Keeps the side buttons above whatever the phone overlaps. */
+		isolation: isolate;
+		padding: 1.3%;
+		background: linear-gradient(
+			100deg,
+			#d5d7da,
+			#8e9298 12%,
+			#b9bcc0 50%,
+			#8e9298 88%,
+			#d5d7da
+		);
+		border-radius: 17.5% / 8.4%;
 		box-shadow: 0 1rem 2.5rem -0.5rem rgb(0 0 0 / 0.45);
+	}
+
+	/* Side buttons: volume on the left, power on the right. */
+	.phone::before,
+	.phone::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		width: 2%;
+		background-color: #8e9298;
+		border-radius: 1px;
+	}
+
+	.phone::before {
+		top: 22%;
+		left: -0.9%;
+		height: 15%;
+		/* Two buttons with a gap between them. */
+		mask: linear-gradient(#000 44%, transparent 0 56%, #000 0);
+	}
+
+	.phone::after {
+		top: 26%;
+		right: -0.9%;
+		height: 11%;
+	}
+
+	.bezel {
+		padding: 2.6%;
+		background-color: #0b0c0e;
+		border-radius: 16.6% / 7.9%;
 	}
 
 	.screen {
@@ -33,7 +80,11 @@ const { screenColor } = Astro.props;
 		border-radius: 14.5% / 6.7%;
 	}
 
-	.screen :global(img) {
+	.under-camera {
+		padding-top: 0;
+	}
+
+	.screen > :global(img) {
 		display: block;
 		width: 100%;
 		height: auto;
@@ -41,6 +92,7 @@ const { screenColor } = Astro.props;
 
 	.camera {
 		position: absolute;
+		z-index: 1;
 		top: 1.5%;
 		left: 50%;
 		width: 31%;

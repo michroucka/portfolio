@@ -1,13 +1,15 @@
 ---
 import { Image } from "astro:assets";
-import careTrackerDashboard from "../../assets/projects/caretracker/screens/dashboard.png";
-import nohyVCajkuHome from "../../assets/projects/nohy-v-cajku/screens/web-home-phone.png";
+import careTrackerPhone from "../../assets/projects/caretracker/screens/mobile.png";
+import webHome from "../../assets/projects/nohy-v-cajku/screens/web-home.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import { getSectionHref } from "../../lib/sections";
 import { splitLastWord } from "../../lib/text";
+import { getKeystrokes, getTypingEnd, typingDelay } from "../../lib/typing";
 import BrandDot from "../BrandDot.astro";
-import Laptop from "../devices/Laptop.astro";
+import TypedLetters from "../TypedLetters.astro";
+import Desktop from "../devices/Desktop.astro";
 import Phone from "../devices/Phone.astro";
 
 interface Props {
@@ -16,17 +18,34 @@ interface Props {
 
 const { locale } = Astro.props;
 const dictionary = getDictionary(locale);
-const titleParts = splitLastWord(dictionary.hero.title);
+const { title } = dictionary.hero;
+const keystrokes = getKeystrokes(title);
+const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 ---
 
-<section class="grid gap-12 pt-16 pb-10 md:pt-24 md:pb-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:pt-32 lg:pb-20">
-	<div>
-		<h1 class="text-2xl sm:text-4xl xl:text-5xl">
-			{titleParts.lead}{" "}
-			<BrandDot animated>{titleParts.lastWord}</BrandDot>
-		</h1>
-		<p class="mt-6 max-w-[42ch] text-lg">{dictionary.hero.subtitle}</p>
-		<div class="mt-8 flex flex-wrap gap-4">
+<section data-intro class="pt-[clamp(1.5rem,4vw,3.5rem)]">
+	{/* Screen readers would spell out a heading split into letters. */}
+	<h1
+		aria-label={`${title}.`}
+		class="text-display"
+		style={{ "--typing-end": `${getTypingEnd(keystrokes)}ms` }}
+	>
+		<span aria-hidden="true">
+			<span
+				class="letter"
+				style={{ "--start": "0ms", "--duration": `${typingDelay}ms` }}
+			></span>
+			<TypedLetters keystrokes={keystrokes.slice(0, lastWordStart)} />
+			<BrandDot animated>
+				<TypedLetters keystrokes={keystrokes.slice(lastWordStart)} />
+			</BrandDot>
+		</span>
+	</h1>
+	<div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+		<p class="subtitle max-w-[44ch] text-lead">
+			{dictionary.hero.subtitle}
+		</p>
+		<div class="actions flex flex-wrap gap-3">
 			<a href={getSectionHref("contact", locale)} class="button-primary">
 				{dictionary.hero.primaryCta}
 			</a>
@@ -38,52 +57,179 @@ const titleParts = splitLastWord(dictionary.hero.title);
 			</a>
 		</div>
 	</div>
-	<div class="relative max-w-2xl pb-[7%]">
-		<a
-			href={getPath("project", locale, { slug: "caretracker" })}
-			class="device-link mr-[6%] block"
-		>
-			<Laptop>
-				<Image
-					src={careTrackerDashboard}
-					alt={dictionary.hero.careTrackerAlt}
-					widths={[400, 800, 1200]}
-					sizes="(min-width: 1280px) 460px, (min-width: 1024px) 36vw, (min-width: 768px) 560px, 82vw"
-					loading="eager"
-				/>
-			</Laptop>
-		</a>
-		<a
-			href={getPath("project", locale, { slug: "nohy-v-cajku" })}
-			class="device-link absolute right-0 bottom-0 block w-[27%]"
-		>
-			<Phone screenColor="#38252a">
-				<Image
-					src={nohyVCajkuHome}
-					alt={dictionary.hero.nohyVCajkuAlt}
-					widths={[200, 400]}
-					sizes="(min-width: 640px) 180px, 25vw"
-					loading="eager"
-				/>
-			</Phone>
-		</a>
+	<div class="relative isolate mt-12 pb-10 md:mt-14 md:pb-14">
+		<div
+			aria-hidden="true"
+			data-field="orange"
+			class="ground full-bleed absolute inset-x-0 top-[38%] bottom-0 -z-10"
+		></div>
+		<div class="relative isolate mx-auto flex max-w-6xl items-end justify-center">
+			<a
+				href={getPath("project", locale, { slug: "nohy-v-cajku" })}
+				class="device computer w-[82%] md:w-[76%]"
+			>
+				<Desktop>
+					<Image
+						src={webHome}
+						alt={dictionary.hero.desktopAlt}
+						widths={[400, 800, 1200, 1600]}
+						sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 71vw"
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</Desktop>
+			</a>
+			<a
+				href={getPath("project", locale, { slug: "caretracker" })}
+				class="device handset relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]"
+			>
+				<Phone screenColor="#f8f5fb">
+					<Image
+						src={careTrackerPhone}
+						alt={dictionary.hero.phoneAlt}
+						widths={[200, 400, 600]}
+						sizes="(min-width: 1280px) 250px, 24vw"
+						loading="eager"
+					/>
+				</Phone>
+			</a>
+		</div>
 	</div>
 </section>
 
+<script>
+	// The intro plays only for visitors who have just come, not on every return to the homepage.
+	// The referrer tells them apart without storing anything in the browser.
+	const [navigation] = performance.getEntriesByType(
+		"navigation",
+	) as PerformanceNavigationTiming[];
+	const isReturning =
+		navigation?.type === "back_forward" ||
+		(document.referrer !== "" &&
+			new URL(document.referrer).origin === location.origin);
+
+	if (isReturning) {
+		document.querySelector("[data-intro]")?.removeAttribute("data-intro");
+	}
+</script>
+
 <style>
-	.device-link:focus-visible {
-		outline: 2px solid var(--theme-accent);
-		outline-offset: 4px;
+	/* The first screen builds itself while the heading is being typed, so nobody waits for the
+	   offer. All letters keep their place from the start, so nothing moves while they appear. */
+	@media screen and (prefers-reduced-motion: no-preference) {
+		[data-intro] :global(.letter) {
+			position: relative;
+			animation-name: appear;
+			animation-duration: 1ms;
+			animation-delay: var(--start);
+			animation-fill-mode: backwards;
+		}
+
+		/* The cursor of the dot animation (global.css), it waits behind the last typed letter. */
+		[data-intro] :global(.letter)::after {
+			content: "";
+			position: absolute;
+			bottom: 0.21em;
+			left: calc(100% + 0.065em);
+			width: 0.4447em;
+			height: 0.145em;
+			background-color: var(--theme-accent);
+			opacity: 0;
+			animation-name: wait;
+			animation-duration: var(--duration);
+			animation-delay: var(--start);
+		}
+
+		[data-intro] :global([data-brand-dot]) {
+			animation-name: appear;
+			animation-duration: 1ms;
+			animation-delay: var(--typing-end);
+			animation-fill-mode: backwards;
+		}
+
+		/* The dot takes over as a cursor, so it changes from the dot while it is still hidden. */
+		[data-intro] :global([data-brand-dot] > span) {
+			animation-delay: calc(var(--typing-end) - 280ms);
+		}
+
+		[data-intro] :is(.subtitle, .actions, .ground, .device) {
+			animation-duration: 800ms;
+			animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+			animation-fill-mode: backwards;
+		}
+
+		[data-intro] :is(.subtitle, .actions) {
+			animation-name: settle;
+			animation-delay: 300ms;
+		}
+
+		[data-intro] .actions {
+			animation-delay: 450ms;
+		}
+
+		[data-intro] .ground {
+			animation-name: raise-ground;
+			animation-delay: 750ms;
+		}
+
+		[data-intro] .device {
+			animation-name: rise;
+			animation-duration: 1000ms;
+			animation-delay: 900ms;
+		}
+
+		[data-intro] .handset {
+			animation-delay: 1150ms;
+		}
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		.device-link {
-			transition: translate var(--default-transition-duration)
-				var(--default-transition-timing-function);
+	@keyframes appear {
+		from {
+			visibility: hidden;
+		}
+	}
+
+	@keyframes settle {
+		from {
+			opacity: 0;
+			translate: 0 1rem;
+		}
+	}
+
+	/* full-bleed paints outside the box, so the sides must not be cut. */
+	@keyframes raise-ground {
+		from {
+			clip-path: inset(100% -100vw 0);
 		}
 
-		.device-link:hover {
-			translate: 0 -0.375rem;
+		to {
+			clip-path: inset(0 -100vw);
 		}
+	}
+
+	/* Rises from behind the line it stands on: the part still below the line is cut off.
+	   The negative sides leave room for the shadows. */
+	@keyframes rise {
+		from {
+			clip-path: inset(-20% -20% 100%);
+			translate: 0 100%;
+		}
+
+		to {
+			clip-path: inset(-20% -20% 0);
+			translate: none;
+		}
+	}
+
+	@keyframes wait {
+		from,
+		to {
+			opacity: 1;
+		}
+	}
+
+	.device:focus-visible {
+		outline: 2px solid var(--theme-foreground);
+		outline-offset: 0.5rem;
 	}
 </style>
