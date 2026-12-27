@@ -115,8 +115,8 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 | Výška scény | 460svh | 460svh |
 | Otočení listu | 6–34 % | 6–34 % |
 | Text „Dnes“ | 30 % | 30 % |
-| Objednávání v telefonu | 42 % | 42 % (panel) |
-| Potvrzení | 58 % | panel zůstává |
+| Objednávání v telefonu | 51 % | 51 % (panel) |
+| Potvrzení | 62 % | panel zůstává |
 | Termín v kalendáři | 71 % | 71 % |
 | Oznámení | 80 % | 80 % |
 

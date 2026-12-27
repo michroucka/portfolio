@@ -133,8 +133,8 @@ const turnEnd = 0.34;
 const stepStarts: [SceneStep, number][] = [
 	["notified", 0.8],
 	["booked", 0.71],
-	["confirmed", 0.58],
-	["booking", 0.42],
+	["confirmed", 0.62],
+	["booking", 0.51],
 	["calendar", 0.3],
 ];
 

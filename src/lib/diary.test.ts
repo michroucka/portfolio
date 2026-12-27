@@ -64,7 +64,8 @@ describe("getSceneState", () => {
 	it.each([
 		[0, "diary"],
 		[0.3, "calendar"],
-		[0.5, "booking"],
+		[0.5, "calendar"],
+		[0.55, "booking"],
 		[0.65, "confirmed"],
 		[0.75, "booked"],
 		[1, "notified"],
@@ -82,6 +83,6 @@ describe("getSceneState", () => {
 	});
 
 	it("has the page fully turned before the booking starts", () => {
-		expect(getSceneState(0.42)).toEqual({ step: "booking", turn: 1 });
+		expect(getSceneState(0.51)).toEqual({ step: "booking", turn: 1 });
 	});
 });
