@@ -75,7 +75,7 @@ export const cs = {
 		storyCta: "Celý příběh",
 	},
 	samples: {
-		title: "Jak by vypadal váš web?",
+		title: "Jak by mohl vypadat váš web?",
 		lead: "Vyberte obor a\u00a0napište název firmy. Jsou to ukázky, ne skutečné zakázky.",
 		tradeLabel: "Obor",
 		nameLabel: "Název firmy",

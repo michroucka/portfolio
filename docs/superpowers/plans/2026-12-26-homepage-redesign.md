@@ -151,7 +151,7 @@ Výchozí bod, konečné znění schvaluje Michal v úkolu 3.
 | Hero, podtitul | Aby vás zákazníci našli, objednali se sami a vy měli míň papírování. Z Plzeňska pro celou ČR. |
 | Diář, nadpis | Zákazníci se objednají sami |
 | Diář, věty | Dřív: diář, škrtance a chybějící čísla. / Dnes: každý termín na svém místě. / Zákazník se objedná třeba večer z gauče. |
-| Web se jménem firmy | Jak by vypadal váš web? Vyberte obor a napište název firmy. Jsou to ukázky, ne skutečné zakázky. |
+| Web se jménem firmy | Jak by mohl vypadat váš web? Vyberte obor a napište název firmy. Jsou to ukázky, ne skutečné zakázky. |
 | Nabídka | Nejdřív uvidíte návrh, pak se rozhodnete. Po krátké konzultaci nebo dotazníku vám připravím návrh úvodní stránky zdarma. Nelíbí se? Nic neplatíte. |
 | CareTracker | Výkaz se vyplní sám. Zapíšete práci v mobilu, měsíční výkaz vznikne sám. Moje vlastní aplikace, zatím ve vývoji. |
 | O mně | Jednáte přímo se mnou. Web nebo aplikaci navrhnu, naprogramuji i spustím sám. |
