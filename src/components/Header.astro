@@ -565,7 +565,8 @@ const menuButtonClasses =
 	const fields = [
 		...document.querySelectorAll<HTMLElement>("main [data-field]"),
 	].filter((field) => !field.parentElement?.closest("[data-field]"));
-	const defaultBackground = getComputedStyle(document.body).backgroundColor;
+	const bottomEdge =
+		document.querySelector<HTMLElement>("[data-bottom-edge]");
 	let isPaintQueued = false;
 
 	function getFieldAt(line: number): HTMLElement | undefined {
@@ -575,17 +576,12 @@ const menuButtonClasses =
 		});
 	}
 
-	// Safari continues the page behind its bottom bar with the background of <html>. The body
-	// covers it everywhere else. At the very top it stays dark, there it shows above the header
-	// when the visitor pulls the page down.
-	function paintCanvas(): void {
-		const field =
-			window.scrollY > 0 ? getFieldAt(window.innerHeight - 1) : undefined;
-		const color = field
-			? getComputedStyle(field).backgroundColor
-			: defaultBackground;
-		const { style } = document.documentElement;
-		if (style.backgroundColor !== color) style.backgroundColor = color;
+	function paintBottomEdge(edge: HTMLElement): void {
+		const field = getFieldAt(edge.getBoundingClientRect().bottom - 1);
+		const color = getComputedStyle(field ?? document.body).backgroundColor;
+		if (edge.style.backgroundColor !== color) {
+			edge.style.backgroundColor = color;
+		}
 	}
 
 	function paintHeader(header: HTMLElement): void {
@@ -608,7 +604,7 @@ const menuButtonClasses =
 		const paint = (): void => {
 			isPaintQueued = false;
 			paintHeader(header);
-			paintCanvas();
+			if (bottomEdge) paintBottomEdge(bottomEdge);
 		};
 		const queuePaint = (): void => {
 			if (isPaintQueued) return;
