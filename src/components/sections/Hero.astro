@@ -23,10 +23,9 @@ const keystrokes = getKeystrokes(title);
 const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 ---
 
-<section class="pt-[clamp(1.5rem,4vw,3.5rem)]">
+<section data-intro class="pt-[clamp(1.5rem,4vw,3.5rem)]">
 	{/* Screen readers would spell out a heading split into letters. */}
 	<h1
-		data-typed-title
 		aria-label={`${title}.`}
 		class="text-display"
 		style={{ "--typing-end": `${getTypingEnd(keystrokes)}ms` }}
@@ -43,8 +42,10 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 		</span>
 	</h1>
 	<div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
-		<p class="max-w-[44ch] text-lead">{dictionary.hero.subtitle}</p>
-		<div class="flex flex-wrap gap-3">
+		<p class="subtitle max-w-[44ch] text-lead">
+			{dictionary.hero.subtitle}
+		</p>
+		<div class="actions flex flex-wrap gap-3">
 			<a href={getSectionHref("contact", locale)} class="button-primary">
 				{dictionary.hero.primaryCta}
 			</a>
@@ -60,12 +61,12 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 		<div
 			aria-hidden="true"
 			data-field="orange"
-			class="full-bleed absolute inset-x-0 top-[38%] bottom-0 -z-10"
+			class="ground full-bleed absolute inset-x-0 top-[38%] bottom-0 -z-10"
 		></div>
 		<div class="relative isolate mx-auto flex max-w-6xl items-end justify-center">
 			<a
 				href={getPath("project", locale, { slug: "nohy-v-cajku" })}
-				class="device w-[82%] md:w-[76%]"
+				class="device computer w-[82%] md:w-[76%]"
 			>
 				<Desktop>
 					<Image
@@ -80,7 +81,7 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 			</a>
 			<a
 				href={getPath("project", locale, { slug: "caretracker" })}
-				class="device relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]"
+				class="device handset relative -mb-[2%] -ml-[9%] w-[27%] shrink-0 md:-ml-[5%] md:w-[23%]"
 			>
 				<Phone screenColor="#f8f5fb">
 					<Image
@@ -97,7 +98,7 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 </section>
 
 <script>
-	// The heading is typed only for visitors who have just come, not on every return to the homepage.
+	// The intro plays only for visitors who have just come, not on every return to the homepage.
 	// The referrer tells them apart without storing anything in the browser.
 	const [navigation] = performance.getEntriesByType(
 		"navigation",
@@ -108,16 +109,15 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 			new URL(document.referrer).origin === location.origin);
 
 	if (isReturning) {
-		document
-			.querySelector("[data-typed-title]")
-			?.removeAttribute("data-typed-title");
+		document.querySelector("[data-intro]")?.removeAttribute("data-intro");
 	}
 </script>
 
 <style>
-	/* All letters keep their place from the start, so nothing moves while they appear. */
+	/* The first screen builds itself while the heading is being typed, so nobody waits for the
+	   offer. All letters keep their place from the start, so nothing moves while they appear. */
 	@media screen and (prefers-reduced-motion: no-preference) {
-		[data-typed-title] :global(.letter) {
+		[data-intro] :global(.letter) {
 			position: relative;
 			animation-name: appear;
 			animation-duration: 1ms;
@@ -126,7 +126,7 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 		}
 
 		/* The cursor of the dot animation (global.css), it waits behind the last typed letter. */
-		[data-typed-title] :global(.letter)::after {
+		[data-intro] :global(.letter)::after {
 			content: "";
 			position: absolute;
 			bottom: 0.21em;
@@ -140,7 +140,7 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 			animation-delay: var(--start);
 		}
 
-		[data-typed-title] :global([data-brand-dot]) {
+		[data-intro] :global([data-brand-dot]) {
 			animation-name: appear;
 			animation-duration: 1ms;
 			animation-delay: var(--typing-end);
@@ -148,14 +148,76 @@ const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 		}
 
 		/* The dot takes over as a cursor, so it changes from the dot while it is still hidden. */
-		[data-typed-title] :global([data-brand-dot] > span) {
+		[data-intro] :global([data-brand-dot] > span) {
 			animation-delay: calc(var(--typing-end) - 280ms);
+		}
+
+		[data-intro] :is(.subtitle, .actions, .ground, .device) {
+			animation-duration: 800ms;
+			animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+			animation-fill-mode: backwards;
+		}
+
+		[data-intro] :is(.subtitle, .actions) {
+			animation-name: settle;
+			animation-delay: 300ms;
+		}
+
+		[data-intro] .actions {
+			animation-delay: 450ms;
+		}
+
+		[data-intro] .ground {
+			animation-name: raise-ground;
+			animation-delay: 750ms;
+		}
+
+		[data-intro] .device {
+			animation-name: rise;
+			animation-duration: 1000ms;
+			animation-delay: 900ms;
+		}
+
+		[data-intro] .handset {
+			animation-delay: 1150ms;
 		}
 	}
 
 	@keyframes appear {
 		from {
 			visibility: hidden;
+		}
+	}
+
+	@keyframes settle {
+		from {
+			opacity: 0;
+			translate: 0 1rem;
+		}
+	}
+
+	/* full-bleed paints outside the box, so the sides must not be cut. */
+	@keyframes raise-ground {
+		from {
+			clip-path: inset(100% -100vw 0);
+		}
+
+		to {
+			clip-path: inset(0 -100vw);
+		}
+	}
+
+	/* Rises from behind the line it stands on: the part still below the line is cut off.
+	   The negative sides leave room for the shadows. */
+	@keyframes rise {
+		from {
+			clip-path: inset(-20% -20% 100%);
+			translate: 0 100%;
+		}
+
+		to {
+			clip-path: inset(-20% -20% 0);
+			translate: none;
 		}
 	}
 
