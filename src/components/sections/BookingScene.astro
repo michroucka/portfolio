@@ -25,7 +25,9 @@ const { locale } = Astro.props;
 const { booking } = getDictionary(locale);
 const slug = "nohy-v-cajku";
 const project = await getEntry("projects", `${locale}/${slug}`);
-if (!project) throw new Error(`Project ${slug} has no ${locale} version`);
+if (!project?.data.liveUrl) {
+	throw new Error(`Project ${slug} has no ${locale} version with a liveUrl`);
+}
 
 const phoneScreens = [bookingTime, bookingConfirmed];
 ---
@@ -504,7 +506,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 
 	/* The live scene. BookingScene's script asks the pin whether it is sticky, so this is the only
 	   place that decides. The height is in em, so that enlarged text switches the scene off. */
-	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) {
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) {
 		.scene {
 			height: 460svh;
 			container-type: inline-size;
@@ -525,7 +527,8 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 			flex: 1;
 			max-height: var(--stage-height);
 			margin-top: 1rem;
-			perspective: 2400px;
+			/* Far away, so that the page does not widen over the words beside it as it turns. */
+			perspective: 12000px;
 		}
 
 		.calendar,
@@ -637,7 +640,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 	}
 
 	/* Below lg there is no room for a second device, a confirmation stands in for the phone. */
-	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width < 64rem) {
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width < 64rem) {
 		/* A page turning up would vanish in the middle of the screen here. It is torn off instead:
 		   first it comes loose and hangs by its right corner, then it leaves to the lower left. */
 		.sheet {
@@ -688,7 +691,7 @@ const phoneScreens = [bookingTime, bookingConfirmed];
 		}
 	}
 
-	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width >= 64rem) {
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 40em) and (width >= 64rem) {
 		/* Just past a right angle, so that the page disappears edge-on. */
 		.sheet {
 			transform-origin: 50% 0;

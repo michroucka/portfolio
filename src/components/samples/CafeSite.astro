@@ -104,7 +104,7 @@ const { texts, sizes } = Astro.props;
 	.name :global(b) {
 		display: block;
 		font-family: "Gloock", serif;
-		font-size: min(19cqw, 176cqw / var(--name-length));
+		font-size: min(19cqw, 176cqw / var(--name-width));
 		font-weight: 400;
 		line-height: 1;
 		letter-spacing: -0.03em;
@@ -163,8 +163,8 @@ const { texts, sizes } = Astro.props;
 		.name :global(b) {
 			font-size: min(
 				25cqw,
-				166cqw / var(--longest-word),
-				330cqw / var(--name-length)
+				166cqw / var(--widest-word),
+				330cqw / var(--name-width)
 			);
 			line-height: 0.95;
 			text-wrap: balance;

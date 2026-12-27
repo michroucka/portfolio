@@ -2,16 +2,21 @@
 interface Props {
 	// Colour of the strip behind the camera, taken from the top edge of the screenshot.
 	screenColor: string;
+	/** The picture reaches to the top edge, for one that would look cut off below the camera. */
+	isUnderCamera?: boolean;
 }
 
-const { screenColor } = Astro.props;
+const { screenColor, isUnderCamera = false } = Astro.props;
 // Slot: a 390 × 844 screenshot. It starts below the camera, as a page does on a real phone,
 // and the overflow is cut off at the bottom. Sizes are percentages, so the device scales as a whole.
 ---
 
 <div class="phone">
 	<div class="bezel">
-		<div class="screen" style={{ backgroundColor: screenColor }}>
+		<div
+			class:list={["screen", isUnderCamera && "under-camera"]}
+			style={{ backgroundColor: screenColor }}
+		>
 			<span class="camera"></span>
 			<slot />
 		</div>
@@ -73,6 +78,10 @@ const { screenColor } = Astro.props;
 		overflow: hidden;
 		padding-top: 12%;
 		border-radius: 14.5% / 6.7%;
+	}
+
+	.under-camera {
+		padding-top: 0;
 	}
 
 	.screen > :global(img) {

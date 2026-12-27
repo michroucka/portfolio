@@ -14,6 +14,11 @@ interface Props {
 const { locale } = Astro.props;
 const { careTracker } = getDictionary(locale);
 const project = await getEntry("projects", `${locale}/caretracker`);
+if (!project?.data.demoUrl) {
+	throw new Error(
+		`Project caretracker has no ${locale} version with a demoUrl`,
+	);
+}
 ---
 
 <section
@@ -30,7 +35,7 @@ const project = await getEntry("projects", `${locale}/caretracker`);
 			<p class="mt-4 max-w-[45ch]">{careTracker.note}</p>
 			<div class="mt-7 flex flex-wrap gap-3">
 				<a
-					href={project?.data.demoUrl}
+					href={project.data.demoUrl}
 					target="_blank"
 					rel="noopener"
 					class="button-light"

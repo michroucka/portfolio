@@ -56,3 +56,58 @@ const structuredData = buildProfessionalService(locale, Astro.site);
 	</div>
 	<Contact services={services} locale={locale} showsCalculatorHint />
 </BaseLayout>
+
+<script>
+	// The pinned scenes are several windows long and become short sections when a phone is turned
+	// on its side. The page would then end up in another section, so it returns to the same one.
+	const sections = [
+		...document.querySelectorAll<HTMLElement>(
+			":is(main, #projects, #collaboration) > :not(#projects, #collaboration, script)",
+		),
+	];
+	let current = sections[0];
+	let progress = 0;
+	let isRecordQueued = false;
+
+	const record = (): void => {
+		isRecordQueued = false;
+		const middle = window.innerHeight / 2;
+		const section = sections.findLast(
+			(section) => section.getBoundingClientRect().top <= middle,
+		);
+		if (!section) return;
+		const { top, height } = section.getBoundingClientRect();
+		current = section;
+		progress = Math.min((middle - top) / height, 1);
+	};
+
+	const restore = (): void => {
+		const { top, height } = current.getBoundingClientRect();
+		window.scrollBy({
+			top: top + progress * height - window.innerHeight / 2,
+			behavior: "instant",
+		});
+	};
+
+	// The frame callback runs after the media queries of a resize, so the scroll that the browser
+	// does on its own while turning is not recorded before restore() reads the old place.
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (isRecordQueued) return;
+			isRecordQueued = true;
+			requestAnimationFrame(record);
+		},
+		{ passive: true },
+	);
+	record();
+
+	// The conditions under which the scenes are pinned.
+	for (const query of [
+		"(height >= 40em)",
+		"(width >= 48rem)",
+		"(width >= 64rem)",
+	]) {
+		window.matchMedia(query).addEventListener("change", restore);
+	}
+</script>

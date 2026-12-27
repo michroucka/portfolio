@@ -20,9 +20,9 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 		<div data-samples class="samples">
 			<div
 				data-reveal
-				class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between"
+				class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"
 			>
-				<fieldset class="min-w-0">
+				<fieldset class="min-w-0 lg:shrink-0">
 					<legend class="sr-only">{samples.tradeLabel}</legend>
 					<div class="flex flex-wrap rounded-3xl bg-soft p-1.5">
 						{trades.map((id, index) => (
@@ -106,7 +106,7 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 		flex: 1;
 		place-items: center;
 		min-height: 2.9rem;
-		padding-inline: 0.75rem;
+		padding-inline: 0.5rem;
 		font-weight: 700;
 		cursor: pointer;
 		border-radius: 999px;
@@ -119,6 +119,14 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 	.trade:has(:checked) {
 		color: var(--theme-background);
 		background-color: var(--theme-foreground);
+	}
+
+	@media (forced-colors: active) {
+		.trade:has(:checked) {
+			color: HighlightText;
+			background-color: Highlight;
+			forced-color-adjust: none;
+		}
 	}
 
 	.trade:has(:focus-visible) {
@@ -168,7 +176,7 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 	   and the phone makes room for it. Browsers without scroll-driven animations, low windows and
 	   reduced motion show the devices one below the other. */
 	@supports (animation-timeline: view()) {
-		@media (width < 48rem) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
+		@media screen and (width < 48rem) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
 			.deck {
 				height: 220svh;
 				view-timeline-name: --samples;

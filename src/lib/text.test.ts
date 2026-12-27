@@ -49,17 +49,29 @@ describe("splitWords", () => {
 });
 
 describe("getNameFit", () => {
-	it("measures the whole name and its longest word", () => {
-		expect(getNameFit("Kavárna U Mlýna")).toEqual({
-			"--name-length": 15,
-			"--longest-word": 7,
-		});
+	it("measures the whole name and its widest word", () => {
+		const fit = getNameFit("Kavárna U Mlýna");
+		expect(fit["--name-width"]).toBeCloseTo(15.15);
+		expect(fit["--widest-word"]).toBeCloseTo(7.35);
+	});
+
+	it.each([
+		["KAVÁRNA", "Kavárna"],
+		["MAMMA MIA", "Mamma Mia"],
+		["Mamma", "Terra"],
+	])("counts %s as wider than %s", (wider, narrower) => {
+		expect(getNameFit(wider)["--name-width"]).toBeGreaterThan(
+			getNameFit(narrower)["--name-width"],
+		);
+		expect(getNameFit(wider)["--widest-word"]).toBeGreaterThan(
+			getNameFit(narrower)["--widest-word"],
+		);
 	});
 
 	it("never returns zero, which CSS could not divide by", () => {
 		expect(getNameFit("")).toEqual({
-			"--name-length": 1,
-			"--longest-word": 1,
+			"--name-width": 1,
+			"--widest-word": 1,
 		});
 	});
 });

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import calendar from "../../assets/projects/nohy-v-cajku/screens/admin-calendar-tablet.png";
+import calendar from "../../assets/projects/nohy-v-cajku/screens/admin-calendar-tablet-crop.png";
 import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import ServiceCard from "../cards/ServiceCard.astro";
@@ -34,7 +34,7 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 					alt={dictionary.services.calendarAlt}
 					widths={[700, 1100, 1600]}
 					sizes="(min-width: 1024px) 800px, 130vw"
-					class="h-[clamp(14rem,30vw,27rem)] w-full object-cover object-left-top"
+					class="h-[clamp(14rem,30vw,27rem)] lg:h-auto w-full object-cover object-left-top"
 				/>
 			</div>
 		</ServiceCard>
@@ -61,11 +61,12 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 	   price stay and the rest scrolls under them. Then it stands still for a while and the next one
 	   slides over it from below. Everything follows the scroll of the page, nothing scrolls inside. */
 	@supports (animation-timeline: view()) {
-		@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+		@media screen and (width < 48rem) and (prefers-reduced-motion: no-preference) {
 			.cards {
 				--stop-top: calc(var(--header-height) + 1rem);
 				--stop-bottom: 1rem;
 				--pause: 12rem;
+				/* dvh, because the scroll timelines measure the window as it is right now. */
 				--room: calc(100dvh - var(--stop-top) - var(--stop-bottom));
 
 				/* A short card still fills the screen, so the next one never shows during the pause. */
@@ -145,13 +146,11 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 	}
 
 	@keyframes fade-under {
-		40% {
-			opacity: 1;
-		}
-
 		to {
 			scale: 0.92;
 			opacity: 0;
+			/* The faded card still lies over the button below the cards. */
+			pointer-events: none;
 		}
 	}
 </style>
