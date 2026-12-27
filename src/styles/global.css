@@ -613,6 +613,21 @@ body {
 }
 
 /* The native box cannot be rounded, so it is drawn here; forced colors get the native one back. */
+/* Draws the short stroke (the bottom border) first and then the long one (the right border). */
+@keyframes check-draw {
+	from {
+		clip-path: inset(calc(100% - 0.15625rem) 100% 0 0);
+	}
+
+	35% {
+		clip-path: inset(calc(100% - 0.15625rem) 0 0 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
 @utility form-checkbox {
 	@apply grid size-6 shrink-0 cursor-pointer appearance-none place-items-center rounded-[0.5rem] border-2 border-input bg-background;
 
@@ -635,6 +650,28 @@ body {
 		visibility: visible;
 	}
 
+	@media (prefers-reduced-motion: no-preference) {
+		&,
+		&::before {
+			transition-property:
+				background-color, border-color, opacity, visibility;
+			transition-duration: 200ms;
+			transition-timing-function: var(
+				--default-transition-timing-function
+			);
+		}
+
+		&:not(:checked)::before {
+			opacity: 0;
+		}
+
+		&:checked::before {
+			animation-name: check-draw;
+			animation-duration: 260ms;
+			animation-timing-function: ease-out;
+		}
+	}
+
 	&:focus-visible {
 		@apply outline-2 outline-offset-2 outline-accent;
 	}
@@ -650,6 +687,13 @@ body {
 
 @utility contact-form-error {
 	@apply text-accent not-empty:mt-2;
+}
+
+@keyframes picker-open {
+	from {
+		opacity: 0;
+		translate: 0 -0.5rem;
+	}
 }
 
 /* Customizable select (appearance: base-select) styles the picker like the rest of the site.
@@ -679,7 +723,8 @@ body {
 		}
 
 		&:open::picker-icon {
-			rotate: 180deg;
+			/* Safari does not paint "rotate" here. */
+			transform: rotate(180deg);
 		}
 
 		&::picker(select) {
@@ -717,7 +762,7 @@ body {
 			}
 
 			&::picker-icon {
-				transition-property: rotate;
+				transition-property: transform;
 				transition-duration: var(--default-transition-duration);
 				transition-timing-function: var(
 					--default-transition-timing-function
@@ -747,6 +792,22 @@ body {
 				&:open::picker(select) {
 					opacity: 0;
 					translate: 0 -0.5rem;
+				}
+			}
+
+			/* Safari runs the opening transition only sometimes, but an animation every time.
+			   It hides the picker at once on close, whatever the styles say. */
+			@supports not (overlay: auto) {
+				&::picker(select) {
+					transition-property: none;
+				}
+
+				&:open::picker(select) {
+					animation-name: picker-open;
+					animation-duration: var(--default-transition-duration);
+					animation-timing-function: var(
+						--default-transition-timing-function
+					);
 				}
 			}
 		}

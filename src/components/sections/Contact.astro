@@ -223,42 +223,50 @@ const messagesJson = toInlineJson(
 			></p>
 		</div>
 
-		<label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
-			<input
-				type="checkbox"
-				name="wantsDesign"
-				value="yes"
-				data-wants-design
-				class="form-checkbox"
-			/>
-			<span class="[text-box:trim-both_cap_alphabetic]">
-				{dictionary.contact.form.wantsDesign}
-			</span>
-		</label>
-		<div class="hidden grid-cols-1 gap-6 group-has-[[data-wants-design]:checked]/form:grid">
-			{linkFields.map(({ name, id, label }) => (
-				<div>
-					<label for={id} class="contact-form-label">
-						{label}{" "}
-						<span class="text-muted font-normal font-stretch-normal">
-							{dictionary.contact.form.optional}
-						</span>
-					</label>
-					<input
-						type="text"
-						name={name}
-						id={id}
-						maxlength={LINKS_MAX_LENGTH}
-						aria-describedby={`${id}-error`}
-						class="contact-form-field"
-					/>
-					<p
-						id={`${id}-error`}
-						class="contact-form-error"
-						data-field-error={name}
-					></p>
+		{/* One grid item, so the folded fields add no form gap. */}
+		<div>
+			<label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
+				<input
+					type="checkbox"
+					name="wantsDesign"
+					value="yes"
+					data-wants-design
+					class="form-checkbox"
+				/>
+				<span class="[text-box:trim-both_cap_alphabetic]">
+					{dictionary.contact.form.wantsDesign}
+				</span>
+			</label>
+			<div class="invisible grid grid-rows-[0fr] group-has-[[data-wants-design]:checked]/form:visible group-has-[[data-wants-design]:checked]/form:-mb-1 group-has-[[data-wants-design]:checked]/form:grid-rows-[1fr] motion-safe:transition-[grid-template-rows,margin-bottom,visibility]">
+				<div class="min-h-0 overflow-y-clip">
+					{/* The bottom padding keeps the focus outline of the last field from being clipped. */}
+					<div class="grid grid-cols-1 gap-6 pt-5 pb-1">
+						{linkFields.map(({ name, id, label }) => (
+							<div>
+								<label for={id} class="contact-form-label">
+									{label}{" "}
+									<span class="text-muted font-normal font-stretch-normal">
+										{dictionary.contact.form.optional}
+									</span>
+								</label>
+								<input
+									type="text"
+									name={name}
+									id={id}
+									maxlength={LINKS_MAX_LENGTH}
+									aria-describedby={`${id}-error`}
+									class="contact-form-field"
+								/>
+								<p
+									id={`${id}-error`}
+									class="contact-form-error"
+									data-field-error={name}
+								></p>
+							</div>
+						))}
+					</div>
 				</div>
-			))}
+			</div>
 		</div>
 
 		{/* select-none keeps the label out of the text when a visitor copies the whole page. */}
