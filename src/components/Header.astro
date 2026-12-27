@@ -109,8 +109,6 @@ const menuButtonClasses =
 		))}
 	</nav>
 
-	<!-- On close the dialog loses [open] immediately but stays visible for the transition (allow-discrete),
-	     so its position and layout must not depend on [open] – only display (open:block). -->
 	<dialog
 		data-menu
 		tabindex="-1"
@@ -269,12 +267,12 @@ const menuButtonClasses =
 		background-color: var(--theme-accent);
 	}
 
-	dialog[open] .menu-mark > span {
+	dialog[open]:not([data-closing]) .menu-mark > span {
 		scale: 0;
 	}
 
-	dialog[open] .menu-mark::before,
-	dialog[open] .menu-mark::after {
+	dialog[open]:not([data-closing]) .menu-mark::before,
+	dialog[open]:not([data-closing]) .menu-mark::after {
 		width: 1.5rem;
 		height: 0.2rem;
 		translate: 0 0;
@@ -282,27 +280,27 @@ const menuButtonClasses =
 		background-color: var(--theme-foreground);
 	}
 
-	dialog[open] .menu-mark::after {
+	dialog[open]:not([data-closing]) .menu-mark::after {
 		rotate: -45deg;
 	}
 
 	@starting-style {
-		dialog[open] .menu-mark > span {
+		dialog[open]:not([data-closing]) .menu-mark > span {
 			scale: 1;
 		}
 
-		dialog[open] .menu-mark::before,
-		dialog[open] .menu-mark::after {
+		dialog[open]:not([data-closing]) .menu-mark::before,
+		dialog[open]:not([data-closing]) .menu-mark::after {
 			width: 0.4rem;
 			height: 0.4rem;
 			rotate: 0deg;
 		}
 
-		dialog[open] .menu-mark::before {
+		dialog[open]:not([data-closing]) .menu-mark::before {
 			translate: -0.625rem 0;
 		}
 
-		dialog[open] .menu-mark::after {
+		dialog[open]:not([data-closing]) .menu-mark::after {
 			translate: 0.625rem 0;
 			background-color: var(--theme-accent);
 		}
@@ -325,13 +323,13 @@ const menuButtonClasses =
 		.menu-mark > span,
 		.menu-mark::before,
 		.menu-mark::after,
-		dialog[open] .menu-mark::before,
-		dialog[open] .menu-mark::after {
+		dialog[open]:not([data-closing]) .menu-mark::before,
+		dialog[open]:not([data-closing]) .menu-mark::after {
 			background-color: ButtonText;
 		}
 	}
 
-	:global(html:has(dialog[open])) {
+	:global(html:has(dialog[open]:not([data-closing]))) {
 		overflow: hidden;
 	}
 
@@ -372,46 +370,43 @@ const menuButtonClasses =
 		translate: 0 -1rem;
 	}
 
-	dialog[data-menu][open] {
+	dialog[data-menu][open]:not([data-closing]) {
 		background-color: var(--theme-surface);
 		clip-path: inset(
 			0 0 0 0 round 0 0 var(--card-radius) var(--card-radius)
 		);
 	}
 
-	dialog[data-menu][open]::backdrop {
+	dialog[data-menu][open]:not([data-closing])::backdrop {
 		opacity: 1;
 	}
 
-	dialog[data-menu][open] nav a {
+	dialog[data-menu][open]:not([data-closing]) nav a {
 		opacity: 1;
 		translate: 0;
 	}
 
 	@starting-style {
-		dialog[data-menu][open] {
+		dialog[data-menu][open]:not([data-closing]) {
 			background-color: var(--theme-background);
 			clip-path: inset(
 				0 0 calc(100% - var(--header-height)) 0 round 0 0
 					var(--card-radius) var(--card-radius)
 			);
 		}
-		dialog[data-menu][open]::backdrop {
+		dialog[data-menu][open]:not([data-closing])::backdrop {
 			opacity: 0;
 		}
-		dialog[data-menu][open] nav a {
+		dialog[data-menu][open]:not([data-closing]) nav a {
 			opacity: 0;
 			translate: 0 -1rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* display + overlay (allow-discrete) keep the dialog visible until the close transition ends */
 		dialog[data-menu],
 		dialog[data-menu]::backdrop {
-			transition-property:
-				opacity, background-color, clip-path, display, overlay;
-			transition-behavior: allow-discrete;
+			transition-property: opacity, background-color, clip-path;
 			transition-duration: 300ms;
 			transition-timing-function: var(
 				--default-transition-timing-function
@@ -424,7 +419,7 @@ const menuButtonClasses =
 				--default-transition-timing-function
 			);
 		}
-		dialog[data-menu][open] nav a {
+		dialog[data-menu][open]:not([data-closing]) nav a {
 			transition-delay: calc(var(--index, 4) * 40ms);
 		}
 	}
@@ -448,17 +443,32 @@ const menuButtonClasses =
 		openButton.setAttribute("aria-expanded", "true");
 	};
 
-	const closeMenu = (): void => {
+	// The menu folds up while it is still open and only then closes. Safari cannot keep a closed
+	// dialog on the screen for a transition (it does not support "overlay").
+	const closeMenu = async (): Promise<void> => {
+		if (!menu.open || "closing" in menu.dataset) return;
+		menu.dataset.closing = "";
+		await Promise.allSettled(
+			menu
+				.getAnimations({ subtree: true })
+				.map((animation) => animation.finished),
+		);
 		menu.close();
 	};
 
-	// "close" also covers Esc, which never goes through closeMenu.
+	// Esc would close the menu at once.
+	menu.addEventListener("cancel", (event) => {
+		event.preventDefault();
+		void closeMenu();
+	});
+
 	menu.addEventListener("close", () => {
+		delete menu.dataset.closing;
 		openButton.setAttribute("aria-expanded", "false");
 	});
 
 	openButton.addEventListener("click", openMenu);
-	closeButton.addEventListener("click", closeMenu);
+	closeButton.addEventListener("click", () => void closeMenu());
 
 	menu.addEventListener("click", (event) => {
 		if (!(event.target instanceof Element)) {
@@ -467,7 +477,7 @@ const menuButtonClasses =
 
 		// A click on the backdrop reports the dialog itself.
 		if (event.target === menu || event.target.closest("a")) {
-			closeMenu();
+			void closeMenu();
 		}
 	});
 
@@ -475,7 +485,7 @@ const menuButtonClasses =
 
 	desktopQuery.addEventListener("change", (event) => {
 		if (event.matches) {
-			closeMenu();
+			void closeMenu();
 		}
 	});
 </script>
