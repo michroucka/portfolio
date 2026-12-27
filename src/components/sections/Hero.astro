@@ -6,7 +6,9 @@ import { getDictionary, type Locale } from "../../i18n";
 import { getPath } from "../../i18n/routes";
 import { getSectionHref } from "../../lib/sections";
 import { splitLastWord } from "../../lib/text";
+import { getKeystrokes, getTypingEnd, typingDelay } from "../../lib/typing";
 import BrandDot from "../BrandDot.astro";
+import TypedLetters from "../TypedLetters.astro";
 import Desktop from "../devices/Desktop.astro";
 import Phone from "../devices/Phone.astro";
 
@@ -16,12 +18,29 @@ interface Props {
 
 const { locale } = Astro.props;
 const dictionary = getDictionary(locale);
-const titleParts = splitLastWord(dictionary.hero.title);
+const { title } = dictionary.hero;
+const keystrokes = getKeystrokes(title);
+const lastWordStart = title.length - splitLastWord(title).lastWord.length;
 ---
 
 <section class="pt-[clamp(1.5rem,4vw,3.5rem)]">
-	<h1 class="text-display">
-		{titleParts.lead} <BrandDot animated>{titleParts.lastWord}</BrandDot>
+	{/* Screen readers would spell out a heading split into letters. */}
+	<h1
+		data-typed-title
+		aria-label={`${title}.`}
+		class="text-display"
+		style={{ "--typing-end": `${getTypingEnd(keystrokes)}ms` }}
+	>
+		<span aria-hidden="true">
+			<span
+				class="letter"
+				style={{ "--start": "0ms", "--duration": `${typingDelay}ms` }}
+			></span>
+			<TypedLetters keystrokes={keystrokes.slice(0, lastWordStart)} />
+			<BrandDot animated>
+				<TypedLetters keystrokes={keystrokes.slice(lastWordStart)} />
+			</BrandDot>
+		</span>
 	</h1>
 	<div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
 		<p class="max-w-[44ch] text-lead">{dictionary.hero.subtitle}</p>
@@ -77,7 +96,76 @@ const titleParts = splitLastWord(dictionary.hero.title);
 	</div>
 </section>
 
+<script>
+	// The heading is typed only for visitors who have just come, not on every return to the homepage.
+	// The referrer tells them apart without storing anything in the browser.
+	const [navigation] = performance.getEntriesByType(
+		"navigation",
+	) as PerformanceNavigationTiming[];
+	const isReturning =
+		navigation?.type === "back_forward" ||
+		(document.referrer !== "" &&
+			new URL(document.referrer).origin === location.origin);
+
+	if (isReturning) {
+		document
+			.querySelector("[data-typed-title]")
+			?.removeAttribute("data-typed-title");
+	}
+</script>
+
 <style>
+	/* All letters keep their place from the start, so nothing moves while they appear. */
+	@media screen and (prefers-reduced-motion: no-preference) {
+		[data-typed-title] :global(.letter) {
+			position: relative;
+			animation-name: appear;
+			animation-duration: 1ms;
+			animation-delay: var(--start);
+			animation-fill-mode: backwards;
+		}
+
+		/* The cursor of the dot animation (global.css), it waits behind the last typed letter. */
+		[data-typed-title] :global(.letter)::after {
+			content: "";
+			position: absolute;
+			bottom: 0.21em;
+			left: calc(100% + 0.065em);
+			width: 0.4447em;
+			height: 0.145em;
+			background-color: var(--theme-accent);
+			opacity: 0;
+			animation-name: wait;
+			animation-duration: var(--duration);
+			animation-delay: var(--start);
+		}
+
+		[data-typed-title] :global([data-brand-dot]) {
+			animation-name: appear;
+			animation-duration: 1ms;
+			animation-delay: var(--typing-end);
+			animation-fill-mode: backwards;
+		}
+
+		/* The dot takes over as a cursor, so it changes from the dot while it is still hidden. */
+		[data-typed-title] :global([data-brand-dot] > span) {
+			animation-delay: calc(var(--typing-end) - 280ms);
+		}
+	}
+
+	@keyframes appear {
+		from {
+			visibility: hidden;
+		}
+	}
+
+	@keyframes wait {
+		from,
+		to {
+			opacity: 1;
+		}
+	}
+
 	.device:focus-visible {
 		outline: 2px solid var(--theme-foreground);
 		outline-offset: 0.5rem;

@@ -216,6 +216,7 @@ Poznámky k provedení:
 
 - [x] Nové pořadí, pole a texty podle oddílu 3. Diář zatím ve statické podobě, web se jménem firmy se přidá až v úkolu 5.
 - [x] Hero: velký nadpis, pod ním podtitul s tlačítky, zařízení stojí na oranžovém pruhu.
+- [x] Nadpis v hero se při příchodu na web napíše po písmenech, jen v CSS (`src/lib/typing.ts` počítá časy). Návrat z podstránky pozná skript podle `document.referrer`, do prohlížeče se nic neukládá.
 - [x] CareTracker, O mně, postup a kontakt podle tabulky polí. Svislé mezery zhruba o třetinu menší než v návrhu.
 - [x] Pořadí v menu odpovídá pořadí na stránce, kotvy a tečka v menu fungují.
 - [x] Odkazy na případové studie a kalkulačku zůstávají.

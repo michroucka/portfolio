@@ -92,6 +92,8 @@ Druhé místo tečky je navigace: malá tečka (5 px) za odkazem, na jeho úča�
 3. po 3 bliknutích se vrátí do tečky
 
 - Jen na tečce hlavního nadpisu v hero sekci, jednou po načtení.
+- Při příchodu na web se nadpis nejdřív napíše písmeno po písmenu (asi 2,5 s) a podtržítko jde za textem. Pak třikrát
+  blikne a stáhne se do tečky. Při návratu na úvodní stránku z podstránky se nepíše, animuje se jen tečka.
 - `prefers-reduced-motion: reduce` → bez animace, statická tečka.
 - Klidový stav loga je vždy „mr.“, nikdy „mr_“.
 

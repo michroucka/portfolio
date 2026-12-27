@@ -1,0 +1,17 @@
+---
+import type { Keystroke } from "../lib/typing";
+
+interface Props {
+	keystrokes: Keystroke[];
+}
+
+const { keystrokes } = Astro.props;
+---
+
+{keystrokes.map(({ letter, start, duration }) => (
+	<span
+		class="letter"
+		style={{ "--start": `${start}ms`, "--duration": `${duration}ms` }}
+		set:text={letter}
+	/>
+))}
