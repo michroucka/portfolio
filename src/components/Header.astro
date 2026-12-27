@@ -565,15 +565,31 @@ const menuButtonClasses =
 	const fields = [
 		...document.querySelectorAll<HTMLElement>("main [data-field]"),
 	].filter((field) => !field.parentElement?.closest("[data-field]"));
+	const defaultBackground = getComputedStyle(document.body).backgroundColor;
 	let isPaintQueued = false;
 
-	function paintHeader(header: HTMLElement): void {
-		isPaintQueued = false;
-		const line = header.offsetHeight;
-		const color = fields.findLast((field) => {
+	function getFieldAt(line: number): HTMLElement | undefined {
+		return fields.findLast((field) => {
 			const { top, bottom } = field.getBoundingClientRect();
 			return top <= line && bottom > line;
-		})?.dataset.field;
+		});
+	}
+
+	// Safari continues the page behind its bottom bar with the background of <html>. The body
+	// covers it everywhere else. At the very top it stays dark, there it shows above the header
+	// when the visitor pulls the page down.
+	function paintCanvas(): void {
+		const field =
+			window.scrollY > 0 ? getFieldAt(window.innerHeight - 1) : undefined;
+		const color = field
+			? getComputedStyle(field).backgroundColor
+			: defaultBackground;
+		const { style } = document.documentElement;
+		if (style.backgroundColor !== color) style.backgroundColor = color;
+	}
+
+	function paintHeader(header: HTMLElement): void {
+		const color = getFieldAt(header.offsetHeight)?.dataset.field;
 		if (color === header.dataset.field) return;
 
 		if (color) header.dataset.field = color;
@@ -589,12 +605,17 @@ const menuButtonClasses =
 	// Not an IntersectionObserver: its line below the header would depend on the window height,
 	// and phones shrink the window before they report it, so the header flashed dark on the way up.
 	if (header && fields.length > 0) {
+		const paint = (): void => {
+			isPaintQueued = false;
+			paintHeader(header);
+			paintCanvas();
+		};
 		const queuePaint = (): void => {
 			if (isPaintQueued) return;
 			isPaintQueued = true;
-			requestAnimationFrame(() => paintHeader(header));
+			requestAnimationFrame(paint);
 		};
-		paintHeader(header);
+		paint();
 		window.addEventListener("scroll", queuePaint, { passive: true });
 		window.addEventListener("resize", queuePaint);
 	}

@@ -296,6 +296,7 @@
 }
 
 /* --theme-*, not --color-*: Tailwind declares those on :root, where they keep the root values. */
+html,
 body,
 [data-field] {
 	background-color: var(--theme-background);

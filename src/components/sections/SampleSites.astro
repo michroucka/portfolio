@@ -188,6 +188,8 @@ const trades: Trade[] = ["carpenter", "electrician", "cafe"];
 				display: flex;
 				flex-direction: column;
 				height: calc(100svh - var(--header-height));
+				/* For the bottom bar of Safari, see BookingScene.astro. */
+				background-color: var(--theme-background);
 				margin-inline: calc(-1 * var(--page-margin));
 				padding: 1.25rem var(--page-margin);
 				overflow-x: clip;
