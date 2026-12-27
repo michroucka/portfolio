@@ -106,6 +106,16 @@ const messagesJson = toInlineJson(
 		data-reveal
 		novalidate
 	>
+		{/* Shown by the script of the calculator once it fills in the message. */}
+		{!showsCalculatorHint && (
+			<p
+				data-selection-note
+				hidden
+				class="rounded-field bg-surface px-4 py-3 font-semibold"
+			>
+				{dictionary.contact.calculatorSelection}
+			</p>
+		)}
 		<div>
 			<label for="contact-name" class="contact-form-label">
 				{dictionary.contact.form.name}

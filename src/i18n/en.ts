@@ -36,9 +36,9 @@ export const en: Dictionary = {
 		skipToMain: "Skip to content",
 	},
 	home: {
-		title: "Michal Roučka – websites and apps for businesses and sole traders",
+		title: "Websites and apps for small firms in Czechia – Michal Roučka",
 		description:
-			"I design and build websites, booking systems and custom applications for businesses and sole traders in the Pilsen Region, Prague and across Czechia. Clear prices up front, first consultation free.",
+			"Websites, booking systems and custom apps for businesses and sole traders. Guide prices up front, first consultation free.",
 	},
 	hero: {
 		title: "Websites and apps for businesses and sole traders",
@@ -90,7 +90,7 @@ export const en: Dictionary = {
 			menu: ["Work", "Workshop", "Contact"],
 			headline: "Furniture to outlive you",
 			text: "Solid wood kitchens, wardrobes and tables. Measured, made and fitted.",
-			cta: "Book a measurement",
+			cta: "Book an appointment",
 			works: { kitchen: "Oak kitchen", dining: "Dining table" },
 		},
 		electrician: {
@@ -114,10 +114,10 @@ export const en: Dictionary = {
 			tagline: "Fresh coffee from 7:30",
 			links: ["Menu", "About", "Find us"],
 			menu: [
-				{ item: "Espresso", price: "CZK 55" },
-				{ item: "Cappuccino", price: "CZK 70" },
-				{ item: "Flat white", price: "CZK 80" },
-				{ item: "Cake of the day", price: "CZK 65" },
+				{ item: "Espresso", price: "CZK\u00a055" },
+				{ item: "Cappuccino", price: "CZK\u00a070" },
+				{ item: "Flat white", price: "CZK\u00a080" },
+				{ item: "Cake of the day", price: "CZK\u00a065" },
 			],
 			cta: "Book a table",
 		},
@@ -231,7 +231,7 @@ export const en: Dictionary = {
 			},
 			{
 				title: "Everything is yours",
-				text: "The domain and hosting are in your name.",
+				text: "The domain and hosting are in your name, and the website is yours once it’s paid for.",
 			},
 		],
 		photoAlt: "Portrait of Michal Roučka",
@@ -250,7 +250,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "What will I pay after launch?",
-				answer: "A .cz domain costs around CZK 200 a year and hosting for a typical website roughly CZK 1,100 to 2,000 a year, more for applications depending on their complexity. You pay the providers directly for both. Website care by me is optional and we agree on it separately.",
+				answer: "A .cz domain costs around CZK\u00a0200 a year and hosting for a typical website roughly CZK\u00a01,100 to 2,000 a year, more for applications and websites with bookings, depending on their complexity. You pay the providers directly for both. Ongoing maintenance is optional and agreed separately.",
 			},
 			{
 				question: "When do I pay?",
@@ -266,7 +266,7 @@ export const en: Dictionary = {
 			},
 			{
 				question: "What if something doesn’t work or I don’t like it?",
-				answer: "I fix functional errors for free for 6 months after handover. In the first month you also get up to 5 hours of changes included in the price, as long as they stay within the agreed scope.",
+				answer: "If something breaks, I’ll fix it free of charge for 6 months after handover. In the first month you also get up to 5 hours of changes included in the price, as long as they stay within the agreed scope.",
 			},
 			{
 				question: "What technologies do you use?",
@@ -284,7 +284,7 @@ export const en: Dictionary = {
 		metaTitle: "Website price calculator",
 		description:
 			"Pick what your website should do and see an approximate price right away. No sign-up and no email needed.",
-		intro: "Pick what the website should do and see an approximate price right away. If it makes sense to you, send me your selection as an enquiry.",
+		intro: "Pick what the website should do and see an approximate price right away. If it looks right, send me your selection as an enquiry.",
 		typeLegend: "What you need",
 		pageCount: "Number of pages",
 		pageCountHint:
@@ -296,6 +296,8 @@ export const en: Dictionary = {
 		consultationOnly:
 			"The price of an application depends on what exactly it should solve, so there is no honest way to calculate it in advance. We’ll go through it together in a free consultation.",
 		resultLabel: "Approximate price",
+		rangeNote:
+			"The upper figure includes a {reserve}% reserve for things that only come up during the consultation.",
 		sendInquiry: "Send an enquiry",
 		arrangeConsultation: "Arrange a consultation",
 		notes: [
@@ -312,12 +314,13 @@ export const en: Dictionary = {
 	},
 	contact: {
 		title: "Tell me what your business needs",
-		lead: "I’ll get back to you within 24 hours. The consultation is free.",
+		lead: "I’ll get back to you within 24 hours. The first consultation is free.",
 		calculatorHint: {
 			before: "Not sure what a website would cost? Put it together in the ",
 			link: "calculator",
 			after: " and send me your selection with the enquiry.",
 		},
+		calculatorSelection: "Your calculator selection is in the message.",
 		emailLabel: "Email",
 		phoneLabel: "Phone",
 		form: {

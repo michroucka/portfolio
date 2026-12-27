@@ -2,7 +2,11 @@
 import type { CollectionEntry } from "astro:content";
 import { getDictionary, type Locale } from "../i18n";
 import { toInlineJson } from "../lib/contact/messages";
-import { estimatePriceRange, MAX_PAGE_COUNT } from "../lib/estimate";
+import {
+	estimatePriceRange,
+	MAX_PAGE_COUNT,
+	RESERVE_PERCENT,
+} from "../lib/estimate";
 import { formatPrice, formatPriceRange } from "../lib/price";
 
 interface Props {
@@ -33,6 +37,10 @@ const initialRange = estimatePriceRange({
 	pageCount: 1,
 	surcharges: [],
 });
+const rangeNote = calculator.rangeNote.replace(
+	"{reserve}",
+	String(RESERVE_PERCENT),
+);
 const clientTexts = toInlineJson({
 	sendInquiry: calculator.sendInquiry,
 	arrangeConsultation: calculator.arrangeConsultation,
@@ -191,6 +199,10 @@ const clientTexts = toInlineJson({
 	</noscript>
 
 	<ul class="mt-8 max-w-prose list-disc space-y-2 ps-5 text-muted marker:text-accent">
+		{/* On phones the bar with the price has no room for it. */}
+		<li data-range-note class="lg:hidden noscript:hidden">
+			{rangeNote}
+		</li>
 		{calculator.notes.map((note) => (
 			<li>{note}</li>
 		))}
@@ -210,6 +222,9 @@ const clientTexts = toInlineJson({
 			>
 				{formatPriceRange(initialRange, locale)}
 			</output>
+			<p data-range-note class="mt-3 text-muted max-lg:hidden">
+				{rangeNote}
+			</p>
 		</div>
 		<a
 			href="#contact"
@@ -275,6 +290,9 @@ const clientTexts = toInlineJson({
 		"[data-consultation-only]",
 		HTMLElement,
 	);
+	const rangeNotes =
+		document.querySelectorAll<HTMLElement>("[data-range-note]");
+	const selectionNote = requireElement("[data-selection-note]", HTMLElement);
 	const sendLink = requireElement("[data-send-estimate]", HTMLAnchorElement);
 	const serviceSelect = requireElement("#contact-service", HTMLSelectElement);
 	const messageField = requireElement(
@@ -342,6 +360,7 @@ const clientTexts = toInlineJson({
 		pageCountOutput.textContent = pageCountInput.value;
 		estimableOptions.hidden = !estimable;
 		consultationOnly.hidden = estimable;
+		for (const note of rangeNotes) note.hidden = !estimable;
 		sendLink.textContent = estimable
 			? texts.sendInquiry
 			: texts.arrangeConsultation;
@@ -377,6 +396,7 @@ const clientTexts = toInlineJson({
 			buildSummary(service),
 			summaryLabels,
 		);
+		selectionNote.hidden = !isEstimable(service);
 		// Setting the value moves the caret to the end, below the summary.
 		messageField.setSelectionRange(0, 0);
 		// The contact form clears a field's error on input, which scripted changes do not fire.
@@ -388,5 +408,9 @@ const clientTexts = toInlineJson({
 	form.addEventListener("input", render);
 	form.addEventListener("submit", (event) => event.preventDefault());
 	sendLink.addEventListener("click", prefillContactForm);
+	// The contact form empties itself once the message is sent.
+	messageField.form?.addEventListener("reset", () => {
+		selectionNote.hidden = true;
+	});
 	render();
 </script>

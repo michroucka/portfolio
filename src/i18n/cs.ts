@@ -35,9 +35,9 @@ export const cs = {
 		skipToMain: "Přeskočit na obsah",
 	},
 	home: {
-		title: "Michal Roučka – weby a aplikace pro firmy a živnostníky",
+		title: "Tvorba webů a aplikací, Plzeň a celá ČR – Michal Roučka",
 		description:
-			"Navrhuji a stavím weby, rezervační systémy a aplikace na míru pro firmy a živnostníky z Plzeňska, Prahy i celé ČR. Orientační ceny předem, první konzultace zdarma.",
+			"Weby, rezervační systémy a aplikace na míru pro firmy a živnostníky. Orientační ceny předem, první konzultace zdarma.",
 	},
 	hero: {
 		title: "Weby a\u00a0aplikace pro\u00a0firmy a\u00a0živnostníky",
@@ -111,10 +111,10 @@ export const cs = {
 			tagline: "Od půl osmé voní káva",
 			links: ["Nabídka", "O nás", "Kde jsme"],
 			menu: [
-				{ item: "Espresso", price: "55 Kč" },
-				{ item: "Cappuccino", price: "70 Kč" },
-				{ item: "Flat white", price: "80 Kč" },
-				{ item: "Koláč dne", price: "65 Kč" },
+				{ item: "Espresso", price: "55\u00a0Kč" },
+				{ item: "Cappuccino", price: "70\u00a0Kč" },
+				{ item: "Flat white", price: "80\u00a0Kč" },
+				{ item: "Koláč dne", price: "65\u00a0Kč" },
 			],
 			cta: "Rezervovat stůl",
 		},
@@ -228,7 +228,7 @@ export const cs = {
 			},
 			{
 				title: "Všechno patří vám",
-				text: "Doména i\u00a0hosting jsou na vaše jméno.",
+				text: "Doména i\u00a0hosting jsou na vaše jméno a\u00a0web je po zaplacení váš.",
 			},
 		],
 		photoAlt: "Portrét Michala Roučky",
@@ -247,7 +247,7 @@ export const cs = {
 			},
 			{
 				question: "Kolik budu platit po spuštění?",
-				answer: "Doména .cz stojí kolem 200 Kč ročně a hosting pro běžný web zhruba 1 100 až 2 000 Kč ročně, u aplikací podle náročnosti víc. Obojí platíte přímo poskytovateli. Správa webu ode mě je dobrovolná a domluvíme se na ní zvlášť.",
+				answer: "Doména .cz stojí kolem 200\u00a0Kč ročně a hosting pro běžný web zhruba 1\u00a0100 až 2\u00a0000\u00a0Kč ročně, u aplikací a webů s rezervacemi podle náročnosti víc. Obojí platíte přímo poskytovateli. Správa webu ode mě je dobrovolná a domluvíme se na ní zvlášť.",
 			},
 			{
 				question: "Kdy se platí?",
@@ -294,6 +294,8 @@ export const cs = {
 		consultationOnly:
 			"U aplikace záleží na tom, co přesně má řešit, takže ji nejde poctivě spočítat dopředu. Projdeme to spolu na konzultaci, která je nezávazná a zdarma.",
 		resultLabel: "Přibližná cena",
+		rangeNote:
+			"Horní hranice počítá s rezervou {reserve}\u00a0% na věci, které se ukážou až při konzultaci.",
 		sendInquiry: "Poslat poptávku",
 		arrangeConsultation: "Domluvit konzultaci",
 		notes: [
@@ -310,12 +312,13 @@ export const cs = {
 	},
 	contact: {
 		title: "Napište, co vaše firma potřebuje",
-		lead: "Ozvu se do 24 hodin. Konzultace je zdarma.",
+		lead: "Ozvu se do 24 hodin. První konzultace je zdarma.",
 		calculatorHint: {
 			before: "Nevíte, kolik by web stál? Naklikejte si ho v ",
 			link: "kalkulačce",
 			after: " a výběr mi pošlete rovnou s poptávkou.",
 		},
+		calculatorSelection: "Výběr z kalkulačky je vložený ve zprávě.",
 		emailLabel: "E-mail",
 		phoneLabel: "Telefon",
 		form: {

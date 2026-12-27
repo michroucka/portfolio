@@ -1,6 +1,6 @@
 ---
 title: CareTracker
-summary: My own application that replaces paper timesheets in home care services. Still in development – you can try it in the live demo.
+summary: My own application that replaces paper care reports in home care services. Still in development – you can try it in the live demo.
 cover: ../../../assets/projects/caretracker/screens/dashboard.png
 type: app
 year: 2026
@@ -38,7 +38,7 @@ import businessCard from "../../../assets/projects/caretracker/branding/business
 
 ## How it often works
 
-Home care services often keep track of care on paper and in spreadsheets. A carer writes down the tasks done at a client’s home in a notebook or on a form, and at the end of the month a coordinator retypes them, calculates the timesheets and issues the bills.
+Home care services often keep track of care on paper and in spreadsheets. A carer writes down the tasks done at a client’s home in a notebook or on a form, and at the end of the month a coordinator retypes them, calculates the care reports and issues the bills.
 
 Retyping makes mistakes easy: a task is missing, has the wrong time, or is counted twice. And how much care each client receives only becomes clear after the fact.
 
@@ -46,9 +46,9 @@ Retyping makes mistakes easy: a task is missing, has the wrong time, or is count
 
 CareTracker is my own product. It started as my bachelor’s thesis and I keep developing it. No care service uses it yet, but you can try everything I describe here in the [live demo](https://demo.caretracker.cz), with sample data and in different roles.
 
-## From record to timesheet
+## From record to care report
 
-The carer logs a task on a phone right at the client’s home, with time, quantity and price. Nothing gets retyped. Monthly timesheets and receipts are then generated as PDFs, and clients can view their own timesheet and pay with a QR code.
+The carer logs a task on a phone right at the client’s home, with time, quantity and price. Nothing gets retyped. Monthly care reports and receipts are then generated as PDFs, and clients can view their own report and pay with a QR code.
 
 <Gallery
 	images={[
@@ -91,7 +91,7 @@ For the app I built a one-page website, [caretracker.cz](https://caretracker.cz)
 
 ## Logo and colours
 
-The logo is a record grid in which one cell is a person. The three rounded squares are tasks, plans and timesheets, and the apricot circle is the client. The app, the website and the business card share the same logo, colours and typefaces.
+The logo is a record grid in which one cell is a person. The three rounded squares are tasks, plans and care reports, and the apricot circle is the client. The app, the website and the business card share the same logo, colours and typefaces.
 
 <Gallery
 	images={[
@@ -109,7 +109,7 @@ The logo is a record grid in which one cell is a person. The three rounded squar
 
 ## Technology
 
-The backend runs on Spring Boot (Java 21) with a PostgreSQL database. Role-based permissions are enforced on the server, not just in the interface, so carers and clients cannot reach other people's data even with a direct request. The server generates the PDF timesheets and sends emails through Spring Mail.
+The backend runs on Spring Boot (Java 21) with a PostgreSQL database. Role-based permissions are enforced on the server, not just in the interface, so carers and clients cannot reach other people's data even with a direct request. The server generates the PDF care reports and sends emails through Spring Mail.
 
 The interface is built in React with Tailwind CSS, works on phones and computers, and has a light and a dark mode. The client map runs on MapLibre with maps from Mapy.com.
 
