@@ -19,10 +19,16 @@ describe("getKeystrokes", () => {
 		}
 	});
 
-	it("waits longer between words", () => {
-		const [, inWord] = getKeystrokes("aaa");
-		const [, betweenWords] = getKeystrokes("a a");
-		expect(betweenWords.duration).toBeGreaterThan(inWord.duration);
+	it("types unevenly, but never stalls between words", () => {
+		const keystrokes = getKeystrokes(cs.hero.title);
+		const spaces = keystrokes.filter(({ letter }) => /\s/.test(letter));
+		const letters = keystrokes.filter(({ letter }) => !/\s/.test(letter));
+		const slowest = Math.max(...letters.map(({ duration }) => duration));
+		const fastest = Math.min(...letters.map(({ duration }) => duration));
+		expect(slowest).toBeGreaterThan(3 * fastest);
+		for (const { duration } of spaces) {
+			expect(duration).toBeLessThan(slowest / 2);
+		}
 	});
 });
 

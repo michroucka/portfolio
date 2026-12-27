@@ -9,19 +9,20 @@ export interface Keystroke {
 /** The empty line with the cursor, before the first key is pressed. */
 export const typingDelay = 600;
 
-const wordPause = 50;
+const spaceDuration = 48;
 // Nobody types evenly. Fixed numbers instead of random ones keep every build the same.
-const rhythm = [62, 41, 55, 38, 70, 46, 34, 58, 44, 76, 39];
+const rhythm = [88, 34, 61, 27, 118, 42, 30, 74, 25, 52, 135, 38, 29];
 
 /** Splits a text into letters, each with the time at which it is typed. */
 export function getKeystrokes(text: string): Keystroke[] {
 	let start = typingDelay;
 	return [...text].map((letter, index) => {
-		const pause = /\s/.test(letter) ? wordPause : 0;
 		const keystroke = {
 			letter,
 			start,
-			duration: rhythm[index % rhythm.length] + pause,
+			duration: /\s/.test(letter)
+				? spaceDuration
+				: rhythm[index % rhythm.length],
 		};
 		start += keystroke.duration;
 		return keystroke;
