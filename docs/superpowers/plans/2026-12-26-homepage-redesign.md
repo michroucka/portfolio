@@ -112,13 +112,13 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 
 | Parametr (k odladění) | Desktop | Telefon |
 |---|---|---|
-| Výška scény | 460svh | 460svh |
-| Otočení listu | 6–34 % | 6–34 % |
-| Text „Dnes“ | 30 % | 30 % |
-| Objednávání v telefonu | 51 % | 51 % (panel) |
-| Potvrzení | 62 % | panel zůstává |
-| Termín v kalendáři | 71 % | 71 % |
-| Oznámení | 80 % | 80 % |
+| Výška scény | 480svh | 480svh |
+| Otočení listu | 6–32 % | 6–32 % |
+| Text „Dnes“ | 28 % | 28 % |
+| Objednávání v telefonu | 48 % | 48 % (panel) |
+| Potvrzení | 61 % | panel zůstává |
+| Termín v kalendáři | 72 % | 72 % |
+| Oznámení | 81 % | 81 % |
 
 - Otočení i kroky 3 a 4 řídí scroll, aby se objednání nedalo přehlédnout. Uvnitř kroku běží krátké animace v čase.
 - Na mobilu a tabletu je potvrzení v panelu (z verze 3 vyhovuje), na mobilu jen jeden den. Oznámení se tam přidá, pokud nezakryje novou kartu.

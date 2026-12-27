@@ -125,17 +125,17 @@ export interface SceneState {
 	turn: number;
 }
 
-const turnStart = 0.06;
-const turnEnd = 0.34;
+const turnStart = 0.057;
+const turnEnd = 0.322;
 
 /* The calendar waits until the turning page has cleared the words. Every step starts at its own place in the scroll, none after a delay. So whoever leaves the scene
    has scrolled past the notification, however fast. */
 const stepStarts: [SceneStep, number][] = [
-	["notified", 0.8],
-	["booked", 0.71],
-	["confirmed", 0.62],
-	["booking", 0.51],
-	["calendar", 0.3],
+	["notified", 0.81],
+	["booked", 0.725],
+	["confirmed", 0.615],
+	["booking", 0.483],
+	["calendar", 0.285],
 ];
 
 function easeInOut(value: number): number {
