@@ -124,7 +124,7 @@ List diáře se **fyzicky otočí** a pod ním je hotový kalendář. Nic se nep
 - Na mobilu a tabletu je potvrzení v panelu (z verze 3 vyhovuje), na mobilu jen jeden den. Oznámení se tam přidá, pokud nezakryje novou kartu.
 - Každá karta ukazuje jméno a službu na všech šířkách. V úzkém sloupci se vynechá čas, ne služba.
 - Statická podoba (list nad kalendářem) platí bez JavaScriptu, při `prefers-reduced-motion`
-  a v okně nižším než 40 em (640 px).
+  a v okně nižším než 40 em (640 px), na telefonu než 32 em (512 px). Safari na iPhonu má s lištami jen 550–630 px.
 - Pod 1024 px se list neotáčí, ale odtrhne: uvolní se u levého rohu a odjede šikmo doleva dolů. Otočený list by na mobilu zmizel uprostřed obrazovky.
 - Text slibuje jen to, co je vidět. Větu „místo i kontakt“ vypustit.
 

@@ -97,7 +97,7 @@ const projects = [
 	   first one. Browsers without scroll-driven animations, low windows and reduced motion show
 	   them one below the other. */
 	@supports (animation-timeline: view()) {
-		@media screen and (width < 48rem) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
+		@media screen and (width < 48rem) and (height >= 32em) and (prefers-reduced-motion: no-preference) {
 			.deck {
 				height: 240svh;
 				view-timeline-name: --deck;

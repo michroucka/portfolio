@@ -104,7 +104,7 @@ const structuredData = buildProfessionalService(locale, Astro.site);
 
 	// The conditions under which the scenes are pinned.
 	for (const query of [
-		"(height >= 40em)",
+		"(height >= 40em) or ((width < 48rem) and (height >= 32em))",
 		"(width >= 48rem)",
 		"(width >= 64rem)",
 	]) {

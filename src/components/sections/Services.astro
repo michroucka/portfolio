@@ -57,98 +57,83 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 </Section>
 
 <style>
-	/* On a phone each card stops below the header. If it is taller than the screen, its title and
-	   price stay and the rest scrolls under them. Then it stands still for a while and the next one
-	   slides over it from below. Everything follows the scroll of the page, nothing scrolls inside. */
+	/* On a phone each card stops below the header, stands still for a while and the next one slides
+	   over it. A card taller than the window stops once its lower edge is visible. */
 	@supports (animation-timeline: view()) {
 		@media screen and (width < 48rem) and (prefers-reduced-motion: no-preference) {
 			.cards {
 				--stop-top: calc(var(--header-height) + 1rem);
 				--stop-bottom: 1rem;
 				--pause: 12rem;
-				/* dvh, because the scroll timelines measure the window as it is right now. */
-				--room: calc(100dvh - var(--stop-top) - var(--stop-bottom));
+				/* lvh, so that the cards do not jump when the bars of a phone browser come and go. */
+				--room: calc(100lvh - var(--stop-top) - var(--stop-bottom));
 
-				/* A short card still fills the screen, so the next one never shows during the pause. */
-				grid-template-rows: repeat(2, minmax(var(--room), auto));
-				row-gap: var(--pause);
-				align-items: start;
+				/* In a grid each card would be held only within its own row. */
+				display: block;
+				timeline-scope: --second-card, --third-card;
 			}
 
 			.cards > :global(article) {
-				position: relative;
-				view-timeline-name: --card;
-				view-timeline-inset: var(--stop-top) var(--stop-bottom);
-				animation-name: read;
-				animation-duration: auto;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --card;
-				animation-range: contain 0% contain 100%;
-			}
-
-			.cards :global([data-card-head]) {
-				position: relative;
-				z-index: 1;
-				margin: -1.5rem -1.5rem -0.9375rem;
-				padding: 1.5rem 1.5rem 1.1875rem;
-				background: linear-gradient(
-					var(--theme-surface) calc(100% - 0.75rem),
-					transparent
+				position: sticky;
+				top: min(
+					var(--stop-top),
+					100lvh - var(--stop-bottom) - var(--card-height, 0px)
 				);
-				/* Rounding can leave a pixel of the text visible above the head. */
-				box-shadow: 0 -2px var(--theme-surface);
-				animation-name: hold-head;
+			}
+
+			/* The next card waits below the window until the pause is over. */
+			.cards > :global(article:not(:first-child)) {
+				margin-top: calc(
+					var(--pause) +
+						max(0px, var(--room) - var(--previous-height, 0px))
+				);
+			}
+
+			.cards > :global(article:nth-child(2)) {
+				view-timeline-name: --second-card;
+			}
+
+			.cards > :global(article:nth-child(3)) {
+				view-timeline-name: --third-card;
+			}
+
+			/* The cards differ in height, so a covered one has to fade or it would stick out. */
+			.cards > :global(article:not(:last-child)) {
+				transform-origin: center top;
+				animation-name: fade-under;
 				animation-duration: auto;
 				animation-timing-function: linear;
 				animation-fill-mode: both;
-				animation-timeline: --card;
-				animation-range: contain 0% contain 100%;
+				animation-range: cover 0% cover var(--room);
 			}
 
-			.cards > :global(article:not(:last-child)) {
-				animation-name: read, stay, fade-under;
-				animation-range:
-					contain 0% contain 100%,
-					exit 0% exit calc(var(--room) + var(--pause)),
-					exit var(--pause) exit calc(var(--room) + var(--pause));
+			/* Overrides the scroll reveal: a card fading in would let the one below show through.
+			   The other cards get the same from the first keyframe. */
+			.cards > :global(article:last-child) {
+				opacity: 1 !important;
+				translate: none !important;
 			}
-		}
-	}
 
-	/* A window as high as the screen moves down the card at the speed of the page. */
-	@keyframes read {
-		from {
-			clip-path: inset(
-				0 0 max(0px, 100% - var(--room)) 0 round var(--card-radius)
-			);
-		}
+			.cards > :global(article:nth-child(1)) {
+				animation-timeline: --second-card;
+			}
 
-		to {
-			clip-path: inset(
-				max(0px, 100% - var(--room)) 0 0 0 round var(--card-radius)
-			);
-		}
-	}
-
-	/* Sticky positioning ignores the transform of a stopped card, so the head would slide down it. */
-	@keyframes hold-head {
-		to {
-			translate: 0 max(0px, var(--card-height, 0px) - var(--room));
-		}
-	}
-
-	/* As far as the page scrolls during the range, so the card stands still. */
-	@keyframes stay {
-		to {
-			translate: 0 calc(var(--room) + var(--pause));
+			.cards > :global(article:nth-child(2)) {
+				animation-timeline: --third-card;
+			}
 		}
 	}
 
 	@keyframes fade-under {
+		from {
+			opacity: 1;
+			translate: none;
+		}
+
 		to {
 			scale: 0.92;
 			opacity: 0;
+			translate: none;
 			/* The faded card still lies over the button below the cards. */
 			pointer-events: none;
 		}
@@ -156,13 +141,14 @@ const otherServices = services.filter(({ id }) => id !== MAIN_SERVICE);
 </style>
 
 <script>
-	// CSS cannot tell the head how tall its card is.
+	// CSS cannot tell how tall a card is.
 	const observer = new ResizeObserver((entries) => {
 		for (const { target, borderBoxSize } of entries) {
-			(target as HTMLElement).style.setProperty(
-				"--card-height",
-				`${borderBoxSize[0].blockSize}px`,
-			);
+			const height = `${borderBoxSize[0].blockSize}px`;
+			const card = target as HTMLElement;
+			const nextCard = card.nextElementSibling as HTMLElement | null;
+			card.style.setProperty("--card-height", height);
+			nextCard?.style.setProperty("--previous-height", height);
 		}
 	});
 
