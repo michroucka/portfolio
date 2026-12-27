@@ -8,21 +8,17 @@
   priceFrom: 7900
   features:
       cs:
-          - Design na míru vaší firmě, žádná šablona
-          - Pohodlné ovládání na mobilu i počítači
-          - Rychlé načítání a nastavení pro vyhledávače
-          - Firemní profil na Googlu, aby vás lidé našli na mapě
-          - Kontaktní formulář, mapa a otevírací doba
-          - Pomoc s texty a po domluvě i jednoduché logo
-          - Česky i anglicky, pokud to potřebujete
+          - Design na míru, žádná šablona
+          - Pohodlný na mobilu i počítači
+          - Nastavení pro vyhledávače, profil na Googlu
+          - Formulář, mapa a otevírací doba
+          - Pomoc s texty, logo i angličtina
       en:
-          - Custom design for your business, no template
+          - Custom design, no template
           - Easy to use on phones and computers
-          - Fast loading and set up for search engines
-          - A Google Business Profile so people find you on the map
-          - Contact form, map and opening hours
-          - Help with texts and, by arrangement, a simple logo
-          - Czech and English, if you need it
+          - Search engine setup, Google profile
+          - Form, map and opening hours
+          - Help with texts, a logo and English
   order: 1
 
 - id: website-with-system
@@ -37,15 +33,15 @@
       cs:
           - Všechno z prezentačního webu
           - Online rezervace ve dne i v noci
-          - Přehledný kalendář, i na mobilu
-          - Upozornění pro vás a připomínky pro zákazníky
-          - Otevírací doba, dovolená a výjimky, které si sami nastavíte
+          - Kalendář v počítači i v mobilu
+          - Upozornění a připomínky
+          - Vlastní otevírací doba a dovolené
       en:
           - Everything from the business website
           - Online bookings day and night
-          - A clear calendar, on your phone too
-          - Notifications for you and reminders for customers
-          - Opening hours, holidays and exceptions you set yourself
+          - A calendar on your computer and phone
+          - Notifications and reminders
+          - Your own opening hours and holidays
   order: 2
 
 - id: custom-application
@@ -59,15 +55,15 @@
   isEstimable: false
   features:
       cs:
-          - Společný rozbor toho, co má aplikace řešit
-          - Funguje v prohlížeči na počítači i jako aplikace v telefonu
-          - Různá oprávnění pro vás a vaše zaměstnance
-          - Automatické přehledy, reporty nebo výkazy
-          - Napojení na nástroje, které už používáte
+          - Společný rozbor na začátku
+          - V počítači i jako aplikace v telefonu
+          - Různá oprávnění pro zaměstnance
+          - Automatické přehledy a výkazy
+          - Napojení na vaše nástroje
       en:
-          - We work out together what the app should solve
-          - Works in the browser on your computer and as an app on your phone
-          - Different permissions for you and your employees
-          - Automatic overviews, reports or timesheets
-          - Connections to tools you already use
+          - We work out the scope together
+          - On your computer and as a phone app
+          - Different permissions for employees
+          - Automatic overviews and reports
+          - Connections to your tools
   order: 3

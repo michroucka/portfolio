@@ -39,15 +39,18 @@ const structuredData = buildProfessionalService(locale, Astro.site);
 >
 	<JsonLd slot="head" data={structuredData} />
 	<Hero locale={locale} />
-	<!-- One target for the "Projects" link: everything that shows work. -->
+	<!-- The target of the "Projects" link. -->
 	<div id="projects" class="scroll-mt-[calc(-1*var(--header-height))]">
 		<BookingScene locale={locale} />
 		<SampleSites locale={locale} />
 		<DesignOffer locale={locale} />
+	</div>
+	<Services services={services} locale={locale} />
+	<!-- The prices come before my own projects; those still belong to the "Projects" link. -->
+	<div data-section-part="projects">
 		<CareTracker locale={locale} />
 		<OwnProjects locale={locale} />
 	</div>
-	<Services services={services} locale={locale} />
 	<About locale={locale} />
 	<!-- The questions belong to the "Collaboration" link too, so its dot stays on. -->
 	<div id="collaboration" class="section-target">
@@ -62,7 +65,7 @@ const structuredData = buildProfessionalService(locale, Astro.site);
 	// on its side. The page would then end up in another section, so it returns to the same one.
 	const sections = [
 		...document.querySelectorAll<HTMLElement>(
-			":is(main, #projects, #collaboration) > :not(#projects, #collaboration, script)",
+			":is(main, #projects, #collaboration, [data-section-part]) > :not(#projects, #collaboration, [data-section-part], script)",
 		),
 	];
 	let current = sections[0];

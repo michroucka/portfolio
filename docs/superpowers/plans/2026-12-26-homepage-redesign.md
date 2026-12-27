@@ -65,10 +65,10 @@ Pole se střídají světlé a tmavé, oranžová je na začátku, uprostřed a 
 | 2 | Diář a kalendář | švestková `#38252A` | Hlavní scéna, na konci výsledek a odkaz na web a celý příběh |
 | 3 | Web se jménem firmy | Mist | Tři obory, název firmy, náhled na počítači i telefonu |
 | 4 | Nabídka | Signal Deep | Návrh zdarma a odkaz na dotazník |
-| 5 | CareTracker | tmavě fialová `#3F2350` | Zápis úkonu v mobilu vedle hotového výkazu, ne celá nástěnka |
-| 6 | Vlastní projekty | Mist | Umai a Drinky, každý ve své barvě |
-| 7 | Služby a ceny | Ink | Tři služby, web s rezervacemi má největší váhu |
-| 8 | O mně | Mist | Portrét a tři krátké body |
+| 5 | Služby a ceny | Ink | Tři služby, web s rezervacemi má největší váhu |
+| 6 | CareTracker | tmavě fialová `#3F2350` | Zápis úkonu v mobilu vedle hotového výkazu, ne celá nástěnka |
+| 7 | Vlastní projekty | Mist | Umai a Drinky, každý ve své barvě |
+| 8 | O mně | Ink | Portrét a tři krátké body |
 | 9 | Postup a otázky | White | Čtyři kroky, všech osm otázek |
 | 10 | Kontakt | Signal Deep | Bílý formulář, tmavé tlačítko |
 | 11 | Patička | Ink | Logo v negativu |
@@ -290,7 +290,7 @@ Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text 
   Název kavárny se zvětší podle délky (`getNameFit`), na telefonu stojí na ztmaveném spodku fotky.
 - [x] Scéna s diářem: výška nejvýš 44 rem, text stojí uprostřed a na konci uhne jen o místo pro telefon. Každý krok včetně oznámení závisí jen na scrollu, takže ho nejde přeskočit.
 - [x] Umai a Drinky se na telefonu střídají při scrollu (CSS scroll-driven animace). Prohlížeče bez podpory je ukážou pod sebou.
-- [x] V hero je na počítači Nohy v cajku a na telefonu CareTracker. Prohazování ukázek tlačítkem se zkusilo a zamítlo. Tečka v menu zůstává u Spolupráce i na častých otázkách. Kroky spolupráce mají místo ikon tečku značky.
+- [x] V hero je na počítači Nohy v cajku a na telefonu CareTracker. Prohazování ukázek tlačítkem se zkusilo a zamítlo. Tečka v menu zůstává u „Jak to probíhá“ i na častých otázkách a u Projektů i na CareTrackeru a vlastních projektech, které stojí až za ceníkem, aby zákazník viděl ceny dřív. Kroky spolupráce mají místo ikon tečku značky.
 - [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), licence nevyžaduje uvedení autora.
 
 ## 5. Hotovo, když

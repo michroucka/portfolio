@@ -4,7 +4,7 @@ export const cs = {
 		services: "Služby",
 		projects: "Projekty",
 		about: "O mně",
-		collaboration: "Spolupráce",
+		collaboration: "Jak to probíhá",
 		contact: "Kontakt",
 	},
 	header: {

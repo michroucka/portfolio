@@ -490,12 +490,18 @@ const menuButtonClasses =
 	for (const link of document.querySelectorAll<HTMLElement>(
 		"[data-section-link]",
 	)) {
-		const section = document.getElementById(link.dataset.sectionLink ?? "");
-		if (section) links.set(section, link);
+		const id = link.dataset.sectionLink ?? "";
+		// A section can continue further down the page, out of the reach of its id.
+		for (const section of document.querySelectorAll(
+			`#${id}, [data-section-part="${id}"]`,
+		)) {
+			links.set(section, link);
+		}
 	}
 
 	function getMenuLink(section: Element): Element | null {
-		return document.querySelector(`[data-menu-link="${section.id}"]`);
+		const id = links.get(section)?.dataset.sectionLink;
+		return document.querySelector(`[data-menu-link="${id}"]`);
 	}
 
 	function placeDot(): void {

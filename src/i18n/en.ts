@@ -5,7 +5,7 @@ export const en: Dictionary = {
 		services: "Services",
 		projects: "Projects",
 		about: "About me",
-		collaboration: "Collaboration",
+		collaboration: "How it works",
 		contact: "Contact",
 	},
 	header: {
