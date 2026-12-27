@@ -54,11 +54,11 @@ function fillPrices(answer: string): string {
 							<path d="M5 12h14" />
 							<path
 								d="M12 5v14"
-								class="origin-center transition-transform duration-300 group-open:scale-y-0 motion-reduce:transition-none"
+								class="origin-center transition-transform duration-300 group-[[open]:not([data-closing])]:scale-y-0 motion-reduce:transition-none"
 							/>
 						</svg>
 					</summary>
-					<div class="min-h-0 overflow-hidden">
+					<div data-answer class="overflow-hidden">
 						<p class="max-w-[60ch] pb-5">
 							{fillPrices(answer)}
 							{showsCalculatorHint && (
@@ -78,20 +78,50 @@ function fillPrices(answer: string): string {
 	</div>
 </Section>
 
-<style>
-	/* Grid rows animate between 0fr and 1fr in every browser that knows ::details-content, while
-	   height: auto animates only in Chromium. Older browsers open the answer at once. */
-	@media (prefers-reduced-motion: no-preference) {
-		details::details-content {
-			display: grid;
-			grid-template-rows: 0fr;
-			transition:
-				grid-template-rows 300ms ease,
-				content-visibility 300ms allow-discrete;
-		}
+<script>
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-		details[open]::details-content {
-			grid-template-rows: 1fr;
-		}
+	// A CSS transition cannot fold the answer in every Safari: some versions hide the content of
+	// a closed <details> at once. So it stays open until the answer is folded.
+	function animateToggling(details: HTMLDetailsElement): void {
+		const summary = details.querySelector("summary");
+		const answer = details.querySelector<HTMLElement>("[data-answer]");
+		if (!summary || !answer) return;
+
+		let folding: Animation | undefined;
+
+		summary.addEventListener("click", (event) => {
+			if (reducedMotion.matches && !folding) return;
+			event.preventDefault();
+
+			if (folding) {
+				details.toggleAttribute("data-closing");
+				folding.reverse();
+				return;
+			}
+
+			details.toggleAttribute("data-closing", details.open);
+			details.open = true;
+			const heights = ["0px", `${answer.offsetHeight}px`];
+			if ("closing" in details.dataset) heights.reverse();
+			folding = answer.animate(
+				{ height: heights },
+				{
+					duration: 300,
+					easing: "ease",
+					fill: "both",
+				},
+			);
+			folding.addEventListener("finish", () => {
+				if ("closing" in details.dataset) details.open = false;
+				delete details.dataset.closing;
+				folding?.cancel();
+				folding = undefined;
+			});
+		});
 	}
-</style>
+
+	document
+		.querySelectorAll<HTMLDetailsElement>("#faq details")
+		.forEach(animateToggling);
+</script>
