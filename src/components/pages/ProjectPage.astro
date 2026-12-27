@@ -63,6 +63,7 @@ const ogImage = await getImage({ src: cover, width: 1200, format: "jpg" });
 			widths={[600, 1200, 1800]}
 			sizes="(min-width: 1440px) 1280px, 90vw"
 			loading="eager"
+			fetchpriority="high"
 			class="mt-12 w-full rounded-card"
 		/>
 

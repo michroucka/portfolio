@@ -62,7 +62,7 @@ const messagesJson = toInlineJson(
 					<dd>
 						<a
 							href={phoneHref}
-							class="inline-block py-2 whitespace-nowrap link-underline"
+							class="inline-block py-2 link-underline"
 						>
 							{phone}
 						</a>
@@ -74,7 +74,7 @@ const messagesJson = toInlineJson(
 				<dd>
 					<a
 						href={`mailto:${email}`}
-						class="inline-block py-2 link-underline"
+						class="inline-block py-2 wrap-anywhere link-underline"
 					>
 						{emailName}@<wbr />
 						{emailDomain}
@@ -468,7 +468,8 @@ const messagesJson = toInlineJson(
 
 	function setSubmitting(submitting: boolean): void {
 		isSubmitting = submitting;
-		submitButton.disabled = submitting;
+		// A disabled button would lose the focus.
+		submitButton.setAttribute("aria-disabled", String(submitting));
 		submitButton.textContent = submitting
 			? messages.sending
 			: messages.submit;

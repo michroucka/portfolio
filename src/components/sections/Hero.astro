@@ -23,7 +23,7 @@ const titleParts = splitLastWord(dictionary.hero.title);
 	<h1 class="text-display">
 		{titleParts.lead} <BrandDot animated>{titleParts.lastWord}</BrandDot>
 	</h1>
-	<div class="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+	<div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
 		<p class="max-w-[44ch] text-lead">{dictionary.hero.subtitle}</p>
 		<div class="flex flex-wrap gap-3">
 			<a href={getSectionHref("contact", locale)} class="button-primary">

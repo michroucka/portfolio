@@ -17,12 +17,16 @@ const homePath = getPath("home", locale);
 const dictionary = getDictionary(locale);
 // Shared by the header and the mobile menu's top row – the menu and close buttons must line up exactly.
 const headerClasses = `${pageContainer} min-h-(--header-height) flex items-center justify-between`;
-const logoClasses = "w-56 lg:w-60";
+// Gives way to the menu button when the visitor enlarges the text.
+const logoClasses = "w-[min(14rem,100vw-2*var(--page-margin)-3.5rem)] lg:w-60";
 const menuButtonClasses =
 	"-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full lg:hidden noscript:hidden";
 ---
 
-<header data-header class="sticky top-0 z-40 bg-background">
+<header
+	data-header
+	class="sticky top-0 z-40 bg-background noscript:max-lg:static print:static"
+>
 	<div
 		class:list={[
 			headerClasses,
@@ -130,7 +134,7 @@ const menuButtonClasses =
 		</div>
 		<nav
 			aria-label={dictionary.header.navigation}
-			class:list={["pt-3 pb-7", pageContainer]}
+			class:list={["pt-3 pb-7 short:pt-0 short:pb-4", pageContainer]}
 		>
 			<div class="flex flex-col items-start">
 				{sections
@@ -140,13 +144,13 @@ const menuButtonClasses =
 							href={getSectionHref(section, locale)}
 							data-menu-link={section}
 							style={{ "--index": index }}
-							class="menu-link py-2.5 leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-expanded"
+							class="menu-link py-2.5 short:py-2 leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-expanded"
 						>
 							{dictionary.nav[section]}
 						</a>
 					))}
 			</div>
-			<div class="mt-6 flex items-center justify-between">
+			<div class="mt-6 flex items-center justify-between short:mt-3">
 				<a
 					href={getSectionHref("contact", locale)}
 					class="button-primary"
@@ -480,6 +484,7 @@ const menuButtonClasses =
 	// Marks the navigation link of the section in the middle of the viewport with the brand dot.
 	const dot = document.querySelector<HTMLElement>("[data-section-dot]");
 	const links = new Map<Element, HTMLElement>();
+	const sectionsInMiddle = new Set<Element>();
 	let currentSection: Element | null = null;
 
 	for (const link of document.querySelectorAll<HTMLElement>(
@@ -533,13 +538,16 @@ const menuButtonClasses =
 	// The margins shrink the viewport to its middle line.
 	const sectionObserver = new IntersectionObserver(
 		(entries) => {
-			const entered = entries.findLast((entry) => entry.isIntersecting);
-			const hasLeftCurrent = entries.some(
-				(entry) =>
-					!entry.isIntersecting && entry.target === currentSection,
+			for (const { target, isIntersecting } of entries) {
+				if (isIntersecting) sectionsInMiddle.add(target);
+				else sectionsInMiddle.delete(target);
+			}
+			// Two sections share the line where they meet.
+			setCurrentSection(
+				[...links.keys()].findLast((section) =>
+					sectionsInMiddle.has(section),
+				) ?? null,
 			);
-			if (entered) setCurrentSection(entered.target);
-			else if (hasLeftCurrent) setCurrentSection(null);
 		},
 		{ rootMargin: "-50% 0px -50% 0px" },
 	);
