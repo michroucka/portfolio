@@ -565,13 +565,18 @@ const menuButtonClasses =
 	const fields = [
 		...document.querySelectorAll<HTMLElement>("main [data-field]"),
 	].filter((field) => !field.parentElement?.closest("[data-field]"));
-	const fieldsBelowHeader = new Set<Element>();
-	let fieldObserver: IntersectionObserver | undefined;
+	let isPaintQueued = false;
 
 	function paintHeader(header: HTMLElement): void {
-		const field = fields.findLast((field) => fieldsBelowHeader.has(field));
+		isPaintQueued = false;
+		const line = header.offsetHeight;
+		const color = fields.findLast((field) => {
+			const { top, bottom } = field.getBoundingClientRect();
+			return top <= line && bottom > line;
+		})?.dataset.field;
+		if (color === header.dataset.field) return;
 
-		if (field?.dataset.field) header.dataset.field = field.dataset.field;
+		if (color) header.dataset.field = color;
 		else delete header.dataset.field;
 
 		// Browsers continue the header with this colour, for example behind the clock of a phone.
@@ -581,29 +586,16 @@ const menuButtonClasses =
 		);
 	}
 
-	// The margins shrink the viewport to a line right below the header. They cannot combine
-	// percentages with pixels, so the line has to be set again whenever the window changes.
-	function watchFields(header: HTMLElement): void {
-		const top = header.offsetHeight;
-		const bottom = Math.max(window.innerHeight - top - 1, 0);
-
-		fieldObserver?.disconnect();
-		fieldsBelowHeader.clear();
-		fieldObserver = new IntersectionObserver(
-			(entries) => {
-				for (const { target, isIntersecting } of entries) {
-					if (isIntersecting) fieldsBelowHeader.add(target);
-					else fieldsBelowHeader.delete(target);
-				}
-				paintHeader(header);
-			},
-			{ rootMargin: `-${top}px 0px -${bottom}px 0px` },
-		);
-		for (const field of fields) fieldObserver.observe(field);
-	}
-
+	// Not an IntersectionObserver: its line below the header would depend on the window height,
+	// and phones shrink the window before they report it, so the header flashed dark on the way up.
 	if (header && fields.length > 0) {
-		watchFields(header);
-		window.addEventListener("resize", () => watchFields(header));
+		const queuePaint = (): void => {
+			if (isPaintQueued) return;
+			isPaintQueued = true;
+			requestAnimationFrame(() => paintHeader(header));
+		};
+		paintHeader(header);
+		window.addEventListener("scroll", queuePaint, { passive: true });
+		window.addEventListener("resize", queuePaint);
 	}
 </script>
