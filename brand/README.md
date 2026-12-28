@@ -73,7 +73,7 @@ Pro tisk nech CMYK/Pantone převést a nátiskovat v tiskárně.
 - **Text:** Archivo, šířka 100, váha 400–600
 - Jeden variabilní soubor (osy `wdth`, `wght`), licence SIL Open Font License – volné i pro logo a komerční použití.
 - Velikosti plynule rostou se šířkou okna a mají pevné role (px mobil -> široký desktop): hlavní nadpis 32 -> 80, nadpis sekce 28 -> 56,
-  cena 28 -> 44, nadpis karty 21 -> 29, úvodní text 18 -> 24, základ 17 -> 18, drobný text (spodek patičky) 15. Nadpisy mají prostrkání -0,02 až -0,03 em.
+  cena 28 -> 44, nadpis karty 21 -> 29, úvodní text 18 -> 24, základ 17 -> 18, drobný text (spodek patičky, poznámka pod formulářem) 15. Nadpisy mají prostrkání -0,02 až -0,03 em.
 - Fallback `system-ui, sans-serif`.
 - Logo je převedené do křivek – nikdy ho nepsat písmem.
 
