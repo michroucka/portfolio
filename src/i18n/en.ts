@@ -18,13 +18,14 @@ export const en: Dictionary = {
 		tagline:
 			"Websites and applications for businesses and sole traders in the Pilsen Region and across Czechia.",
 		contactHeading: "Contact",
-		region: "Pilsen Region · all of Czechia",
+		region: "Pilsen Region and all of Czechia",
 		writeMessage: "Get in touch",
+		rightsReserved: "All rights reserved.",
 		privacy: "Privacy policy",
 		companyId: "Company ID",
 		registeredOffice: "Registered office",
 		tradeRegister: "Sole trader registered in the Czech Trade Register",
-		notVatPayer: "Not a VAT payer",
+		notVatPayer: "I am not a VAT payer",
 		vatPayer: "VAT payer",
 	},
 	serviceArea: {
@@ -365,7 +366,7 @@ export const en: Dictionary = {
 		title: "Privacy policy",
 		description:
 			"What personal data I process when you contact me, why, for how long and what your rights are.",
-		updated: "Effective as of 26 December 2026",
+		updated: "Effective as of 28 December 2026",
 		controllerTitle: "Who processes your data",
 		controllerText: "I am the controller of your personal data:",
 		dataTitle: "What data and why",
@@ -403,6 +404,11 @@ export const en: Dictionary = {
 			"If you believe I handle your data unlawfully, you can lodge a complaint with the ",
 		complaintLink: "Czech Office for Personal Data Protection",
 		complaintAfter: ".",
+		disputesTitle: "Resolving disputes",
+		disputesBefore:
+			"If you are a consumer and we cannot agree, you can settle the dispute out of court with the Czech Trade Inspection Authority: ",
+		disputesLink: "coi.gov.cz",
+		disputesAfter: ".",
 	},
 	languageSwitcher: {
 		label: "Language",

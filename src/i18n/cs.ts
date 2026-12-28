@@ -17,13 +17,14 @@ export const cs = {
 		tagline:
 			"Weby a aplikace pro firmy a živnostníky z Plzeňska a celé ČR.",
 		contactHeading: "Kontakt",
-		region: "Plzeňsko · celá ČR",
+		region: "Plzeňsko a celá ČR",
 		writeMessage: "Napište mi",
+		rightsReserved: "Všechna práva vyhrazena.",
 		privacy: "Ochrana osobních údajů",
 		companyId: "IČO",
 		registeredOffice: "Sídlo",
 		tradeRegister: "Fyzická osoba zapsaná v živnostenském rejstříku",
-		notVatPayer: "Neplátce DPH",
+		notVatPayer: "Nejsem plátce DPH",
 		vatPayer: "Plátce DPH",
 	},
 	serviceArea: {
@@ -362,7 +363,7 @@ export const cs = {
 		title: "Ochrana osobních údajů",
 		description:
 			"Jaké osobní údaje zpracovávám, když mi napíšete, proč, jak dlouho a jaká máte práva.",
-		updated: "Platné od 26. 12. 2026",
+		updated: "Platné od 28. 12. 2026",
 		controllerTitle: "Kdo údaje zpracovává",
 		controllerText: "Správcem osobních údajů jsem já:",
 		dataTitle: "Jaké údaje a proč",
@@ -400,6 +401,11 @@ export const cs = {
 			"Pokud si myslíte, že s údaji nakládám v rozporu se zákonem, můžete podat stížnost u ",
 		complaintLink: "Úřadu pro ochranu osobních údajů",
 		complaintAfter: ".",
+		disputesTitle: "Řešení sporů",
+		disputesBefore:
+			"Pokud jste spotřebitel a nedohodneme se, můžete spor řešit mimosoudně u České obchodní inspekce: ",
+		disputesLink: "coi.gov.cz",
+		disputesAfter: ".",
 	},
 	languageSwitcher: {
 		label: "Jazyk",

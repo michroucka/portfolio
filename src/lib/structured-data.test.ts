@@ -34,6 +34,19 @@ describe("buildProfessionalService", () => {
 		},
 	);
 
+	it("obsahuje IČO a sídlo", () => {
+		const data = buildProfessionalService("cs", site);
+
+		expect(data.identifier.value).toBe("30416710");
+		expect(data.address).toEqual({
+			"@type": "PostalAddress",
+			streetAddress: "Boženy Němcové 204",
+			postalCode: "331 41",
+			addressLocality: "Kralovice",
+			addressCountry: "CZ",
+		});
+	});
+
 	it("obrázek je absolutní URL ve stejném jazyce", () => {
 		expect(buildProfessionalService("en", site).image).toBe(
 			"https://example.com/og-default-en.png",

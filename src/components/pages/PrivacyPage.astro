@@ -1,7 +1,7 @@
 ---
 import { getDictionary, type Locale } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { siteDetails } from "../../lib/site";
+import { formatRegisteredOffice, siteDetails } from "../../lib/site";
 
 interface Props {
 	locale: Locale;
@@ -14,6 +14,12 @@ const { name, email, legal } = siteDetails;
 const emailLink = `mailto:${email}`;
 const dataProtectionOfficeUrl =
 	locale === "cs" ? "https://uoou.gov.cz/" : "https://uoou.gov.cz/en/";
+// Traders serving consumers must name the dispute resolution body and link to it on their
+// website (§ 14 of the Consumer Protection Act).
+const disputeResolutionUrl =
+	locale === "cs"
+		? "https://coi.gov.cz/informace-o-adr/"
+		: "https://coi.gov.cz/en/information-about-adr/";
 ---
 
 <BaseLayout
@@ -34,15 +40,11 @@ const dataProtectionOfficeUrl =
 				{privacy.controllerText}
 				<br />
 				{name}
-				{legal && (
-					<>
-						<br />
-						{dictionary.footer.companyId} {legal.ico}
-						<br />
-						{dictionary.footer.registeredOffice}:{" "}
-						{legal.registeredOffice}
-					</>
-				)}
+				<br />
+				{dictionary.footer.companyId} {legal.ico}
+				<br />
+				{dictionary.footer.registeredOffice}:{" "}
+				{formatRegisteredOffice(legal.registeredOffice)}
 				<br />
 				<a href={emailLink} class="wrap-anywhere">
 					{email}
@@ -88,6 +90,15 @@ const dataProtectionOfficeUrl =
 					{privacy.complaintLink}
 				</a>
 				{privacy.complaintAfter}
+			</p>
+
+			<h2>{privacy.disputesTitle}</h2>
+			<p>
+				{privacy.disputesBefore}
+				<a href={disputeResolutionUrl} target="_blank" rel="noopener">
+					{privacy.disputesLink}
+				</a>
+				{privacy.disputesAfter}
 			</p>
 		</div>
 	</article>
