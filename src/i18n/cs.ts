@@ -19,11 +19,12 @@ export const cs = {
 		contactHeading: "Kontakt",
 		region: "Plzeňsko a celá ČR",
 		writeMessage: "Napište mi",
+		rightsReserved: "Všechna práva vyhrazena.",
 		privacy: "Ochrana osobních údajů",
 		companyId: "IČO",
 		registeredOffice: "Sídlo",
 		tradeRegister: "Fyzická osoba zapsaná v živnostenském rejstříku",
-		notVatPayer: "Neplátce DPH",
+		notVatPayer: "Nejsem plátce DPH",
 		vatPayer: "Plátce DPH",
 	},
 	serviceArea: {

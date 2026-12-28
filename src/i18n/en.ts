@@ -20,11 +20,12 @@ export const en: Dictionary = {
 		contactHeading: "Contact",
 		region: "Pilsen Region and all of Czechia",
 		writeMessage: "Get in touch",
+		rightsReserved: "All rights reserved.",
 		privacy: "Privacy policy",
 		companyId: "Company ID",
 		registeredOffice: "Registered office",
 		tradeRegister: "Sole trader registered in the Czech Trade Register",
-		notVatPayer: "Not a VAT payer",
+		notVatPayer: "I am not a VAT payer",
 		vatPayer: "VAT payer",
 	},
 	serviceArea: {
