@@ -107,7 +107,8 @@ s křivkou `cubic-bezier(0.22, 1, 0.36, 1)`. Bez rozmazání; při `prefers-redu
 Web má jednu podobu bez přepínání. Základ je tmavý (Ink): hero, podstránky a patička. Na úvodní stránce se s ním
 střídají barevná pole přes celou šířku okna: Mist, White a jako důraz Signal Deep. Oranžové pole nikdy nesousedí s dalším oranžovým.
 Švestková `#38252A` je barva projektu Nohy v cajku a patří jen k jeho scéně s rezervací, stejně jako rukopisné písmo Caveat v diáři.
-Fialová `#3F2350` patří jen k sekci o CareTrackeru, zelená `#2F5240` a růžová `#F8A3C0` jen ke kartám Umai a Drinky.
+Fialová `#3F2350` patří jen k sekci o CareTrackeru, zelená `#2F5240`, růžová `#F9A3C0` a hnědá `#3E281D` jen ke kartám Umai, Kire a Koku.
+Karty nesou loga aplikací. Umai a Koku mají barvy ze svých zdrojů, logo Kire je na růžové kartě tmavě modré `#1A2039`.
 Ukázkové weby (truhlář, elektrikář, kavárna) mají vlastní barvy a písma, protože představují cizí značky. Mimo ně se nepoužívají.
 Hlavička (plný pruh přes celou šířku) přebírá barvy pole, které je právě pod ní; mimo pole je tmavá.
 
