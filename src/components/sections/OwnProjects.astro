@@ -120,6 +120,32 @@ const projects = [
 		height: min(max(34vw, min(17rem, 68vw)), 28rem);
 	}
 
+	/* The text above the phone would leave no room for its screen, so they stand side by side. */
+	@media (22rem <= width < 48rem) {
+		.project {
+			--phone-width: min(40vw, 15rem);
+
+			flex-direction: row;
+			gap: 1rem;
+			padding-inline: 1.25rem 1rem;
+		}
+
+		.project p {
+			font-size: 0.9375rem;
+			line-height: 1.5;
+		}
+
+		.logo {
+			--logo-width: clamp(7rem, 32vw, 12rem);
+		}
+
+		.device {
+			flex: none;
+			grid-template-columns: var(--phone-width);
+			height: calc(var(--phone-width) * 1.95);
+		}
+	}
+
 	/* On a phone the whole section stops, heading included, and each next card is dealt over the
 	   one before. Browsers without scroll-driven animations, low windows and reduced motion show
 	   them one below the other. */
