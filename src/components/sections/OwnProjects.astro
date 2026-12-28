@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import drinksChoice from "../../assets/projects/drinky/choice.webp";
-import drinksList from "../../assets/projects/drinky/list.webp";
-import umaiCooking from "../../assets/projects/umai/cooking.webp";
+import kireChoice from "../../assets/projects/kire/choice.webp";
+import kireLogo from "../../assets/projects/kire/logo.svg";
+import kokuDiary from "../../assets/projects/koku/diary.webp";
+import kokuLogo from "../../assets/projects/koku/logo.svg";
+import umaiLogo from "../../assets/projects/umai/logo.svg";
 import umaiRecipe from "../../assets/projects/umai/recipe.webp";
 import { getDictionary, type Locale } from "../../i18n";
 import Phone from "../devices/Phone.astro";
@@ -20,16 +22,25 @@ const projects = [
 		...ownProjects.umai,
 		colors: "bg-[#2f5240] text-[#ffffff]",
 		screenColor: "#1e2322",
-		screens: [{ src: umaiRecipe }, { src: umaiCooking }],
+		logo: umaiLogo,
+		screen: umaiRecipe,
+		isUnderCamera: true,
 	},
 	{
-		...ownProjects.drinks,
-		colors: "bg-[#f8a3c0] text-[#1b2039]",
-		screenColor: "#1b2039",
-		screens: [
-			{ src: drinksChoice, isUnderCamera: true },
-			{ src: drinksList },
-		],
+		...ownProjects.kire,
+		colors: "bg-[#f9a3c0] text-[#1a2039]",
+		screenColor: "#1a2039",
+		logo: kireLogo,
+		screen: kireChoice,
+		isUnderCamera: true,
+	},
+	{
+		...ownProjects.koku,
+		colors: "bg-[#3e281d] text-[#fff1e8]",
+		screenColor: "#261710",
+		logo: kokuLogo,
+		screen: kokuDiary,
+		isUnderCamera: false,
 	},
 ];
 ---
@@ -41,35 +52,42 @@ const projects = [
 		lead={ownProjects.lead}
 		field="mist"
 	>
-		<div data-reveal class="tabletop grid grid-cols-1 gap-4 md:grid-cols-2">
+		<div data-reveal class="tabletop grid grid-cols-1 gap-4 md:grid-cols-3">
 			{projects.map(
-				({ name, text, alt, colors, screenColor, screens }) => (
+				({
+					name,
+					text,
+					alt,
+					colors,
+					screenColor,
+					logo,
+					screen,
+					isUnderCamera,
+				}) => (
 					<article
 						class:list={[
-							"project flex flex-col justify-between gap-8 overflow-hidden rounded-card px-[clamp(1.5rem,3.4vw,3rem)] pt-[clamp(1.5rem,3.4vw,3rem)]",
+							"project flex flex-col justify-between gap-8 overflow-hidden rounded-card px-[clamp(1.5rem,2.6vw,2.5rem)] pt-[clamp(1.5rem,2.6vw,2.5rem)]",
 							colors,
 						]}
 					>
 						<div>
-							<h3 class="text-[clamp(1.7rem,1.2rem+1.6vw,2.6rem)] leading-[1.18]">
-								{name}
+							<h3 class="logo">
+								<Image src={logo} alt={name} />
 							</h3>
-							<p class="mt-3 max-w-[36ch]">{text}</p>
+							<p class="mt-5 max-w-[36ch]">{text}</p>
 						</div>
-						<div role="img" aria-label={alt} class="phones">
-							{screens.map(({ src, isUnderCamera }) => (
-								<Phone
-									screenColor={screenColor}
-									isUnderCamera={isUnderCamera}
-								>
-									<Image
-										src={src}
-										alt=""
-										widths={[300, 600]}
-										sizes="(min-width: 1024px) 240px, (min-width: 768px) 20vw, 40vw"
-									/>
-								</Phone>
-							))}
+						<div role="img" aria-label={alt} class="device">
+							<Phone
+								screenColor={screenColor}
+								isUnderCamera={isUnderCamera}
+							>
+								<Image
+									src={screen}
+									alt=""
+									widths={[300, 600]}
+									sizes="240px"
+								/>
+							</Phone>
 						</div>
 					</article>
 				),
@@ -79,27 +97,36 @@ const projects = [
 </div>
 
 <style>
-	/* The phones stand lower than the card reaches, so it cuts them off. */
-	.phones {
+	/* The logos differ in height, but their letters stand on one line across the cards. */
+	.logo {
+		--logo-width: clamp(8.5rem, 14vw, 12rem);
+
+		display: flex;
+		align-items: flex-end;
+		height: calc(var(--logo-width) * 0.42);
+	}
+
+	.logo > :global(img) {
+		width: var(--logo-width);
+		height: auto;
+	}
+
+	/* The phone stands lower than the card reaches, so it cuts it off. */
+	.device {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 15rem));
-		gap: clamp(0.75rem, 2vw, 1.75rem);
+		grid-template-columns: minmax(0, 15rem);
 		align-items: start;
 		justify-content: center;
 		height: min(max(34vw, min(17rem, 68vw)), 28rem);
 	}
 
-	.phones > :global(:last-child) {
-		margin-top: clamp(2rem, 5vw, 4.5rem);
-	}
-
-	/* On a phone the whole section stops, heading included, and the second card is dealt over the
-	   first one. Browsers without scroll-driven animations, low windows and reduced motion show
+	/* On a phone the whole section stops, heading included, and each next card is dealt over the
+	   one before. Browsers without scroll-driven animations, low windows and reduced motion show
 	   them one below the other. */
 	@supports (animation-timeline: view()) {
 		@media screen and (width < 48rem) and (height >= 32em) and (prefers-reduced-motion: no-preference) {
 			.deck {
-				height: 240svh;
+				height: 340svh;
 				view-timeline-name: --deck;
 			}
 
@@ -129,7 +156,7 @@ const projects = [
 				overflow-x: clip;
 			}
 
-			.phones {
+			.device {
 				min-height: 0;
 			}
 
@@ -137,17 +164,28 @@ const projects = [
 				grid-area: 1 / 1;
 				animation-duration: auto;
 				animation-timing-function: linear;
-				animation-fill-mode: both;
 				animation-timeline: --deck;
-				animation-range: contain 20% contain 70%;
 			}
 
-			.project:first-child {
+			.project:nth-child(1) {
 				animation-name: step-back;
+				animation-fill-mode: forwards;
+				animation-range: contain 12% contain 41%;
 			}
 
-			.project:last-child {
+			/* Each animation fills only its own side, so the second one does not override the first. */
+			.project:nth-child(2) {
+				animation-name: deal, step-back;
+				animation-fill-mode: backwards, forwards;
+				animation-range:
+					contain 12% contain 41%,
+					contain 53% contain 82%;
+			}
+
+			.project:nth-child(3) {
 				animation-name: deal;
+				animation-fill-mode: backwards;
+				animation-range: contain 53% contain 82%;
 			}
 		}
 	}
@@ -163,7 +201,7 @@ const projects = [
 	@keyframes deal {
 		from {
 			rotate: 10deg;
-			translate: 115% 0;
+			translate: 130% 0;
 		}
 	}
 </style>

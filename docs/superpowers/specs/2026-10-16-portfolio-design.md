@@ -68,7 +68,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   │   ├─ Ukázkové weby    – truhlář, elektrikář, kavárna s názvem firmy návštěvníka
   │   ├─ Návrh zdarma     – vede do formuláře se zaškrtnutým návrhem
   │   ├─ CareTracker      – demo a case study
-  │   └─ Vlastní projekty – Umai a Drinky
+  │   └─ Vlastní projekty – Umai, Kire a Koku
   ├─ Služby a ceny        – 3 karty s cenou „od", hlavní je web s rezervacemi
   ├─ O mně                – fotka a tři krátké body
   ├─ Jak to probíhá       – 4 kroky

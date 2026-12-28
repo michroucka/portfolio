@@ -49,7 +49,7 @@ podmínku (hezčí, ale zdrží to; může přijít později) a scénu, kde si n
 Světlá a barevná pole jsou úseky na úvodní stránce, podstránky zůstanou skoro beze změny. Riziko je podobnost s konkurencí,
 která je taky tmavá, odlišit se musí oranžovou, světlými sekcemi a ukázkami.
 
-**Vlastní projekty:** Umai (recepty) a Drinky (koktejlové menu) na webu budou, i s větou „Vlastní projekty, které doma opravdu používáme.“
+**Vlastní projekty:** Umai (recepty), Kire (koktejlové menu, dříve Drinky) a Koku (deník espressa, od 2026-12-28) na webu budou, i s větou „Vlastní projekty, které doma opravdu používáme.“
 Interní Dokumenty (nabídky a smlouvy) by dobře ukázaly aplikaci na míru, ale chtěly by snímky s vymyšlenými daty.
 Weby pro jiné organizace a nabídky klientům se bez jejich souhlasu neukazují.
 
@@ -66,7 +66,7 @@ Pole se střídají světlé a tmavé, oranžová je na začátku, uprostřed a 
 | 3 | Web se jménem firmy | Mist | Tři obory, název firmy, náhled na počítači i telefonu |
 | 4 | Nabídka | Signal Deep | Návrh zdarma a odkaz na dotazník |
 | 5 | CareTracker | tmavě fialová `#3F2350` | Zápis úkonu v mobilu vedle hotového výkazu, ne celá nástěnka |
-| 6 | Vlastní projekty | Mist | Umai a Drinky, každý ve své barvě |
+| 6 | Vlastní projekty | Mist | Umai, Kire a Koku, každý ve své barvě a s vlastním logem |
 | 7 | Služby a ceny | Ink | Tři služby, web s rezervacemi má největší váhu |
 | 8 | O mně | Mist | Portrét a tři krátké body |
 | 9 | Postup a otázky | White | Čtyři kroky, všech osm otázek |
@@ -290,9 +290,9 @@ Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text 
 - [x] Tři nové ukázkové weby: truhlář (Marcellus, světle šedozelená), elektrikář (Barlow Condensed, žlutá), kavárna (Gloock, fotka přes celou obrazovku).
   Název kavárny se zvětší podle délky (`getNameFit`), na telefonu stojí na ztmaveném spodku fotky.
 - [x] Scéna s diářem: výška nejvýš 44 rem, text stojí uprostřed a na konci uhne jen o místo pro telefon. Každý krok včetně oznámení závisí jen na scrollu, takže ho nejde přeskočit.
-- [x] Umai a Drinky se na telefonu střídají při scrollu (CSS scroll-driven animace). Prohlížeče bez podpory je ukážou pod sebou.
+- [x] Umai, Kire a Koku se na telefonu střídají při scrollu (CSS scroll-driven animace). Prohlížeče bez podpory je ukážou pod sebou.
 - [x] V hero je na počítači Nohy v cajku a na telefonu CareTracker. Prohazování ukázek tlačítkem se zkusilo a zamítlo. Tečka v menu zůstává u „Jak to probíhá“ i na častých otázkách. Ceník před vlastními projekty se zkusil a zamítl, projekty mají zůstat pohromadě. Kroky spolupráce mají místo ikon tečku značky.
-- [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), licence nevyžaduje uvedení autora.
+- [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), ramen na snímku Umai taky (31393444), licence nevyžaduje uvedení autora.
 
 ## 5. Hotovo, když
 

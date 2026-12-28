@@ -143,12 +143,17 @@ export const en: Dictionary = {
 		umai: {
 			name: "Umai",
 			text: "Recipes that adjust to the number of servings. With a shopping list and step-by-step cooking.",
-			alt: "Umai on a phone: a recipe with adjustable servings and step-by-step cooking",
+			alt: "Umai on a phone: a ramen recipe with a photo and adjustable servings",
 		},
-		drinks: {
-			name: "Drinks",
+		kire: {
+			name: "Kire",
 			text: "A cocktail menu for your phone or for print. 38 drinks to pick by what you’re in the mood for.",
-			alt: "Cocktail menu on a phone: choosing by taste and a list of drinks",
+			alt: "Kire on a phone: choosing a drink by its alcohol",
+		},
+		koku: {
+			name: "Koku",
+			text: "A diary for homemade espresso. It remembers the grind, dose and time, and suggests what to change next.",
+			alt: "Koku on a phone: the last espresso with its grind size, dose and time",
 		},
 	},
 	services: {

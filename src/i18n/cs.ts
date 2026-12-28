@@ -140,12 +140,17 @@ export const cs = {
 		umai: {
 			name: "Umai",
 			text: "Recepty, které se přepočítají podle počtu porcí. S\u00a0nákupním seznamem a\u00a0vařením krok za krokem.",
-			alt: "Umai v\u00a0telefonu: recept s\u00a0přepočtem porcí a\u00a0vaření krok za krokem",
+			alt: "Umai v\u00a0telefonu: recept na ramen s\u00a0fotkou a\u00a0přepočtem porcí",
 		},
-		drinks: {
-			name: "Drinky",
+		kire: {
+			name: "Kire",
 			text: "Koktejlové menu do mobilu i\u00a0k\u00a0vytištění. 38\u00a0drinků, vybírá se podle toho, na co máte chuť.",
-			alt: "Koktejlové menu v\u00a0telefonu: výběr podle chuti a\u00a0seznam drinků",
+			alt: "Kire v\u00a0telefonu: výběr drinku podle alkoholu",
+		},
+		koku: {
+			name: "Koku",
+			text: "Deník domácího espressa. Pamatuje si mletí, dávku i\u00a0čas a\u00a0poradí, co příště změnit.",
+			alt: "Koku v\u00a0telefonu: poslední espresso s\u00a0hrubostí mletí, dávkou a\u00a0časem",
 		},
 	},
 	services: {
