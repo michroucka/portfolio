@@ -68,7 +68,7 @@ const contactClasses =
 			</section>
 		</div>
 
-		<!-- Mobile: language first, then ©, privacy and the legal details.
+		<!-- Mobile: language first, then privacy, © and the legal details.
 		     md: identification on the left – © and privacy on one row, legal details below –
 		     and the language on the right. -->
 		<div class="mt-[calc(var(--section-space)*0.75)] flex flex-col gap-6 text-small text-muted md:flex-row md:items-center md:justify-between">
@@ -85,7 +85,7 @@ const contactClasses =
 			</div>
 
 			<div class="flex flex-col items-start gap-4">
-				<div class="flex flex-col items-start gap-4 md:flex-row md:gap-8">
+				<div class="flex flex-col-reverse items-start gap-4 md:flex-row md:gap-8">
 					<p>
 						© {launchYear} {name}.{" "}
 						{dictionary.footer.rightsReserved}
