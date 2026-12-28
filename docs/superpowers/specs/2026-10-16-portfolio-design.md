@@ -52,7 +52,7 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   zápis v živnostenském rejstříku a údaj o DPH (`siteDetails.legal`). Služby jsou i pro
   spotřebitele, proto je na konci GDPR stránky (záměrně ne v patičce) informace o mimosoudním
   řešení sporů u ČOI s odkazem (§ 14 zákona o ochraně spotřebitele).
-- Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, „Plzeňsko · celá ČR“, odkaz na formulář),
+- Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, „Plzeňsko a celá ČR“, odkaz na formulář),
   sloupec Profily (GitHub, LinkedIn jako ikony), pod čarou ©, ochrana osobních údajů, právní údaje
   a přepínač jazyka.
 

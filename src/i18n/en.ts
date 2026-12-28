@@ -18,7 +18,7 @@ export const en: Dictionary = {
 		tagline:
 			"Websites and applications for businesses and sole traders in the Pilsen Region and across Czechia.",
 		contactHeading: "Contact",
-		region: "Pilsen Region · all of Czechia",
+		region: "Pilsen Region and all of Czechia",
 		writeMessage: "Get in touch",
 		privacy: "Privacy policy",
 		companyId: "Company ID",

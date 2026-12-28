@@ -17,7 +17,7 @@ export const cs = {
 		tagline:
 			"Weby a aplikace pro firmy a živnostníky z Plzeňska a celé ČR.",
 		contactHeading: "Kontakt",
-		region: "Plzeňsko · celá ČR",
+		region: "Plzeňsko a celá ČR",
 		writeMessage: "Napište mi",
 		privacy: "Ochrana osobních údajů",
 		companyId: "IČO",
