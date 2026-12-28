@@ -25,10 +25,6 @@ export const cs = {
 		tradeRegister: "Fyzická osoba zapsaná v živnostenském rejstříku",
 		notVatPayer: "Neplátce DPH",
 		vatPayer: "Plátce DPH",
-		disputesBefore:
-			"Spotřebitelské spory lze řešit mimosoudně u České obchodní inspekce: ",
-		disputesLink: "coi.gov.cz",
-		disputesAfter: ".",
 	},
 	serviceArea: {
 		region: "Plzeňský kraj",
@@ -404,6 +400,11 @@ export const cs = {
 			"Pokud si myslíte, že s údaji nakládám v rozporu se zákonem, můžete podat stížnost u ",
 		complaintLink: "Úřadu pro ochranu osobních údajů",
 		complaintAfter: ".",
+		disputesTitle: "Řešení sporů",
+		disputesBefore:
+			"Pokud jste spotřebitel a nedohodneme se, můžete spor řešit mimosoudně u České obchodní inspekce: ",
+		disputesLink: "coi.gov.cz",
+		disputesAfter: ".",
 	},
 	languageSwitcher: {
 		label: "Jazyk",

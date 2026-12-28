@@ -50,8 +50,8 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
 - **Technické školní projekty** (InodeFS, Oko-Bere, …) na web nepatří.
 - Patička obsahuje identifikační údaje podnikatele podle § 435 občanského zákoníku: jméno, IČO, sídlo,
   zápis v živnostenském rejstříku a údaj o DPH (`siteDetails.legal`). Služby jsou i pro
-  spotřebitele, proto pod nimi stojí informace o mimosoudním řešení sporů u ČOI s odkazem
-  (§ 14 zákona o ochraně spotřebitele).
+  spotřebitele, proto je na konci GDPR stránky (záměrně ne v patičce) informace o mimosoudním
+  řešení sporů u ČOI s odkazem (§ 14 zákona o ochraně spotřebitele).
 - Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, „Plzeňsko · celá ČR“, odkaz na formulář),
   sloupec Profily (GitHub, LinkedIn jako ikony), pod čarou ©, ochrana osobních údajů, právní údaje
   a přepínač jazyka.

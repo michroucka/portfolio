@@ -26,10 +26,6 @@ export const en: Dictionary = {
 		tradeRegister: "Sole trader registered in the Czech Trade Register",
 		notVatPayer: "Not a VAT payer",
 		vatPayer: "VAT payer",
-		disputesBefore:
-			"Consumer disputes can be settled out of court with the Czech Trade Inspection Authority: ",
-		disputesLink: "coi.gov.cz",
-		disputesAfter: ".",
 	},
 	serviceArea: {
 		region: "Pilsen Region",
@@ -407,6 +403,11 @@ export const en: Dictionary = {
 			"If you believe I handle your data unlawfully, you can lodge a complaint with the ",
 		complaintLink: "Czech Office for Personal Data Protection",
 		complaintAfter: ".",
+		disputesTitle: "Resolving disputes",
+		disputesBefore:
+			"If you are a consumer and we cannot agree, you can settle the dispute out of court with the Czech Trade Inspection Authority: ",
+		disputesLink: "coi.gov.cz",
+		disputesAfter: ".",
 	},
 	languageSwitcher: {
 		label: "Language",
