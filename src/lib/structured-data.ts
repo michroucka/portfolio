@@ -2,9 +2,10 @@ import { getDictionary, type Locale } from "../i18n";
 import { getPath } from "../i18n/routes";
 import { getDefaultOgImage, siteDetails } from "./site";
 
-// https://schema.org/ProfessionalService – no address until the registered office is real (#17).
+// https://schema.org/ProfessionalService
 export function buildProfessionalService(locale: Locale, site: URL) {
 	const dictionary = getDictionary(locale);
+	const { ico, registeredOffice } = siteDetails.legal;
 
 	return {
 		"@context": "https://schema.org",
@@ -15,6 +16,18 @@ export function buildProfessionalService(locale: Locale, site: URL) {
 		image: new URL(getDefaultOgImage(locale), site).href,
 		email: siteDetails.email,
 		telephone: siteDetails.phone,
+		identifier: {
+			"@type": "PropertyValue",
+			propertyID: "IČO",
+			value: ico,
+		},
+		address: {
+			"@type": "PostalAddress",
+			streetAddress: registeredOffice.street,
+			postalCode: registeredOffice.postalCode,
+			addressLocality: registeredOffice.city,
+			addressCountry: "CZ",
+		},
 		areaServed: [
 			{ "@type": "City", name: "Plzeň" },
 			{

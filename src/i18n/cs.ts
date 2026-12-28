@@ -25,6 +25,10 @@ export const cs = {
 		tradeRegister: "Fyzická osoba zapsaná v živnostenském rejstříku",
 		notVatPayer: "Neplátce DPH",
 		vatPayer: "Plátce DPH",
+		disputesBefore:
+			"Spotřebitelské spory lze řešit mimosoudně u České obchodní inspekce: ",
+		disputesLink: "coi.gov.cz",
+		disputesAfter: ".",
 	},
 	serviceArea: {
 		region: "Plzeňský kraj",
@@ -362,7 +366,7 @@ export const cs = {
 		title: "Ochrana osobních údajů",
 		description:
 			"Jaké osobní údaje zpracovávám, když mi napíšete, proč, jak dlouho a jaká máte práva.",
-		updated: "Platné od 26. 12. 2026",
+		updated: "Platné od 28. 12. 2026",
 		controllerTitle: "Kdo údaje zpracovává",
 		controllerText: "Správcem osobních údajů jsem já:",
 		dataTitle: "Jaké údaje a proč",

@@ -1,7 +1,7 @@
 ---
 import { getDictionary, type Locale } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { siteDetails } from "../../lib/site";
+import { formatRegisteredOffice, siteDetails } from "../../lib/site";
 
 interface Props {
 	locale: Locale;
@@ -34,15 +34,11 @@ const dataProtectionOfficeUrl =
 				{privacy.controllerText}
 				<br />
 				{name}
-				{legal && (
-					<>
-						<br />
-						{dictionary.footer.companyId} {legal.ico}
-						<br />
-						{dictionary.footer.registeredOffice}:{" "}
-						{legal.registeredOffice}
-					</>
-				)}
+				<br />
+				{dictionary.footer.companyId} {legal.ico}
+				<br />
+				{dictionary.footer.registeredOffice}:{" "}
+				{formatRegisteredOffice(legal.registeredOffice)}
 				<br />
 				<a href={emailLink} class="wrap-anywhere">
 					{email}

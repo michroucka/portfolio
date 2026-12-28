@@ -8,9 +8,15 @@ interface Profile {
 	url: string;
 }
 
+interface RegisteredOffice {
+	street: string;
+	postalCode: string;
+	city: string;
+}
+
 interface LegalDetails {
 	ico: string;
-	registeredOffice: string;
+	registeredOffice: RegisteredOffice;
 	isVatPayer: boolean;
 }
 
@@ -31,14 +37,30 @@ export const siteDetails = {
 		},
 	] as Profile[],
 	// Identification a sole trader must show on the website (§ 435 of the Civil Code).
-	// Unset until the business is registered (issue #17); the footer and privacy page hide it.
-	legal: undefined as LegalDetails | undefined,
+	legal: {
+		ico: "30416710",
+		registeredOffice: {
+			street: "Boženy Němcové 204",
+			postalCode: "331 41",
+			city: "Kralovice",
+		},
+		isVatPayer: false,
+	} as LegalDetails,
 	launchYear: 2026,
 };
 
 // Preview for pages without their own image; 1200 × 630, generated from brand/og/.
 export function getDefaultOgImage(locale: Locale): string {
 	return `/og-default-${locale}.png`;
+}
+
+export function formatRegisteredOffice({
+	street,
+	postalCode,
+	city,
+}: RegisteredOffice): string {
+	const unbreakablePostalCode = postalCode.replaceAll(" ", "\u00a0");
+	return `${street}, ${unbreakablePostalCode} ${city}`;
 }
 
 // tel: links need the number without spaces (RFC 3966).

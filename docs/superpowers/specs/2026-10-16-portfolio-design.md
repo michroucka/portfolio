@@ -49,9 +49,9 @@ Ozvat se – kontaktní formulář, případně e-mail/telefon.
   kořenová doména na ni přesměrovává.
 - **Technické školní projekty** (InodeFS, Oko-Bere, …) na web nepatří.
 - Patička obsahuje identifikační údaje podnikatele podle § 435 občanského zákoníku: jméno, IČO, sídlo,
-  zápis v živnostenském rejstříku a údaj o DPH (`siteDetails.legal`). Do založení živnosti je
-  `legal` prázdné a blok se nezobrazuje – web už běží na produkční doméně, ukázkové hodnoty by tam
-  vypadaly jako skutečné (issue #17).
+  zápis v živnostenském rejstříku a údaj o DPH (`siteDetails.legal`). Služby jsou i pro
+  spotřebitele, proto pod nimi stojí informace o mimosoudním řešení sporů u ČOI s odkazem
+  (§ 14 zákona o ochraně spotřebitele).
 - Patička: logo a krátká věta, sloupec Kontakt (e-mail, telefon, „Plzeňsko · celá ČR“, odkaz na formulář),
   sloupec Profily (GitHub, LinkedIn jako ikony), pod čarou ©, ochrana osobních údajů, právní údaje
   a přepínač jazyka.
@@ -352,4 +352,4 @@ E2E testy (Playwright) zatím ne – ruční průchod preview URL před mergem.
 - ~~**Doména**~~ – vyřešeno: `michalroucka.cz` (viz § 1).
 - ~~**Texty**~~ – vyřešeno: sekce, case study (CZ + EN) a GDPR jsou finální; bez citátu (viz § 1).
 - ~~**Ceny**~~ – vyřešeno: od 7 900 Kč (prezentační web), 19 900 Kč (web s rezervacemi), 39 900 Kč (aplikace na míru).
-- **IČO v patičce** – po založení živnosti.
+- ~~**IČO v patičce**~~ – vyřešeno: údaje jsou v patičce, na GDPR stránce i ve strukturovaných datech.

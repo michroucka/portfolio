@@ -26,6 +26,10 @@ export const en: Dictionary = {
 		tradeRegister: "Sole trader registered in the Czech Trade Register",
 		notVatPayer: "Not a VAT payer",
 		vatPayer: "VAT payer",
+		disputesBefore:
+			"Consumer disputes can be settled out of court with the Czech Trade Inspection Authority: ",
+		disputesLink: "coi.gov.cz",
+		disputesAfter: ".",
 	},
 	serviceArea: {
 		region: "Pilsen Region",
@@ -365,7 +369,7 @@ export const en: Dictionary = {
 		title: "Privacy policy",
 		description:
 			"What personal data I process when you contact me, why, for how long and what your rights are.",
-		updated: "Effective as of 26 December 2026",
+		updated: "Effective as of 28 December 2026",
 		controllerTitle: "Who processes your data",
 		controllerText: "I am the controller of your personal data:",
 		dataTitle: "What data and why",

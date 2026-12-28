@@ -2,7 +2,12 @@
 import { getDictionary, type Locale } from "../i18n";
 import { getPath, type Page, type RouteParams } from "../i18n/routes";
 import { getSectionHref } from "../lib/sections";
-import { pageContainer, siteDetails, telHref } from "../lib/site";
+import {
+	formatRegisteredOffice,
+	pageContainer,
+	siteDetails,
+	telHref,
+} from "../lib/site";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
 import ProfileLinks from "./ProfileLinks.astro";
@@ -16,6 +21,12 @@ interface Props {
 const { locale, page, params } = Astro.props;
 const dictionary = getDictionary(locale);
 const { email, phone, legal, name, launchYear } = siteDetails;
+// Traders serving consumers must name the dispute resolution body and link to it on their
+// website (§ 14 of the Consumer Protection Act).
+const disputeResolutionUrl =
+	locale === "cs"
+		? "https://coi.gov.cz/informace-o-adr/"
+		: "https://coi.gov.cz/en/information-about-adr/";
 
 // ≥ 44 px touch target without affecting layout: padding cancelled by an equal negative margin.
 const linkClasses =
@@ -89,21 +100,31 @@ const contactClasses =
 					</a>
 				</div>
 				{/* Legal identification: normal width, it is read rather than scanned. */}
-				{legal && (
-					<div class="flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-6">
-						<p>{dictionary.footer.tradeRegister}</p>
-						<p>
-							{dictionary.footer.companyId} {legal.ico} ·{" "}
-							{legal.isVatPayer
-								? dictionary.footer.vatPayer
-								: dictionary.footer.notVatPayer}
-						</p>
-						<p>
-							{dictionary.footer.registeredOffice}:{" "}
-							{legal.registeredOffice}
-						</p>
-					</div>
-				)}
+				<div class="flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-6">
+					<p>{dictionary.footer.tradeRegister}</p>
+					<p>
+						{dictionary.footer.companyId} {legal.ico} ·{" "}
+						{legal.isVatPayer
+							? dictionary.footer.vatPayer
+							: dictionary.footer.notVatPayer}
+					</p>
+					<p>
+						{dictionary.footer.registeredOffice}:{" "}
+						{formatRegisteredOffice(legal.registeredOffice)}
+					</p>
+					<p class="md:basis-full">
+						{dictionary.footer.disputesBefore}
+						<a
+							href={disputeResolutionUrl}
+							target="_blank"
+							rel="noopener"
+							class="underline hover:text-foreground"
+						>
+							{dictionary.footer.disputesLink}
+						</a>
+						{dictionary.footer.disputesAfter}
+					</p>
+				</div>
 			</div>
 		</div>
 	</div>

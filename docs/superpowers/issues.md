@@ -484,11 +484,13 @@ Patička obsahuje identifikační údaje podnikatele, jakmile bude založena ži
 
 ### Co udělat
 
-1. Po založení živnosti vyplnit `siteDetails.legal` (`src/lib/site.ts`): `ico`, `registeredOffice`, `isVatPayer`. Teď je `undefined`, takže patička a GDPR stránka blok skrývají; po vyplnění ho zobrazí.
+1. Po založení živnosti vyplnit `siteDetails.legal` (`src/lib/site.ts`): `ico`, `registeredOffice`, `isVatPayer`. Zobrazí se v patičce, na GDPR stránce a ve strukturovaných datech.
+2. Do patičky doplnit informaci o mimosoudním řešení spotřebitelských sporů s odkazem na ČOI (§ 14 zákona o ochraně spotřebitele).
 
 ### Hotovo, když
 
-- [ ] IČO je vidět v patičce v obou jazycích
+- [x] IČO je vidět v patičce v obou jazycích
+- [x] patička odkazuje na ČOI v obou jazycích
 
 ---
 
