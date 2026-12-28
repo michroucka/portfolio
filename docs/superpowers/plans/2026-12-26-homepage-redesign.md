@@ -292,7 +292,7 @@ Pruh se smí nasadit i před dotazníkem, do té doby vede na konzultaci a text 
 - [x] Scéna s diářem: výška nejvýš 44 rem, text stojí uprostřed a na konci uhne jen o místo pro telefon. Každý krok včetně oznámení závisí jen na scrollu, takže ho nejde přeskočit.
 - [x] Umai, Kire a Koku se na telefonu střídají při scrollu (CSS scroll-driven animace). Prohlížeče bez podpory je ukážou pod sebou.
 - [x] V hero je na počítači Nohy v cajku a na telefonu CareTracker. Prohazování ukázek tlačítkem se zkusilo a zamítlo. Tečka v menu zůstává u „Jak to probíhá“ i na častých otázkách. Ceník před vlastními projekty se zkusil a zamítl, projekty mají zůstat pohromadě. Kroky spolupráce mají místo ikon tečku značky.
-- [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), licence nevyžaduje uvedení autora.
+- [x] Fotky v ukázkách jsou z Pexels (13689950, 6933769, 41341080, 5059649, 257736), ramen na snímku Umai taky (31393444), licence nevyžaduje uvedení autora.
 
 ## 5. Hotovo, když
 

@@ -143,7 +143,7 @@ export const en: Dictionary = {
 		umai: {
 			name: "Umai",
 			text: "Recipes that adjust to the number of servings. With a shopping list and step-by-step cooking.",
-			alt: "Umai on a phone: a recipe with adjustable servings",
+			alt: "Umai on a phone: a ramen recipe with a photo and adjustable servings",
 		},
 		kire: {
 			name: "Kire",

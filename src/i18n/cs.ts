@@ -140,7 +140,7 @@ export const cs = {
 		umai: {
 			name: "Umai",
 			text: "Recepty, které se přepočítají podle počtu porcí. S\u00a0nákupním seznamem a\u00a0vařením krok za krokem.",
-			alt: "Umai v\u00a0telefonu: recept s\u00a0přepočtem porcí",
+			alt: "Umai v\u00a0telefonu: recept na ramen s\u00a0fotkou a\u00a0přepočtem porcí",
 		},
 		kire: {
 			name: "Kire",
