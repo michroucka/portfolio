@@ -6,6 +6,7 @@ the only server part is the contact form action running as a Vercel Function.
 
 - Design spec (what and why): `docs/superpowers/specs/2026-10-16-portfolio-design.md`
 - Implementation plan (tasks 1–11, steps and tests): `docs/superpowers/plans/2026-10-16-portfolio.md`
+- Homepage redesign plan (newer, replaces the theme section of the spec): `docs/superpowers/plans/2026-12-26-homepage-redesign.md`
 - Issue texts: `docs/superpowers/issues.md` – the source of truth when it differs from GitHub
 - Brand guidelines (colors, type, logo, motion): `brand/README.md`, `brand/brand-board.html`
 
@@ -51,7 +52,8 @@ signatures and test cases with `TODO`s, not the implementation.
 ## Git
 
 - Branches `feat/…`, `fix/…`, `chore/…`, `docs/…`; Conventional Commits; PR into `main`.
-- Claude may commit on a feature branch; push and PRs only when asked. Never commit to `main` directly.
+- Claude may commit on a feature branch; push and PRs only when asked. Never commit to `main` directly,
+  unless Michal explicitly says to push to `main`.
 
 ## Working on an issue
 
@@ -61,7 +63,7 @@ When given „#N“:
 
 1. Read the issue (`gh issue view N` or section #N in `docs/superpowers/issues.md`) and the matching task in the plan.
 2. Check its dependencies (“Závisí na”); if they are not done, say so before starting.
-3. Summarize the plan (files, functions) and wait for confirmation before writing code.
+3. Summarize the plan (files, functions) briefly, then start implementing without waiting for confirmation.
 4. After implementation, go through the “Hotovo, když” checklist and say what is and is not met.
 5. If the implementation departs from the spec or the plan, update them too (the plan has notes per task, see task 4).
 
